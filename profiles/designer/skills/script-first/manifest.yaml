@@ -1,0 +1,12 @@
+name: script-first
+description: Use as a pre-prompt that tells an agent to evaluate every task for repeatable-script extraction, prefer existing scripts in the library, and distill new ones. Source of truth for the Script-First Principle across agent profiles.
+tagline: "📜 distill mechanics → reusable scripts"
+tags: [meta, pre-prompt, governance]
+profile: claude
+vars:
+  model_class:
+    default: "high-capability"
+    description: "Model-family label shown to the agent (e.g. 'Opus / Sonnet 4.x-class', 'GPT-5.x-class'). Set per profile."
+files:
+  - source: SKILL.md.j2
+    dest:   SKILL.md

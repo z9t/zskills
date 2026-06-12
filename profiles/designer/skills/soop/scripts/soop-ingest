@@ -1,0 +1,21 @@
+#!/bin/bash
+# soop-ingest — ingest from Reminders lists, report new packets
+set -euo pipefail
+cd /Users/max/Documents/Code/soop
+echo "=== Ingest p-syst ==="
+./soop/soop ingest-list p-syst 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+print(f\"Written: {len(d.get('written',[]))}  Skipped: {d.get('skipped_count',0)}\")
+for w in d.get('written',[]):
+    print(f\"  → {w['title']} ({w['route']})\")
+"
+echo ""
+echo "=== Ingest boops ==="
+./soop/soop ingest-list boops 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+print(f\"Written: {len(d.get('written',[]))}  Skipped: {d.get('skipped_count',0)}\")
+for w in d.get('written',[]):
+    print(f\"  → {w['title']} ({w['route']})\")
+"

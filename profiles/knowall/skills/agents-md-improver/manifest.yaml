@@ -1,0 +1,21 @@
+name: agents-md-improver
+description: "Audit and improve CLAUDE.md files in repositories. Use when user asks to check, audit, update, improve, or fix CLAUDE.md files. Scans for all CLAUDE.md files, evaluates quality against templates, outputs quality report, then makes targeted updates. Also use when the user mentions CLAUDE.md maintenance or project memory optimization."
+tags: [ported, plugin]
+vars: {}
+files:
+  - source: references/quality-criteria.md
+    dest:   references/quality-criteria.md
+    mode:   0o0644
+    raw:    true
+  - source: references/templates.md
+    dest:   references/templates.md
+    mode:   0o0644
+    raw:    true
+  - source: references/update-guidelines.md
+    dest:   references/update-guidelines.md
+    mode:   0o0644
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

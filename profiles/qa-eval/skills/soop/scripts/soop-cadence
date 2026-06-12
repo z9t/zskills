@@ -1,0 +1,20 @@
+#!/bin/bash
+# soop-cadence — run one cadence pass with run-limit 3
+set -euo pipefail
+cd /Users/max/Documents/Code/soop
+./soop/soop cadence --list boops --run-limit 3 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+print(f\"Status: {d['status']}\")
+print(f\"Summary: {d['summary']}\")
+ks = d.get('kanban_sync', [])
+if ks:
+    print(f\"Kanban synced: {len(ks)}\")
+    for k in ks:
+        print(f\"  {k['kanban_status']:8s} {k['title']} ({k.get('kanban_task_id','')}) — {k.get('kanban_result','')[:80]}\")
+r = d.get('run', [])
+if r:
+    print(f\"Run results: {len(r)}\")
+    for x in r:
+        print(f\"  ok={x.get('ok')} blocked={x.get('blocked')} — {x.get('summary','')[:120]}\")
+"

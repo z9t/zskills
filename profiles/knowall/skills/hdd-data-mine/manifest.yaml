@@ -1,0 +1,27 @@
+name: hdd-data-mine
+description: "Use when the user asks to mine, index, sweep, crawl, or fully inventory an attached HDD or large local folder using scan_boop, crawl_boop, and datamine_boop. Runs a metadata-first scan -> crawl -> datamine pipeline with resumable frontier state and JSON/JSONL outputs."
+tagline: "💾 metadata-first HDD sweep"
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: scripts/analyze_manifest
+    dest:   scripts/analyze_manifest
+    mode:   0o0755
+    raw:    true
+  - source: scripts/datamine
+    dest:   scripts/datamine
+    mode:   0o0777
+    raw:    true
+  - source: scripts/datamine_resume_single_worker
+    dest:   scripts/datamine_resume_single_worker
+    mode:   0o0755
+    raw:    true
+  - source: scripts/hdd_data_mine
+    dest:   scripts/hdd_data_mine
+    mode:   0o0777
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

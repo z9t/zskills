@@ -1,0 +1,25 @@
+name: competitive-analysis
+description: "Framework for building competitive landscape decks \u2014 market positioning,\
+  \ competitor deep-dives, comparative analysis, strategic synthesis. Use when the\
+  \ user asks for a competitive landscape, competitor analysis, peer comparison, market\
+  \ positioning assessment, strategic review, or investment memo deck. Also triggers\
+  \ on who are the competitors to X, benchmark X against peers, build a market map,\
+  \ or any request to systematically evaluate competitive dynamics across an industry."
+tags:
+- ported
+- financial
+vars: {}
+files:
+- source: references/frameworks.md
+  dest: references/frameworks.md
+  mode: 0o0644
+  raw: true
+- source: references/schemas.md
+  dest: references/schemas.md
+  mode: 0o0644
+  raw: true
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: true

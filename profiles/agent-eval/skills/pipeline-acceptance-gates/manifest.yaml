@@ -1,0 +1,11 @@
+name: pipeline-acceptance-gates
+description: "Use before any semantic indexing, categorisation, or memory-promotion pass over a corpus / chat-index / dataset. Runs the 10 acceptance checks that verify the corpus actually matches the operators scope, with a hard stop on any failure. Triggers on phrases like is the corpus complete, check the source set, verify before pass1, did we miss anything, validate the manifest. Distilled from the 2026-04-26 chat-index source-completeness post-mortem."
+tagline: "🛡️ 10 gates before corpus pass"
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

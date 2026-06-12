@@ -1,0 +1,16 @@
+name: perfeng
+version: 0.1.0
+description: Performance engineering profile for profiling, benchmarking, and performance
+  review.
+author: Max
+env_vars:
+- BWS_ACCESS_TOKEN
+- ELEVENLABS_API_KEY
+- FIRECRAWL_API_KEY
+- GLM_API_KEY
+- MINIMAX_API_KEY
+- MISTRAL_API_KEY
+- OPENAI_API_KEY
+- OPENROUTER_API_KEY
+- OPENVIKING_API_KEY
+- XAI_API_KEY

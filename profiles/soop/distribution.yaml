@@ -1,0 +1,57 @@
+name: soop
+version: 0.1.0
+description: "Operations supervisor profile for routing, Kanban coordination, review gates, and evidence trails."
+author: "Max"
+env_vars:
+  - BWS_ACCESS_TOKEN
+  - DISCORD_BOT_TOKEN
+  - EMAIL_IMAP_HOST
+  - EMAIL_PASSWORD
+  - EMAIL_SMTP_HOST
+  - MINIMAX_API_KEY
+  - OPENROUTER_API_KEY
+  - OPENVIKING_API_KEY
+  - PROTON_PASS_PERSONAL_ACCESS_TOKEN
+  - PYTHON_KEYRING_BACKEND
+  - TELEGRAM_BOT_TOKEN
+env_requires:
+  - name: BWS_ACCESS_TOKEN
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: DISCORD_BOT_TOKEN
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: EMAIL_IMAP_HOST
+    description: "Required environment variable for this profile distribution."
+    required: false
+  - name: EMAIL_PASSWORD
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: EMAIL_SMTP_HOST
+    description: "Required environment variable for this profile distribution."
+    required: false
+  - name: MINIMAX_API_KEY
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: OPENROUTER_API_KEY
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: OPENVIKING_API_KEY
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: PROTON_PASS_PERSONAL_ACCESS_TOKEN
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: PYTHON_KEYRING_BACKEND
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: TELEGRAM_BOT_TOKEN
+    description: "Required environment variable for this profile distribution."
+    required: true
+distribution_owned:
+  - SOUL.md
+  - config.yaml
+  - skills/
+  - cron/
+  - mcp.json
+  - distribution.yaml

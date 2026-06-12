@@ -1,0 +1,10 @@
+name: caveman
+description: ">"
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

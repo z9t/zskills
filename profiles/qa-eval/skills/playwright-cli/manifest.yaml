@@ -1,0 +1,50 @@
+name: playwright-cli
+description: "Automate browser interactions, test web pages and work with Playwright tests."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: references/element-attributes.md
+    dest:   references/element-attributes.md
+    mode:   0o0644
+    raw:    true
+  - source: references/playwright-tests.md
+    dest:   references/playwright-tests.md
+    mode:   0o0644
+    raw:    true
+  - source: references/request-mocking.md
+    dest:   references/request-mocking.md
+    mode:   0o0644
+    raw:    true
+  - source: references/running-code.md
+    dest:   references/running-code.md
+    mode:   0o0644
+    raw:    true
+  - source: references/session-management.md
+    dest:   references/session-management.md
+    mode:   0o0644
+    raw:    true
+  - source: references/spec-driven-testing.md
+    dest:   references/spec-driven-testing.md
+    mode:   0o0644
+    raw:    true
+  - source: references/storage-state.md
+    dest:   references/storage-state.md
+    mode:   0o0644
+    raw:    true
+  - source: references/test-generation.md
+    dest:   references/test-generation.md
+    mode:   0o0644
+    raw:    true
+  - source: references/tracing.md
+    dest:   references/tracing.md
+    mode:   0o0644
+    raw:    true
+  - source: references/video-recording.md
+    dest:   references/video-recording.md
+    mode:   0o0644
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

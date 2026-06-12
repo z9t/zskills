@@ -1,0 +1,10 @@
+name: context-engineering
+description: "Use when starting a new session, when agent output quality degrades, when switching between tasks, or when configuring rules files and context for a project."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

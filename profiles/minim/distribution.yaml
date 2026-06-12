@@ -1,0 +1,21 @@
+name: minim
+version: 0.1.0
+description: MiniMax-oriented profile for MiniMax model and media workflows.
+author: Max
+env_vars:
+- ANTHROPIC_API_KEY
+- BWS_ACCESS_TOKEN
+- ELEVENLABS_API_KEY
+- GEMINI_API_KEY
+- GLM_API_KEY
+- GOOGLE_API_KEY
+- KIMI_API_KEY
+- KIMI_CN_API_KEY
+- MINIMAX_API_KEY
+- MINIMAX_CN_API_KEY
+- MISTRAL_API_KEY
+- OPENAI_API_KEY
+- OPENROUTER_API_KEY
+- OPENVIKING_API_KEY
+- XAI_API_KEY
+- ZAI_API_KEY

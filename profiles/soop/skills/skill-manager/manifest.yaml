@@ -1,0 +1,13 @@
+name: skill-manager
+description: '>'
+tags:
+- ported
+- legal
+- promoted-cross-domain
+vars: {}
+files:
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: false

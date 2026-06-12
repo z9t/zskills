@@ -1,0 +1,45 @@
+name: seek
+version: 0.1.0
+description: "Primary coding/research worker profile for active project execution."
+author: "Max"
+env_vars:
+  - BITWARDEN_ACCESS_TOKEN_SEEK
+  - BWS_ACCESS_TOKEN
+  - CAMOFOX_URL
+  - DEEPSEEK_API_KEY
+  - FIRECRAWL_API_KEY
+  - GEMINI_API_KEY
+  - GITHUB_TOKEN
+  - OPENVIKING_API_KEY
+env_requires:
+  - name: BITWARDEN_ACCESS_TOKEN_SEEK
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: BWS_ACCESS_TOKEN
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: CAMOFOX_URL
+    description: "Required environment variable for this profile distribution."
+    required: false
+  - name: DEEPSEEK_API_KEY
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: FIRECRAWL_API_KEY
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: GEMINI_API_KEY
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: GITHUB_TOKEN
+    description: "Required environment variable for this profile distribution."
+    required: true
+  - name: OPENVIKING_API_KEY
+    description: "Required environment variable for this profile distribution."
+    required: true
+distribution_owned:
+  - SOUL.md
+  - config.yaml
+  - skills/
+  - cron/
+  - mcp.json
+  - distribution.yaml

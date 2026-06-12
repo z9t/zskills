@@ -1,0 +1,10 @@
+name: zoom-out
+description: "Tell the agent to zoom out and give broader context or a higher-level perspective. Use when youre unfamiliar with a section of code or need to understand how it fits into the bigger picture."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

@@ -1,0 +1,12 @@
+name: related-skills-surfacer
+description: '>'
+tags:
+- ported
+- legal
+vars: {}
+files:
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: true

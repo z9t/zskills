@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage:
+  datamine_resume_single_worker --workspace WORK --run-id RUN [options]
+
+Options:
+  --workspace WORK              hdd_data_mine workspace
+  --run-id RUN                  datamine run id to resume
+  --datamine PATH               datamine CLI path
+  --lease-limit N               shards per pass, default 3000
+  --lease-timeout-seconds N     reclaim stale leases during mine
+  --worker-id ID                worker id, default hdm-main
+  --out PATH                    export path, default WORK/hdd-data-mine-manifest.jsonl
+
+This helper intentionally runs one datamine worker only. If failed rows appear,
+it stops and prints the inspection command instead of editing SQLite state.
+USAGE
+}
+
+WORK=""
+RUN=""
+DM="${HDM_DATAMINE_CLI:-$(dirname "$0")/datamine}"
+LEASE_LIMIT=3000
+LEASE_TIMEOUT=""
+WORKER_ID="hdm-main"
+OUT=""
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --workspace)
+      WORK="${2:?missing value for --workspace}"
+      shift 2
+      ;;
+    --run-id)
+      RUN="${2:?missing value for --run-id}"
+      shift 2
+      ;;
+    --datamine)
+      DM="${2:?missing value for --datamine}"
+      shift 2
+      ;;
+    --lease-limit)
+      LEASE_LIMIT="${2:?missing value for --lease-limit}"
+      shift 2
+      ;;
+    --lease-timeout-seconds)
+      LEASE_TIMEOUT="${2:?missing value for --lease-timeout-seconds}"
+      shift 2
+      ;;
+    --worker-id)
+      WORKER_ID="${2:?missing value for --worker-id}"
+      shift 2
+      ;;
+    --out)
+      OUT="${2:?missing value for --out}"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "unknown argument: $1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [ -z "$WORK" ] || [ -z "$RUN" ]; then
+  usage >&2
+  exit 2
+fi
+
+if [ ! -x "$DM" ]; then
+  echo "datamine CLI is not executable: $DM" >&2
+  exit 2
+fi
+
+mkdir -p "$WORK"
+OUT="${OUT:-$WORK/hdd-data-mine-manifest.jsonl}"
+STATUS="$WORK/status-latest.json"
+
+while true; do
+  "$DM" status --workspace "$WORK" --run-id "$RUN" | tee "$STATUS"
+
+  pending="$(
+    python3 - "$STATUS" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+c = d.get("counts", {})
+print(int(c.get("pending", 0)) + int(c.get("leased", 0)))
+PY
+  )"
+
+  failed="$(
+    python3 - "$STATUS" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+c = d.get("counts", {})
+print(int(c.get("failed", 0)))
+PY
+  )"
+
+  echo "pending_or_leased=$pending failed=$failed"
+
+  if [ "$failed" != "0" ]; then
+    echo "Stop: failed rows present. Inspect with: $DM failed --workspace $WORK --run-id $RUN" >&2
+    exit 1
+  fi
+
+  if [ "$pending" = "0" ]; then
+    "$DM" export --workspace "$WORK" --run-id "$RUN" --out "$OUT"
+    wc -l "$OUT"
+    break
+  fi
+
+  mine_args=(
+    mine
+    --workspace "$WORK"
+    --run-id "$RUN"
+    --worker-id "$WORKER_ID"
+    --lease-limit "$LEASE_LIMIT"
+  )
+  if [ -n "$LEASE_TIMEOUT" ]; then
+    mine_args+=(--lease-timeout-seconds "$LEASE_TIMEOUT")
+  fi
+
+  "$DM" "${mine_args[@]}"
+done

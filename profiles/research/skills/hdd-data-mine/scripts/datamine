@@ -1,0 +1,608 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import contextlib
+import hashlib
+import json
+import os
+import sqlite3
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+
+STATUS_MARKS = {"🔎", "🧾", "🧪", "⚠️", "🧭", "✅", "🛑"}
+SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", ".mypy_cache", ".pytest_cache"}
+SKIP_MARKER_FILES = {"DO_NOT_SCAN.md", ".known-out-of-scope.json", ".noscan"}
+EXCLUDED_ABSOLUTE_PATHS = {Path(os.environ.get("HDM_EXCLUDE_PATH", str(Path.home() / "max_data")))}
+SENSITIVE_NAME_PARTS = {
+    ".env",
+    "secret",
+    "secrets",
+    "token",
+    "tokens",
+    "credential",
+    "credentials",
+    "id_rsa",
+    "id_ed25519",
+    "private",
+    "password",
+    "passwd",
+    "keepass",
+    ".kdbx",
+}
+MODE_DEPTH = {"scan": 2, "crawl": 5, "datamine": None}
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def stamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def emit(payload: dict[str, Any], code: int | None = None) -> None:
+    payload.setdefault("status", "✅" if payload.get("ok") else "🛑")
+    if payload["status"] not in STATUS_MARKS:
+        payload["status"] = "✅" if payload.get("ok") else "🛑"
+    print(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False))
+    raise SystemExit((0 if payload.get("ok") else 1) if code is None else code)
+
+
+def default_state_dir(workspace: Path) -> Path:
+    return workspace / ".datamine"
+
+
+def resolve_db(args: argparse.Namespace) -> Path:
+    workspace = Path(getattr(args, "workspace", ".")).expanduser().resolve()
+    state_dir = Path(getattr(args, "state_dir", "") or default_state_dir(workspace)).expanduser()
+    return Path(getattr(args, "db", "") or state_dir / "datamine.sqlite").expanduser()
+
+
+def connect(db_path: Path) -> sqlite3.Connection:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    conn.execute("pragma journal_mode=wal")
+    conn.execute("pragma busy_timeout=5000")
+    init_db(conn)
+    return conn
+
+
+def init_db(conn: sqlite3.Connection) -> None:
+    conn.executescript(
+        """
+        create table if not exists runs (
+          run_id text primary key,
+          mode text not null,
+          workspace text not null,
+          max_depth integer,
+          created_at text not null,
+          roots_json text not null
+        );
+        create table if not exists frontier (
+          id integer primary key autoincrement,
+          run_id text not null,
+          root text not null,
+          path text not null,
+          rel text not null,
+          depth integer not null,
+          parent text,
+          status text not null default 'pending',
+          lease_id text,
+          worker_id text,
+          leased_at text,
+          completed_at text,
+          error text,
+          retry_count integer not null default 0,
+          unique(run_id, path)
+        );
+        create table if not exists entries (
+          id integer primary key autoincrement,
+          run_id text not null,
+          root text not null,
+          path text not null,
+          rel text not null,
+          parent text,
+          kind text not null,
+          depth integer not null,
+          size integer,
+          mtime_ns integer,
+          mtime text,
+          sha256 text,
+          hash_skipped_reason text,
+          scanned_at text not null,
+          unique(run_id, path)
+        );
+        create index if not exists idx_frontier_status on frontier(run_id, status, depth);
+        create index if not exists idx_entries_run_depth on entries(run_id, depth);
+        """
+    )
+
+
+def is_sensitive_path(path: Path) -> bool:
+    lowered = str(path).lower()
+    return any(part in lowered for part in SENSITIVE_NAME_PARTS)
+
+
+def is_out_of_scope_path(path: Path) -> bool:
+    try:
+        resolved = path.expanduser().resolve()
+    except OSError:
+        resolved = path.expanduser().absolute()
+    for excluded in EXCLUDED_ABSOLUTE_PATHS:
+        if resolved == excluded or excluded in resolved.parents:
+            return True
+    if resolved.is_dir():
+        return any((resolved / marker).exists() for marker in SKIP_MARKER_FILES)
+    return any((parent / marker).exists() for parent in resolved.parents for marker in SKIP_MARKER_FILES)
+
+
+def safe_hash(path: Path, max_hash_bytes: int) -> tuple[str | None, str | None]:
+    if max_hash_bytes <= 0:
+        return None, "disabled"
+    if is_sensitive_path(path):
+        return None, "sensitive-name"
+    try:
+        size = path.stat().st_size
+    except OSError as exc:
+        return None, f"stat-error:{exc.__class__.__name__}"
+    if size > max_hash_bytes:
+        return None, "too-large"
+    digest = hashlib.sha256()
+    try:
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 512), b""):
+                digest.update(chunk)
+    except OSError as exc:
+        return None, f"read-error:{exc.__class__.__name__}"
+    return digest.hexdigest(), None
+
+
+def rel_for(root: Path, path: Path) -> str:
+    try:
+        rel = str(path.relative_to(root))
+    except ValueError:
+        rel = str(path)
+    return "." if rel == "" else rel
+
+
+def newest_run_id(conn: sqlite3.Connection) -> str | None:
+    row = conn.execute("select run_id from runs order by created_at desc limit 1").fetchone()
+    return str(row["run_id"]) if row else None
+
+
+def get_run(conn: sqlite3.Connection, run_id: str | None) -> sqlite3.Row | None:
+    if run_id is None:
+        run_id = newest_run_id(conn)
+    if run_id is None:
+        return None
+    return conn.execute("select * from runs where run_id = ?", (run_id,)).fetchone()
+
+
+def insert_frontier(conn: sqlite3.Connection, run_id: str, root: Path, path: Path, depth: int, parent: str | None) -> None:
+    conn.execute(
+        """
+        insert or ignore into frontier(run_id, root, path, rel, depth, parent, status)
+        values (?, ?, ?, ?, ?, ?, 'pending')
+        """,
+        (run_id, str(root), str(path), rel_for(root, path), depth, parent),
+    )
+
+
+def seed_cmd(args: argparse.Namespace) -> dict[str, Any]:
+    db_path = resolve_db(args)
+    workspace = Path(args.workspace).expanduser().resolve()
+    mode = args.mode
+    max_depth = args.max_depth if args.max_depth is not None else MODE_DEPTH[mode]
+    run_id = args.run_id or f"{mode}_{stamp()}_{uuid.uuid4().hex[:8]}"
+    roots = [Path(root).expanduser().resolve() for root in args.roots]
+    existing = [root for root in roots if root.exists() and not is_out_of_scope_path(root)]
+    with connect(db_path) as conn:
+        conn.execute(
+            "insert or replace into runs(run_id, mode, workspace, max_depth, created_at, roots_json) values (?, ?, ?, ?, ?, ?)",
+            (run_id, mode, str(workspace), max_depth, utc_now(), json.dumps([str(root) for root in existing], sort_keys=True)),
+        )
+        for root in existing:
+            insert_frontier(conn, run_id, root, root, 0, None)
+        conn.commit()
+        status = status_payload(conn, run_id)
+    return {
+        "ok": True,
+        "status": "✅",
+        "summary": f"PASS datamine seed: seeded {len(existing)} root(s) for {mode}.",
+        "db": str(db_path),
+        "run_id": run_id,
+        "mode": mode,
+        "max_depth": max_depth,
+        "roots": [str(root) for root in existing],
+        "missing_roots": [str(root) for root in roots if not root.exists()],
+        "counts": status["counts"],
+        "next_action": f"Run `datamine mine --run-id {run_id} --worker-id worker-1 --workspace {workspace}`.",
+    }
+
+
+def reclaim_expired(conn: sqlite3.Connection, run_id: str, lease_timeout_seconds: int) -> int:
+    cutoff = datetime.now(timezone.utc).timestamp() - lease_timeout_seconds
+    rows = conn.execute(
+        "select id, leased_at from frontier where run_id = ? and status = 'leased'",
+        (run_id,),
+    ).fetchall()
+    reclaimed = 0
+    for row in rows:
+        leased_at = row["leased_at"]
+        try:
+            leased_ts = datetime.fromisoformat(str(leased_at).replace("Z", "+00:00")).timestamp()
+        except (TypeError, ValueError):
+            leased_ts = 0
+        if leased_ts < cutoff:
+            conn.execute(
+                "update frontier set status = 'pending', lease_id = null, worker_id = null, leased_at = null, retry_count = retry_count + 1 where id = ?",
+                (row["id"],),
+            )
+            reclaimed += 1
+    return reclaimed
+
+
+def lease_one(conn: sqlite3.Connection, run_id: str, worker_id: str, lease_timeout_seconds: int) -> sqlite3.Row | None:
+    reclaimed = reclaim_expired(conn, run_id, lease_timeout_seconds)
+    row = conn.execute(
+        """
+        select * from frontier
+        where run_id = ? and status = 'pending'
+        order by depth asc, id asc
+        limit 1
+        """,
+        (run_id,),
+    ).fetchone()
+    if not row:
+        return None
+    lease_id = uuid.uuid4().hex
+    conn.execute(
+        "update frontier set status = 'leased', lease_id = ?, worker_id = ?, leased_at = ? where id = ?",
+        (lease_id, worker_id, utc_now(), row["id"]),
+    )
+    conn.commit()
+    return conn.execute("select * from frontier where id = ?", (row["id"],)).fetchone()
+
+
+def insert_entry(
+    conn: sqlite3.Connection,
+    *,
+    run_id: str,
+    root: Path,
+    path: Path,
+    parent: str | None,
+    depth: int,
+    kind: str,
+    max_hash_bytes: int,
+) -> None:
+    try:
+        stat = path.stat()
+        size = None if kind == "dir" else stat.st_size
+        mtime_ns = stat.st_mtime_ns
+        mtime = datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).isoformat().replace("+00:00", "Z")
+    except OSError:
+        size = None
+        mtime_ns = None
+        mtime = None
+    sha = None
+    skip = None
+    if kind == "file":
+        sha, skip = safe_hash(path, max_hash_bytes)
+    conn.execute(
+        """
+        insert or replace into entries(
+          run_id, root, path, rel, parent, kind, depth, size, mtime_ns, mtime,
+          sha256, hash_skipped_reason, scanned_at
+        ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (run_id, str(root), str(path), rel_for(root, path), parent, kind, depth, size, mtime_ns, mtime, sha, skip, utc_now()),
+    )
+
+
+def scan_shard(conn: sqlite3.Connection, shard: sqlite3.Row, max_depth: int | None, max_hash_bytes: int) -> dict[str, int]:
+    root = Path(shard["root"])
+    path = Path(shard["path"])
+    depth = int(shard["depth"])
+    counts = {"entries": 0, "dirs_enqueued": 0, "files": 0, "dirs": 0}
+    insert_entry(conn, run_id=shard["run_id"], root=root, path=path, parent=shard["parent"], depth=depth, kind="dir", max_hash_bytes=max_hash_bytes)
+    counts["entries"] += 1
+    counts["dirs"] += 1
+    try:
+        children = sorted(path.iterdir(), key=lambda item: (not item.is_dir(), item.name.lower()))
+    except OSError as exc:
+        raise RuntimeError(f"cannot list {path}: {exc}") from exc
+    for child in children:
+        if child.name.startswith("._"):
+            continue
+        if is_out_of_scope_path(child):
+            continue
+        child_depth = depth + 1
+        if child.is_dir():
+            if child.name in SKIP_DIRS:
+                continue
+            insert_entry(conn, run_id=shard["run_id"], root=root, path=child, parent=str(path), depth=child_depth, kind="dir", max_hash_bytes=max_hash_bytes)
+            counts["entries"] += 1
+            counts["dirs"] += 1
+            if max_depth is None or child_depth < max_depth:
+                insert_frontier(conn, shard["run_id"], root, child, child_depth, str(path))
+                counts["dirs_enqueued"] += 1
+        elif child.is_file():
+            insert_entry(conn, run_id=shard["run_id"], root=root, path=child, parent=str(path), depth=child_depth, kind="file", max_hash_bytes=max_hash_bytes)
+            counts["entries"] += 1
+            counts["files"] += 1
+    return counts
+
+
+def mine_cmd(args: argparse.Namespace) -> dict[str, Any]:
+    db_path = resolve_db(args)
+    worker_id = args.worker_id or f"worker-{uuid.uuid4().hex[:6]}"
+    processed = 0
+    totals = {"entries": 0, "dirs_enqueued": 0, "files": 0, "dirs": 0, "failed": 0}
+    with connect(db_path) as conn:
+        run = get_run(conn, args.run_id)
+        if run is None:
+            return {"ok": False, "status": "🛑", "summary": "No datamine run found; seed roots first.", "db": str(db_path)}
+        run_id = str(run["run_id"])
+        max_depth = run["max_depth"]
+        if max_depth is not None:
+            max_depth = int(max_depth)
+        if args.max_depth is not None:
+            max_depth = args.max_depth
+        for _ in range(args.lease_limit):
+            shard = lease_one(conn, run_id, worker_id, args.lease_timeout_seconds)
+            if shard is None:
+                break
+            try:
+                counts = scan_shard(conn, shard, max_depth, args.max_hash_bytes)
+                for key, value in counts.items():
+                    totals[key] += value
+                conn.execute("update frontier set status = 'done', completed_at = ?, error = null where id = ?", (utc_now(), shard["id"]))
+            except Exception as exc:  # BOOP should report failed shard, not crash the whole run.
+                totals["failed"] += 1
+                conn.execute("update frontier set status = 'failed', completed_at = ?, error = ? where id = ?", (utc_now(), str(exc), shard["id"]))
+            conn.commit()
+            processed += 1
+        status = status_payload(conn, run_id)
+    return {
+        "ok": True,
+        "status": "✅" if processed else "🧭",
+        "summary": f"PASS datamine mine: processed {processed} shard(s)." if processed else "No pending shard available.",
+        "db": str(db_path),
+        "run_id": run_id,
+        "worker_id": worker_id,
+        "processed_shards": processed,
+        "scan_counts": totals,
+        "counts": status["counts"],
+        "deepest_completed_depth": status["deepest_completed_depth"],
+        "next_action": f"Run `datamine mine --run-id {run_id} --worker-id {worker_id}` again, or `datamine export --run-id {run_id}` when pending=0.",
+    }
+
+
+def status_payload(conn: sqlite3.Connection, run_id: str | None = None) -> dict[str, Any]:
+    run = get_run(conn, run_id)
+    if run is None:
+        return {"run_id": None, "counts": {}, "deepest_completed_depth": None, "failed": []}
+    run_id = str(run["run_id"])
+    counts = {
+        row["status"]: row["count"]
+        for row in conn.execute("select status, count(*) as count from frontier where run_id = ? group by status", (run_id,))
+    }
+    entry_counts = {
+        row["kind"]: row["count"]
+        for row in conn.execute("select kind, count(*) as count from entries where run_id = ? group by kind", (run_id,))
+    }
+    deepest = conn.execute("select max(depth) as depth from frontier where run_id = ? and status = 'done'", (run_id,)).fetchone()["depth"]
+    failed = [
+        dict(row)
+        for row in conn.execute(
+            "select path, depth, error, retry_count from frontier where run_id = ? and status = 'failed' order by depth, path limit 25",
+            (run_id,),
+        )
+    ]
+    counts["entries"] = sum(entry_counts.values())
+    counts["entry_files"] = entry_counts.get("file", 0)
+    counts["entry_dirs"] = entry_counts.get("dir", 0)
+    return {
+        "run_id": run_id,
+        "mode": run["mode"],
+        "max_depth": run["max_depth"],
+        "workspace": run["workspace"],
+        "counts": counts,
+        "deepest_completed_depth": deepest,
+        "failed": failed,
+    }
+
+
+def status_cmd(args: argparse.Namespace) -> dict[str, Any]:
+    db_path = resolve_db(args)
+    with connect(db_path) as conn:
+        payload = status_payload(conn, args.run_id)
+    return {"ok": True, "status": "✅", "summary": "PASS datamine status.", "db": str(db_path), **payload}
+
+
+def failed_cmd(args: argparse.Namespace) -> dict[str, Any]:
+    db_path = resolve_db(args)
+    with connect(db_path) as conn:
+        payload = status_payload(conn, args.run_id)
+    return {"ok": True, "status": "⚠️" if payload["failed"] else "✅", "summary": "datamine failed shard report.", "db": str(db_path), "run_id": payload["run_id"], "failed": payload["failed"]}
+
+
+def export_cmd(args: argparse.Namespace) -> dict[str, Any]:
+    db_path = resolve_db(args)
+    out_path = Path(args.out).expanduser() if args.out else None
+    with connect(db_path) as conn:
+        run = get_run(conn, args.run_id)
+        if run is None:
+            return {"ok": False, "status": "🛑", "summary": "No datamine run found; seed roots first.", "db": str(db_path)}
+        run_id = str(run["run_id"])
+        if out_path is None:
+            out_path = db_path.parent / "manifests" / f"{run_id}.jsonl"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        count = 0
+        with out_path.open("w", encoding="utf-8") as handle:
+            for row in conn.execute("select * from entries where run_id = ? order by root, depth, path", (run_id,)):
+                item = dict(row)
+                item["source"] = "datamine"
+                handle.write(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n")
+                count += 1
+        status = status_payload(conn, run_id)
+    return {
+        "ok": True,
+        "status": "✅",
+        "summary": f"PASS datamine export: wrote {count} row(s).",
+        "db": str(db_path),
+        "run_id": run_id,
+        "manifest": str(out_path),
+        "rows": count,
+        "counts": status["counts"],
+        "next_action": f"Use manifest `{out_path}` as input to project/index consumers.",
+    }
+
+
+def boundary_dirs(conn: sqlite3.Connection, run: sqlite3.Row) -> list[dict[str, Any]]:
+    max_depth = run["max_depth"]
+    if max_depth is None:
+        max_depth = conn.execute("select max(depth) as depth from entries where run_id = ? and kind = 'dir'", (run["run_id"],)).fetchone()["depth"]
+    if max_depth is None:
+        return []
+    return [
+        dict(row)
+        for row in conn.execute(
+            """
+            select path, root, rel, depth
+            from entries
+            where run_id = ? and kind = 'dir' and depth >= ?
+            order by root, path
+            """,
+            (run["run_id"], int(max_depth)),
+        )
+    ]
+
+
+def handoff_cmd(args: argparse.Namespace) -> dict[str, Any]:
+    db_path = resolve_db(args)
+    out_path = Path(args.out).expanduser() if args.out else None
+    with connect(db_path) as conn:
+        run = get_run(conn, args.run_id)
+        if run is None:
+            return {"ok": False, "status": "🛑", "summary": "No datamine run found; seed roots first.", "db": str(db_path)}
+        rows = boundary_dirs(conn, run)
+        next_mode = args.next_mode
+        next_run_id = None
+        if args.seed_next and rows:
+            next_max_depth = args.next_max_depth if args.next_max_depth is not None else MODE_DEPTH[next_mode]
+            next_run_id = args.next_run_id or f"{next_mode}_{stamp()}_{uuid.uuid4().hex[:8]}"
+            roots = [Path(row["path"]) for row in rows]
+            conn.execute(
+                "insert or replace into runs(run_id, mode, workspace, max_depth, created_at, roots_json) values (?, ?, ?, ?, ?, ?)",
+                (next_run_id, next_mode, run["workspace"], next_max_depth, utc_now(), json.dumps([str(root) for root in roots], sort_keys=True)),
+            )
+            for root in roots:
+                if root.exists():
+                    insert_frontier(conn, next_run_id, root, root, 0, None)
+            conn.commit()
+        payload = {
+            "from_run_id": run["run_id"],
+            "from_mode": run["mode"],
+            "next_mode": next_mode,
+            "next_run_id": next_run_id,
+            "boundary_count": len(rows),
+            "roots": rows,
+        }
+        if out_path is None:
+            out_path = db_path.parent / "handoffs" / f"{run['run_id']}-to-{next_mode}.json"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        status = status_payload(conn, next_run_id) if next_run_id else None
+    return {
+        "ok": True,
+        "status": "✅" if rows else "🧭",
+        "summary": f"PASS datamine handoff: found {len(rows)} boundary folder(s) for {next_mode}.",
+        "db": str(db_path),
+        "handoff": str(out_path),
+        "boundary_count": len(rows),
+        "next_mode": next_mode,
+        "next_run_id": next_run_id,
+        "counts": status["counts"] if status else None,
+        "next_action": (
+            f"Run `datamine mine --run-id {next_run_id}`."
+            if next_run_id
+            else f"Run `datamine seed --mode {next_mode}` with roots from `{out_path}`."
+        ),
+    }
+
+
+def add_common(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--workspace", default=".", help="workspace used for default state dir")
+    parser.add_argument("--state-dir", help="state directory; default <workspace>/.datamine")
+    parser.add_argument("--db", help="explicit datamine SQLite path")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="datamine", description="Resumable metadata-first filesystem mining.")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    seed = sub.add_parser("seed")
+    add_common(seed)
+    seed.add_argument("--mode", choices=("scan", "crawl", "datamine"), default="datamine")
+    seed.add_argument("--max-depth", type=int)
+    seed.add_argument("--run-id")
+    seed.add_argument("roots", nargs="+")
+    mine = sub.add_parser("mine")
+    add_common(mine)
+    mine.add_argument("--run-id")
+    mine.add_argument("--worker-id")
+    mine.add_argument("--lease-limit", type=int, default=1)
+    mine.add_argument("--lease-timeout-seconds", type=int, default=900)
+    mine.add_argument("--max-depth", type=int)
+    mine.add_argument("--max-hash-bytes", type=int, default=0)
+    status = sub.add_parser("status")
+    add_common(status)
+    status.add_argument("--run-id")
+    failed = sub.add_parser("failed")
+    add_common(failed)
+    failed.add_argument("--run-id")
+    export = sub.add_parser("export")
+    add_common(export)
+    export.add_argument("--run-id")
+    export.add_argument("--out")
+    handoff = sub.add_parser("handoff")
+    add_common(handoff)
+    handoff.add_argument("--run-id")
+    handoff.add_argument("--next-mode", choices=("crawl", "datamine"), required=True)
+    handoff.add_argument("--next-max-depth", type=int)
+    handoff.add_argument("--seed-next", action="store_true")
+    handoff.add_argument("--next-run-id")
+    handoff.add_argument("--out")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        if args.cmd == "seed":
+            payload = seed_cmd(args)
+        elif args.cmd == "mine":
+            payload = mine_cmd(args)
+        elif args.cmd == "status":
+            payload = status_cmd(args)
+        elif args.cmd == "failed":
+            payload = failed_cmd(args)
+        elif args.cmd == "export":
+            payload = export_cmd(args)
+        elif args.cmd == "handoff":
+            payload = handoff_cmd(args)
+        else:
+            payload = {"ok": False, "summary": f"unknown command {args.cmd}"}
+    except Exception as exc:
+        payload = {"ok": False, "status": "🛑", "summary": f"datamine failed: {exc.__class__.__name__}: {exc}"}
+    emit(payload)
+    return 0
+
+
+if __name__ == "__main__":
+    main()

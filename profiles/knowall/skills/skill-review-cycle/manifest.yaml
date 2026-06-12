@@ -1,0 +1,11 @@
+name: skill-review-cycle
+description: Use when SkillMD's best-practice check flags a skill or the operator says "review/upgrade this skill". Runs static-rule audit → smoke test → edge-case test → cross-family A/B test → refinement, then proposes a rewritten skill with evidence. Delegates A/B to skill-ab-testing.
+tagline: "🔬 audit → smoke → edge → A/B → refine"
+tags: [meta, governance, review]
+profile: claude
+vars:
+  model_class:
+    default: "high-capability"
+files:
+  - source: SKILL.md.j2
+    dest:   SKILL.md

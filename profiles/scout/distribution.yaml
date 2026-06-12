@@ -1,0 +1,9 @@
+name: scout
+version: 0.1.0
+description: Recon and maintenance profile for system checks, audits, and findings.
+author: Max
+env_vars:
+- DEEPSEEK_API_KEY
+- MINIMAX_API_KEY
+- OPENROUTER_API_KEY
+- OPENVIKING_API_KEY

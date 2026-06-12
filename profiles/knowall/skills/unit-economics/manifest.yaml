@@ -1,0 +1,12 @@
+name: unit-economics
+description: Imported skill unit-economics
+tags:
+- ported
+- financial
+vars: {}
+files:
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: true

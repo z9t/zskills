@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+
+HERE = Path(__file__).resolve().parent
+DATAMINE = HERE / "datamine"
+
+
+def run_json(args: list[str]) -> dict[str, Any]:
+    proc = subprocess.run([str(DATAMINE), *args], text=True, capture_output=True, check=False)
+    try:
+        payload = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return {
+            "ok": False,
+            "summary": "datamine returned non-JSON output",
+            "returncode": proc.returncode,
+            "stdout": proc.stdout,
+            "stderr": proc.stderr,
+        }
+    payload["returncode"] = proc.returncode
+    if proc.stderr.strip():
+        payload["stderr"] = proc.stderr.strip()
+    return payload
+
+
+def require_ok(payload: dict[str, Any]) -> dict[str, Any]:
+    if not payload.get("ok"):
+        print(json.dumps(payload, indent=2, sort_keys=True), file=sys.stderr)
+        raise SystemExit(1)
+    return payload
+
+
+def pending_count(status: dict[str, Any]) -> int:
+    counts = status.get("counts") or {}
+    return int(counts.get("pending") or 0) + int(counts.get("leased") or 0)
+
+
+def failed_count(status: dict[str, Any]) -> int:
+    counts = status.get("counts") or {}
+    return int(counts.get("failed") or 0)
+
+
+def manifest_depth(path: str | None) -> int | None:
+    if not path:
+        return None
+    max_depth: int | None = None
+    with Path(path).open("r", encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            depth = item.get("depth")
+            if isinstance(depth, int):
+                max_depth = depth if max_depth is None else max(max_depth, depth)
+    return max_depth
+
+
+def mine_until_clear(workspace: Path, run_id: str, lease_limit: int, max_passes: int, worker_id: str) -> dict[str, Any]:
+    passes = 0
+    last_status: dict[str, Any] = {}
+    while True:
+        status = require_ok(run_json(["status", "--workspace", str(workspace), "--run-id", run_id]))
+        last_status = status
+        if pending_count(status) == 0:
+            return status
+        if max_passes and passes >= max_passes:
+            return status
+        passes += 1
+        require_ok(
+            run_json(
+                [
+                    "mine",
+                    "--workspace",
+                    str(workspace),
+                    "--run-id",
+                    run_id,
+                    "--worker-id",
+                    f"{worker_id}-{passes}",
+                    "--lease-limit",
+                    str(lease_limit),
+                ]
+            )
+        )
+
+
+def stamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run scan -> crawl -> datamine over an HDD/folder.")
+    parser.add_argument("root", help="attached HDD or folder root to mine")
+    parser.add_argument("--workspace", help="state/output directory")
+    parser.add_argument("--max-passes-per-mode", type=int, default=0, help="0 means run until no pending shards")
+    parser.add_argument("--scan-lease-limit", type=int, default=100)
+    parser.add_argument("--crawl-lease-limit", type=int, default=250)
+    parser.add_argument("--datamine-lease-limit", type=int, default=500)
+    parser.add_argument("--worker-id", default="hdd-data-mine")
+    args = parser.parse_args()
+
+    if not DATAMINE.exists():
+        raise SystemExit(f"missing bundled datamine script: {DATAMINE}")
+    root = Path(args.root).expanduser().resolve()
+    if not root.exists():
+        print(json.dumps({"ok": False, "summary": f"root does not exist: {root}"}, indent=2), file=sys.stderr)
+        return 2
+    workspace = Path(args.workspace).expanduser().resolve() if args.workspace else Path.home() / "know" / "hdd_data_mine" / f"{root.name}-{stamp()}"
+    workspace.mkdir(parents=True, exist_ok=True)
+
+    scan = require_ok(run_json(["seed", "--mode", "scan", "--workspace", str(workspace), str(root)]))
+    scan_run = scan["run_id"]
+    scan_status = mine_until_clear(workspace, scan_run, args.scan_lease_limit, args.max_passes_per_mode, args.worker_id)
+    scan_handoff = require_ok(run_json(["handoff", "--workspace", str(workspace), "--run-id", scan_run, "--next-mode", "crawl", "--seed-next"]))
+    crawl_run = scan_handoff.get("next_run_id")
+
+    crawl_status: dict[str, Any] | None = None
+    datamine_status: dict[str, Any] | None = None
+    export_payload: dict[str, Any] | None = None
+    crawl_handoff: dict[str, Any] | None = None
+    datamine_run = None
+    if crawl_run:
+        crawl_status = mine_until_clear(workspace, crawl_run, args.crawl_lease_limit, args.max_passes_per_mode, args.worker_id)
+        crawl_handoff = require_ok(run_json(["handoff", "--workspace", str(workspace), "--run-id", crawl_run, "--next-mode", "datamine", "--seed-next"]))
+        datamine_run = crawl_handoff.get("next_run_id")
+    if datamine_run:
+        datamine_status = mine_until_clear(workspace, datamine_run, args.datamine_lease_limit, args.max_passes_per_mode, args.worker_id)
+
+    final_status = datamine_status or crawl_status or scan_status
+    final_run_id = datamine_run or crawl_run or scan_run
+    export_payload = require_ok(
+        run_json(
+            [
+                "export",
+                "--workspace",
+                str(workspace),
+                "--run-id",
+                final_run_id,
+                "--out",
+                str(workspace / "hdd-data-mine-manifest.jsonl"),
+            ]
+        )
+    )
+    payload = {
+        "ok": True,
+        "summary": "hdd_data_mine sweep complete" if pending_count(final_status) == 0 else "hdd_data_mine sweep incomplete",
+        "root": str(root),
+        "workspace": str(workspace),
+        "scan_run_id": scan_run,
+        "crawl_run_id": crawl_run,
+        "datamine_run_id": datamine_run,
+        "manifest": export_payload.get("manifest") if export_payload else None,
+        "rows": export_payload.get("rows") if export_payload else None,
+        "deepest_completed_depth": manifest_depth(export_payload.get("manifest")),
+        "pending_or_leased": pending_count(final_status),
+        "failed": failed_count(final_status),
+        "next_action": None if pending_count(final_status) == 0 else f"rerun with --workspace {workspace}",
+    }
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return 0 if pending_count(final_status) == 0 and failed_count(final_status) == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

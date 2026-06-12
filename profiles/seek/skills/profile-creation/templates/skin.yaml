@@ -1,0 +1,14 @@
+name: skin-name
+description: Short description
+colors:
+  banner_border: "#HEXHEX"
+  banner_title: "#HEXHEX"
+  banner_accent: "#HEXHEX"
+  banner_dim: "#HEXHEX"
+  banner_text: "#HEXHEX"
+  ui_accent: "#HEXHEX"
+  ui_label: "#HEXHEX"
+  ui_ok: "#4caf50"
+  ui_error: "#ef5350"
+  ui_warn: "#ffa726"
+  prompt: "#HEXHEX"

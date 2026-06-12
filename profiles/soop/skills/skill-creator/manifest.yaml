@@ -1,0 +1,39 @@
+name: skill-creator
+description: Guide for creating effective skills. This skill should be used when users
+  want to create a new skill (or update an existing skill) that extends Claudes capabilities
+  with specialized knowledge, workflows, or tool integrations.
+tags:
+- ported
+- financial
+- promoted-cross-domain
+vars: {}
+files:
+- source: LICENSE.txt
+  dest: LICENSE.txt
+  mode: 0o0644
+  raw: true
+- source: references/output-patterns.md
+  dest: references/output-patterns.md
+  mode: 0o0644
+  raw: true
+- source: references/workflows.md
+  dest: references/workflows.md
+  mode: 0o0644
+  raw: true
+- source: scripts/init_skill.py
+  dest: scripts/init_skill.py
+  mode: 0o0755
+  raw: true
+- source: scripts/package_skill.py
+  dest: scripts/package_skill.py
+  mode: 0o0755
+  raw: true
+- source: scripts/quick_validate.py
+  dest: scripts/quick_validate.py
+  mode: 0o0755
+  raw: true
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: false

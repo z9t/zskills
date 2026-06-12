@@ -1,0 +1,18 @@
+{
+  "Profiles": [
+    {
+      "Name": "PROFILE_NAME",
+      "Guid": "hermes-PROFILE_NAME",
+      "Command": "PROFILE_ALIAS",
+      "Tab Color": {
+        "Red Component": 0.5,
+        "Green Component": 0.5,
+        "Blue Component": 0.5,
+        "Alpha Component": 1.0,
+        "Color Space": "sRGB"
+      },
+      "Tags": ["hermes"],
+      "Custom Directory": "Recycle"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+name: grill-with-docs
+description: "Grilling session that challenges your plan against the existing domain model, sharpens terminology, and updates documentation (CONTEXT.md, ADRs) inline as decisions crystallise. Use when user wants to stress-test a plan against their projects language and documented decisions."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: ADR-FORMAT.md
+    dest:   ADR-FORMAT.md
+    mode:   0o0700
+    raw:    true
+  - source: CONTEXT-FORMAT.md
+    dest:   CONTEXT-FORMAT.md
+    mode:   0o0700
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

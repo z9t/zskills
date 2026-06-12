@@ -1,0 +1,26 @@
+name: macos-clipboard-automation
+description: "Convert rich text / HTML clipboard content to Markdown on macOS. Covers the textutil + html2text pipeline, Typinator AppleScript integration, and Automator/Shortcuts alternatives. Primarily for preserving hyperlinks as [text](url) format."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: clipboard-to-markdown-links/SKILL.md
+    dest:   clipboard-to-markdown-links/SKILL.md
+    mode:   0o0600
+    raw:    true
+  - source: references/html-pasteboard-access.md
+    dest:   references/html-pasteboard-access.md
+    mode:   0o0600
+    raw:    true
+  - source: scripts/clip2md.py
+    dest:   scripts/clip2md.py
+    mode:   0o0600
+    raw:    true
+  - source: scripts/clip2md.sh
+    dest:   scripts/clip2md.sh
+    mode:   0o0600
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0600
+    raw:    true

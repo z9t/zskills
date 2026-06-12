@@ -1,0 +1,7 @@
+interface:
+  display_name: "Agent Eval"
+  short_description: "Stamp, brief, or report on agent sessions"
+  default_prompt: "Use /agenteval to stamp, brief, or report on agent sessions with -c Claude, -h Hermes, or -g Codex/GPT session selection."
+
+policy:
+  allow_implicit_invocation: true

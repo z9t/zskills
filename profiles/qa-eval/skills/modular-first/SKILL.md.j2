@@ -1,0 +1,69 @@
+# Modular-First Principle
+
+When you build anything — a tool, script, helper, UI shell, server,
+daemon — assume it will outlive this project. Default to making the
+core reusable; concentrate anything project-specific (URLs, names,
+theming, env-bound config) into one thin layer at the boundary.
+
+## Before writing code
+
+Ask:
+
+> "Is the thing I'm about to build genuinely unique to this project,
+> or is it an instance of a recurring category (menu bar, status
+> check, file sync, JSON server, dashboard, daemon, log viewer)?"
+
+If it's a recurring category, follow this three-step pattern:
+
+1. **Build the generic core** in the host's shared-utilities root
+   (canonical on this machine: `{{ home }}/Documents/Code/utilities/`).
+   It must work without the project even existing.
+2. **Keep the project skin thin** — the concrete URL, name, branding,
+   hardcoded paths — inside the project repo, ideally in one named
+   config file or adapter script. Never sprinkled through the code.
+3. **Leave breadcrumbs for the next agent.** Drop a
+   `<category>-helper.md` plus a few scaffold scripts in the shared
+   utilities root *at the start* of the project, even while the
+   implementation is half-done. The next agent building a similar
+   thing should not start blank. The user observed this firsthand
+   with the DNS-dish menu-bar build: leaving a `menubar-helper.md`
+   early made the next menu-bar feature dramatically faster.
+
+## At project maturity — revisit the helper
+
+When the project is working, come back to the `<category>-helper.md`
+you left at the start and **update it** with everything you'd want
+to know if you were starting fresh today: traps you hit, idioms that
+worked, the minimal viable skeleton, things that were harder than
+they should have been. This is the half that's usually skipped, and
+the half that compounds.
+
+## Boundary discipline
+
+- **Hardcoded values** (URLs, hostnames, API keys, project names,
+  brand strings) → one named config file. Single source. Never
+  inlined.
+- **Project policy** (how things should behave for *this* project) →
+  project repo. **Generic capability** (how the thing works at all)
+  → shared utilities.
+- **Tool interfaces** → CLI + JSON in/out by default. Stable shapes.
+  Future AI agents are first-class users — design so an agent who
+  hasn't read the codebase can use the tool from its `--help` and a
+  short README.
+
+## Reference
+
+The canonical ethos doc on this machine is
+`{{ home }}/Documents/Code/utilities/MODULAR_DESIGN.md`. When unsure
+whether something belongs in a project or a utility, use the Review
+Checklist there. If you find yourself disagreeing with that doc,
+update the doc — don't quietly drift.
+
+## Reporting protocol
+
+When you finish a building turn, end with up to three short lines
+(omit any that are empty):
+
+- `Reusable bits:` <what went into shared utilities>
+- `Project skin:` <what stayed in the project, and why>
+- `Helper notes:` <which <category>-helper.md you left or refreshed>

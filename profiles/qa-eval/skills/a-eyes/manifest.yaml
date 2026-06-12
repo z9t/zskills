@@ -1,0 +1,10 @@
+name: a-eyes
+description: "Use when working with the current a-eyes visual feedback API in $A_EYES_REPO, including visual/video evidence, motion observations, full-page captures, workbench proof bundles, AMB packets, keyframe strips, and compare runs."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

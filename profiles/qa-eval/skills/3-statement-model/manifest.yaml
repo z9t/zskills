@@ -1,0 +1,29 @@
+name: 3-statement-model
+description: Complete, populate and fill out 3-statement financial model templates
+  (Income Statement, Balance Sheet, Cash Flow Statement) . Use when asked to fill
+  out model templates, complete existing model frameworks, populate financial models
+  with data, complete a partially filled IS/BS/CF framework, or link integrated financial
+  statements within an existing template structure. Triggers include requests to fill
+  in, complete, or populate a 3-statement model template
+tags:
+- ported
+- financial
+vars: {}
+files:
+- source: references/formatting.md
+  dest: references/formatting.md
+  mode: 0o0644
+  raw: true
+- source: references/formulas.md
+  dest: references/formulas.md
+  mode: 0o0644
+  raw: true
+- source: references/sec-filings.md
+  dest: references/sec-filings.md
+  mode: 0o0644
+  raw: true
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: true

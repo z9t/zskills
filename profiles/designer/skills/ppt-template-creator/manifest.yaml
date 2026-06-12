@@ -1,0 +1,14 @@
+name: ppt-template-creator
+description: Creates self-contained PPT template SKILLS (not presentations) from user-provided
+  PowerPoint templates. Use ONLY when a user wants to create a reusable skill from
+  their template. For creating actual presentations, use the pptx skill instead.
+tags:
+- ported
+- financial
+vars: {}
+files:
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: true

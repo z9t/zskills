@@ -1,0 +1,10 @@
+name: icloud-indexer
+description: "Index and query Apple Notes and iCloud Drive files for knowledge graph organization"
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

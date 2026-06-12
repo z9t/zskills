@@ -1,0 +1,11 @@
+name: skill-ab-testing
+description: "Use when validating whether a new skill, behavior rule, prompt change, or AGENTS.md/SOUL.md edit actually causes an agents behavior to shift — not just whether it loads. Runs paired isolated trials across the local agent fleet (Hermes profiles via /deepseek /minimax /gemma; OpenAI via /gpt5 /gptmini; Codex Opus as cross-family reviewer) with one variable held different and everything else identical. Triggers on A/B test this skill, does this rule actually work, verify the skill change, test before deploying, run an A/B on this AGENTS.md, did the rule fire. Distilled from the 2026-04-26 Codex AGENTS.md A/B that validated 5 of the 9 candidate behavior rules."
+tagline: "📊 cross-family A/B for skill changes"
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

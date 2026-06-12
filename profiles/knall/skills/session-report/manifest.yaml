@@ -1,0 +1,17 @@
+name: session-report
+description: "Generate an explorable HTML report of Claude Code session usage (tokens, cache, subagents, skills, expensive prompts) from ~/.claude/projects transcripts."
+tags: [ported, plugin]
+vars: {}
+files:
+  - source: analyze-sessions.mjs
+    dest:   analyze-sessions.mjs
+    mode:   0o0644
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true
+  - source: template.html
+    dest:   template.html
+    mode:   0o0644
+    raw:    true

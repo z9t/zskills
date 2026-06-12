@@ -1,0 +1,8 @@
+name: localiser
+description: Use when localising English across AU/US/UK/CA with the full Localiser dataset, CLI, MCP server, Hermes plugin, layered profiles, transcript/subtitle corpus mining, detection, context banks, and optional NER.
+tagline: "🌏 full AU/US/UK/CA localiser — profiles, corpus mining, CLI/MCP/plugin"
+tags: [localisation, regional-english, writing, mcp, hermes]
+profile: hermes
+files:
+  - source: SKILL.md.j2
+    dest: SKILL.md

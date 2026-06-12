@@ -1,0 +1,12 @@
+name: modular-first
+description: Use as a pre-prompt that tells an agent to build reusable cores with thin project skins, drop a category-helper.md at project start, and revisit it at maturity. Source of truth for the Modular-First Principle. Pairs with script-first.
+tagline: "🧩 generic core, thin project skin"
+tags: [meta, pre-prompt, governance]
+profile: claude
+vars:
+  model_class:
+    default: "high-capability"
+    description: "Model-family label (e.g. 'Opus / Sonnet 4.x-class'). Usually set by the profile."
+files:
+  - source: SKILL.md.j2
+    dest:   SKILL.md

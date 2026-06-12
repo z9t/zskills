@@ -1,0 +1,7 @@
+interface:
+  display_name: "Task Routing"
+  short_description: "Route big tasks to scripts and model tiers"
+  default_prompt: "Use $task-decomposition-and-routing to break this large task into task cards, choose runners, define acceptance checks, and identify script or skill candidates."
+
+policy:
+  allow_implicit_invocation: true

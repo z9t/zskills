@@ -1,0 +1,24 @@
+name: designer
+version: 0.1.0
+description: Design specialist profile for UX, UI, visual artifact, and creative product
+  work.
+author: Max
+env_vars:
+- AA_API_KEY
+- ANTHROPIC_API_KEY
+- ANTHROPIC_TOKEN
+- BWS_ACCESS_TOKEN
+- DEEPSEEK_API_KEY
+- ELEVENLABS_API_KEY
+- GEMINI_API_KEY
+- GLM_API_KEY
+- GOOGLE_API_KEY
+- KIMI_API_KEY
+- KIMI_CN_API_KEY
+- MINIMAX_API_KEY
+- MISTRAL_API_KEY
+- OPENAI_API_KEY
+- OPENROUTER_API_KEY
+- OPENVIKING_API_KEY
+- SUDO_PASSWORD
+- XAI_API_KEY

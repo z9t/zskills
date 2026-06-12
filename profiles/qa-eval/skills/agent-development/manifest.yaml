@@ -1,0 +1,33 @@
+name: agent-development
+description: "This skill should be used when the user asks to create an agent, add an agent, write a subagent, agent frontmatter, when to use description, agent examples, agent tools, agent colors, autonomous agent, or needs guidance on agent structure, system prompts, triggering conditions, or agent development best practices for Claude Code plugins."
+tags: [ported, plugin]
+vars: {}
+files:
+  - source: examples/agent-creation-prompt.md
+    dest:   examples/agent-creation-prompt.md
+    mode:   0o0644
+    raw:    true
+  - source: examples/complete-agent-examples.md
+    dest:   examples/complete-agent-examples.md
+    mode:   0o0644
+    raw:    true
+  - source: references/agent-creation-system-prompt.md
+    dest:   references/agent-creation-system-prompt.md
+    mode:   0o0644
+    raw:    true
+  - source: references/system-prompt-design.md
+    dest:   references/system-prompt-design.md
+    mode:   0o0644
+    raw:    true
+  - source: references/triggering-examples.md
+    dest:   references/triggering-examples.md
+    mode:   0o0644
+    raw:    true
+  - source: scripts/validate-agent.sh
+    dest:   scripts/validate-agent.sh
+    mode:   0o0755
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

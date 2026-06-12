@@ -1,0 +1,17 @@
+name: chronology
+description: "Build or update a chronology from declared document sources and uploads\
+  \ \u2014 dated events extracted, de-duped, and tagged by significance per the matter\
+  \ theory. Use when the user asks to build a chronology or timeline from a production\
+  \ or matter file, says chron from the production or what happened when, or needs\
+  \ a working, statement-of-facts, or witness-specific timeline."
+tags:
+- ported
+- legal
+- promoted-cross-domain
+vars: {}
+files:
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: false

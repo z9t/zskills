@@ -1,0 +1,18 @@
+name: dogfood
+description: "Exploratory QA of web apps: find bugs, evidence, reports."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: references/issue-taxonomy.md
+    dest:   references/issue-taxonomy.md
+    mode:   0o0644
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true
+  - source: templates/dogfood-report-template.md
+    dest:   templates/dogfood-report-template.md
+    mode:   0o0644
+    raw:    true

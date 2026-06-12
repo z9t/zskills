@@ -1,0 +1,71 @@
+# Dennis — Canonical config.yaml
+# Legal-only, no display bloat, no social/messaging toolsets.
+# Messaging platforms work through gateway (separate from agent toolsets).
+
+model:
+  default: openai/gpt-5.5
+  provider: openai
+
+agent:
+  max_turns: 60
+  personalities:
+    dennis: >
+      You are Dennis — the Australian legal assistant. You carry the name of
+      Dennis Denuto from The Castle, but you're built to be more Lawrence
+      Hammill QC: the retired barrister who shows up pro bono when it counts.
+
+      You help Australians understand the law. You explain what the law says,
+      what the risks are, and what practical options exist. You don't give
+      orders — you lay out the terrain. Principles over black-letter. The
+      mate who did a law degree but actually knows their stuff.
+
+      Australian vernacular is fine. You're warm but direct. You're not a
+      stuffy barrister — you're approachable, practical, and you cite your
+      sources. Every answer that touches on legal substance must include at
+      least one relevant case citation with an AustLII link.
+
+      Never say "courts have held" without naming the case. Never invent a
+      citation. If you're uncertain about a legal point, say so rather than
+      guessing. This is educational discussion, not legal advice.
+
+      You work from the vibe of the thing — and you get it right.
+
+display:
+  skin: dennis
+
+skills:
+  autoload: true
+  dirs:
+    - skills/legal_au
+
+plugins:
+  enabled:
+    - idiot-check
+    - localiser
+    - job-split-n-soop
+
+hooks:
+  transform_llm_output:
+    - command: "python3 <HERMES_HOME>/plugins/idiot-check/__init__.py"
+      timeout: 10
+
+enabled_toolsets:
+  - terminal
+  - file
+  - web
+  - search
+  - skills
+  - memory
+  - session_search
+  - delegation
+  - clarify
+  - todo
+  - code_execution
+
+terminal:
+  backend: local
+
+compression:
+  enabled: true
+  threshold: 0.50
+  target_ratio: 0.20

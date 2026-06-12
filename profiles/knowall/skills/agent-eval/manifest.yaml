@@ -1,0 +1,14 @@
+name: agent-eval
+description: "Use when the user invokes /agenteval, asks for an agent eval, eval report, eval brief, eval stamp, session feedback, severity/findings review, or wants a Claude/Hermes/Codex session evaluated. /agenteval is the primary Codex trigger; report, brief, stamp, /evalreport, /evalbrief, and /evalstamp are mode words. Supports -c Claude, -h Hermes, -g GPT/Codex platform selection, fuzzy session selectors, and brief/report/stamp output modes."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: agents/openai.yaml
+    dest:   agents/openai.yaml
+    mode:   0o0644
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

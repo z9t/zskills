@@ -1,0 +1,15 @@
+name: deep-research
+description: ">"
+tagline: "🔍 multi-source research synthesis"
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: LICENSE.txt
+    dest:   LICENSE.txt
+    mode:   0o0664
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0664
+    raw:    true

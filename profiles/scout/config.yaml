@@ -1,0 +1,66 @@
+model:
+  default: deepseek/deepseek-chat
+  provider: deepseek
+agent:
+  max_turns: 60
+enabled_toolsets:
+- terminal
+- file
+- web
+- search
+- skills
+- memory
+- session_search
+terminal:
+  backend: local
+compression:
+  enabled: true
+  threshold: 0.5
+skills:
+  external_dirs:
+  - /Users/max/.hermes/skills-synced/scout
+  assigned:
+  - session-file-analysis
+dashboard:
+  theme: nephritis
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  provider: openviking
+  memory_char_limit: 6000
+  user_char_limit: 3000
+display:
+  skin: scout_profile
+sessions:
+  write_json_snapshots: true
+  auto_prune: false
+  retention_days: 90
+  vacuum_after_prune: true
+  min_interval_hours: 24
+mcp_servers:
+  openviking:
+    url: https://ov.z9t.me/mcp
+    headers:
+      Authorization: Bearer test-key-123
+    enabled: true
+    timeout: 300
+    connect_timeout: 90
+  skillmd:
+    url: http://100.123.250.84:8765/mcp
+    headers:
+      Authorization: Bearer 98add685d891d03677da88de289fcc0ec76efd75c1039b25cd47c76a558a12b7
+    enabled: true
+    timeout: 180
+    connect_timeout: 60
+  notebooklm:
+    url: http://100.123.250.84:18028/mcp
+    enabled: true
+    timeout: 180
+    connect_timeout: 60
+curator:
+  enabled: false
+  interval_hours: 87600
+plugins:
+  enabled:
+  - skill-factory
+  disabled: []

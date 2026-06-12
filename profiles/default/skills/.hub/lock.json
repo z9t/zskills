@@ -1,0 +1,935 @@
+{
+  "version": 1,
+  "installed": {
+    "hyperframes": {
+      "source": "url",
+      "identifier": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/optional-skills/creative/hyperframes/SKILL.md",
+      "trust_level": "community",
+      "scan_verdict": "caution",
+      "content_hash": "sha256:da32efe3b316e1a2",
+      "install_path": "hyperframes",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/optional-skills/creative/hyperframes/SKILL.md",
+        "awaiting_name": false
+      },
+      "installed_at": "2026-05-09T10:15:13.375493+00:00",
+      "updated_at": "2026-05-09T10:15:13.375500+00:00"
+    },
+    "domain-intel": {
+      "source": "official",
+      "identifier": "official/research/domain-intel",
+      "trust_level": "builtin",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:e0921184a3ed15a7",
+      "install_path": "research/domain-intel",
+      "files": [
+        "SKILL.md",
+        "scripts/domain_intel.py"
+      ],
+      "metadata": {},
+      "installed_at": "2026-05-20T15:18:01.257588+00:00",
+      "updated_at": "2026-05-20T15:18:01.257605+00:00"
+    },
+    "oss-forensics": {
+      "source": "official",
+      "identifier": "official/security/oss-forensics",
+      "trust_level": "builtin",
+      "scan_verdict": "dangerous",
+      "content_hash": "sha256:10f81c5b39e29529",
+      "install_path": "security/oss-forensics",
+      "files": [
+        "SKILL.md",
+        "references/recovery-techniques.md",
+        "references/github-archive-guide.md",
+        "references/evidence-types.md",
+        "references/investigation-templates.md",
+        "scripts/evidence-store.py",
+        "templates/malicious-package-report.md",
+        "templates/forensic-report.md"
+      ],
+      "metadata": {},
+      "installed_at": "2026-05-20T15:26:43.787244+00:00",
+      "updated_at": "2026-05-20T15:26:43.787254+00:00"
+    },
+    "solana": {
+      "source": "official",
+      "identifier": "official/blockchain/solana",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:468f98c7cd39fe4a",
+      "install_path": "blockchain/solana",
+      "files": [
+        "SKILL.md",
+        "scripts/solana_client.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.490158+00:00",
+      "updated_at": "2026-05-27T22:21:28.490158+00:00"
+    },
+    "one-three-one-rule": {
+      "source": "official",
+      "identifier": "official/communication/one-three-one-rule",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:0364ef5064afb843",
+      "install_path": "communication/one-three-one-rule",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.498361+00:00",
+      "updated_at": "2026-05-27T22:21:28.498361+00:00"
+    },
+    "3-statement-model": {
+      "source": "official",
+      "identifier": "official/finance/3-statement-model",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:db57ce74eb95f401",
+      "install_path": "finance/3-statement-model",
+      "files": [
+        "SKILL.md",
+        "references/formatting.md",
+        "references/formulas.md",
+        "references/sec-filings.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.500700+00:00",
+      "updated_at": "2026-05-27T22:21:28.500700+00:00"
+    },
+    "comps-analysis": {
+      "source": "official",
+      "identifier": "official/finance/comps-analysis",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:cc32f5167866f079",
+      "install_path": "finance/comps-analysis",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.501704+00:00",
+      "updated_at": "2026-05-27T22:21:28.501704+00:00"
+    },
+    "dcf-model": {
+      "source": "official",
+      "identifier": "official/finance/dcf-model",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:e79b9d1359871350",
+      "install_path": "finance/dcf-model",
+      "files": [
+        "SKILL.md",
+        "TROUBLESHOOTING.md",
+        "requirements.txt",
+        "scripts/validate_dcf.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.503800+00:00",
+      "updated_at": "2026-05-27T22:21:28.503800+00:00"
+    },
+    "excel-author": {
+      "source": "official",
+      "identifier": "official/finance/excel-author",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:a7b50cbb3ad67441",
+      "install_path": "finance/excel-author",
+      "files": [
+        "SKILL.md",
+        "scripts/recalc.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.504987+00:00",
+      "updated_at": "2026-05-27T22:21:28.504987+00:00"
+    },
+    "lbo-model": {
+      "source": "official",
+      "identifier": "official/finance/lbo-model",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:d54dcd27dc94e29d",
+      "install_path": "finance/lbo-model",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.505727+00:00",
+      "updated_at": "2026-05-27T22:21:28.505727+00:00"
+    },
+    "merger-model": {
+      "source": "official",
+      "identifier": "official/finance/merger-model",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:3322727eae7bd7ec",
+      "install_path": "finance/merger-model",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.506262+00:00",
+      "updated_at": "2026-05-27T22:21:28.506262+00:00"
+    },
+    "pptx-author": {
+      "source": "official",
+      "identifier": "official/finance/pptx-author",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:4ec63d16a63a7bcb",
+      "install_path": "finance/pptx-author",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.506836+00:00",
+      "updated_at": "2026-05-27T22:21:28.506836+00:00"
+    },
+    "neuroskill-bci": {
+      "source": "official",
+      "identifier": "official/health/neuroskill-bci",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:4c37d16f386ddb7d",
+      "install_path": "health/neuroskill-bci",
+      "files": [
+        "SKILL.md",
+        "references/api.md",
+        "references/metrics.md",
+        "references/protocols.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.510521+00:00",
+      "updated_at": "2026-05-27T22:21:28.510521+00:00"
+    },
+    "outlines": {
+      "source": "official",
+      "identifier": "official/mlops/inference/outlines",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:64c71ae5491d07e6",
+      "install_path": "mlops/inference/outlines",
+      "files": [
+        "SKILL.md",
+        "references/backends.md",
+        "references/examples.md",
+        "references/json_generation.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.515168+00:00",
+      "updated_at": "2026-05-27T22:21:28.515168+00:00"
+    },
+    "axolotl": {
+      "source": "official",
+      "identifier": "official/mlops/training/axolotl",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:08d6156e208d179a",
+      "install_path": "mlops/training/axolotl",
+      "files": [
+        "SKILL.md",
+        "references/api.md",
+        "references/dataset-formats.md",
+        "references/index.md",
+        "references/other.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.519377+00:00",
+      "updated_at": "2026-05-27T22:21:28.519377+00:00"
+    },
+    "trl-fine-tuning": {
+      "source": "official",
+      "identifier": "official/mlops/training/trl-fine-tuning",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:45f55cf60cf10a3a",
+      "install_path": "mlops/training/trl-fine-tuning",
+      "files": [
+        "SKILL.md",
+        "references/dpo-variants.md",
+        "references/grpo-training.md",
+        "references/online-rl.md",
+        "references/reward-modeling.md",
+        "references/sft-training.md",
+        "templates/basic_grpo_training.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.522864+00:00",
+      "updated_at": "2026-05-27T22:21:28.522864+00:00"
+    },
+    "unsloth": {
+      "source": "official",
+      "identifier": "official/mlops/training/unsloth",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:57a800707ecbbbd6",
+      "install_path": "mlops/training/unsloth",
+      "files": [
+        "SKILL.md",
+        "references/index.md",
+        "references/llms-full.md",
+        "references/llms-txt.md",
+        "references/llms.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.532073+00:00",
+      "updated_at": "2026-05-27T22:21:28.532073+00:00"
+    },
+    "1password": {
+      "source": "official",
+      "identifier": "official/security/1password",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:d5b68c504bedefa0",
+      "install_path": "security/1password",
+      "files": [
+        "SKILL.md",
+        "references/cli-examples.md",
+        "references/get-started.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.535711+00:00",
+      "updated_at": "2026-05-27T22:21:28.535711+00:00"
+    },
+    "sherlock": {
+      "source": "official",
+      "identifier": "official/security/sherlock",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:5c1da13887269a5e",
+      "install_path": "security/sherlock",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.539837+00:00",
+      "updated_at": "2026-05-27T22:21:28.539837+00:00"
+    },
+    "page-agent": {
+      "source": "official",
+      "identifier": "official/web-development/page-agent",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:d1bfdd031da222b1",
+      "install_path": "web-development/page-agent",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:28.540464+00:00",
+      "updated_at": "2026-05-27T22:21:28.540464+00:00"
+    },
+    "baoyu-article-illustrator": {
+      "source": "official",
+      "identifier": "official/creative/baoyu-article-illustrator",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:49c09a0ee50b2e59",
+      "install_path": "creative/baoyu-article-illustrator",
+      "files": [
+        "PORT_NOTES.md",
+        "SKILL.md",
+        "prompts/system.md",
+        "references/palettes/macaron.md",
+        "references/palettes/mono-ink.md",
+        "references/palettes/neon.md",
+        "references/palettes/warm.md",
+        "references/prompt-construction.md",
+        "references/style-presets.md",
+        "references/styles/blueprint.md",
+        "references/styles/chalkboard.md",
+        "references/styles/editorial.md",
+        "references/styles/elegant.md",
+        "references/styles/fantasy-animation.md",
+        "references/styles/flat-doodle.md",
+        "references/styles/flat.md",
+        "references/styles/ink-notes.md",
+        "references/styles/intuition-machine.md",
+        "references/styles/minimal.md",
+        "references/styles/nature.md",
+        "references/styles/notion.md",
+        "references/styles/pixel-art.md",
+        "references/styles/playful.md",
+        "references/styles/retro.md",
+        "references/styles/scientific.md",
+        "references/styles/screen-print.md",
+        "references/styles/sketch-notes.md",
+        "references/styles/sketch.md",
+        "references/styles/vector-illustration.md",
+        "references/styles/vintage.md",
+        "references/styles/warm.md",
+        "references/styles/watercolor.md",
+        "references/styles.md",
+        "references/usage.md",
+        "references/workflow.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:11.444289+00:00",
+      "updated_at": "2026-06-05T00:34:11.444289+00:00"
+    },
+    "baoyu-comic": {
+      "source": "official",
+      "identifier": "official/creative/baoyu-comic",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:4378c8ba82fd3649",
+      "install_path": "creative/baoyu-comic",
+      "files": [
+        "PORT_NOTES.md",
+        "SKILL.md",
+        "references/analysis-framework.md",
+        "references/art-styles/chalk.md",
+        "references/art-styles/ink-brush.md",
+        "references/art-styles/ligne-claire.md",
+        "references/art-styles/manga.md",
+        "references/art-styles/minimalist.md",
+        "references/art-styles/realistic.md",
+        "references/auto-selection.md",
+        "references/base-prompt.md",
+        "references/character-template.md",
+        "references/layouts/cinematic.md",
+        "references/layouts/dense.md",
+        "references/layouts/four-panel.md",
+        "references/layouts/mixed.md",
+        "references/layouts/splash.md",
+        "references/layouts/standard.md",
+        "references/layouts/webtoon.md",
+        "references/ohmsha-guide.md",
+        "references/partial-workflows.md",
+        "references/presets/concept-story.md",
+        "references/presets/four-panel.md",
+        "references/presets/ohmsha.md",
+        "references/presets/shoujo.md",
+        "references/presets/wuxia.md",
+        "references/storyboard-template.md",
+        "references/tones/action.md",
+        "references/tones/dramatic.md",
+        "references/tones/energetic.md",
+        "references/tones/neutral.md",
+        "references/tones/romantic.md",
+        "references/tones/vintage.md",
+        "references/tones/warm.md",
+        "references/workflow.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:11.461803+00:00",
+      "updated_at": "2026-06-05T00:34:11.461803+00:00"
+    },
+    "creative-ideation": {
+      "source": "official",
+      "identifier": "official/creative/creative-ideation",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:0045b1d6486f5e2e",
+      "install_path": "creative/creative-ideation",
+      "files": [
+        "SKILL.md",
+        "references/full-prompt-library.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:11.464494+00:00",
+      "updated_at": "2026-06-05T00:34:11.464494+00:00"
+    },
+    "pixel-art": {
+      "source": "official",
+      "identifier": "official/creative/pixel-art",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:b7ae08576dac501e",
+      "install_path": "creative/pixel-art",
+      "files": [
+        "ATTRIBUTION.md",
+        "SKILL.md",
+        "references/palettes.md",
+        "scripts/__init__.py",
+        "scripts/palettes.py",
+        "scripts/pixel_art.py",
+        "scripts/pixel_art_video.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:11.466749+00:00",
+      "updated_at": "2026-06-05T00:34:11.466749+00:00"
+    },
+    "minecraft-modpack-server": {
+      "source": "official",
+      "identifier": "official/gaming/minecraft-modpack-server",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:b10f2b1258e9012b",
+      "install_path": "gaming/minecraft-modpack-server",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:11.475241+00:00",
+      "updated_at": "2026-06-05T00:34:11.475241+00:00"
+    },
+    "pokemon-player": {
+      "source": "official",
+      "identifier": "official/gaming/pokemon-player",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:c1bc96fc9bb270c0",
+      "install_path": "gaming/pokemon-player",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:11.475796+00:00",
+      "updated_at": "2026-06-05T00:34:11.475796+00:00"
+    },
+    "dspy": {
+      "source": "official",
+      "identifier": "official/mlops/research/dspy",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:bbbe1148d27953a8",
+      "install_path": "mlops/research/dspy",
+      "files": [
+        "SKILL.md",
+        "references/examples.md",
+        "references/modules.md",
+        "references/optimizers.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:11.487078+00:00",
+      "updated_at": "2026-06-05T00:34:11.487078+00:00"
+    },
+    "antigravity-cli": {
+      "source": "official",
+      "identifier": "official/autonomous-ai-agents/antigravity-cli",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:24b3b9d41f29ddbf",
+      "install_path": "autonomous-ai-agents/antigravity-cli",
+      "files": [
+        "SKILL.md",
+        "references/cli-docs.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.838978+00:00",
+      "updated_at": "2026-06-11T16:09:57.838978+00:00"
+    },
+    "grok": {
+      "source": "official",
+      "identifier": "official/autonomous-ai-agents/grok",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:f4d352585de6502c",
+      "install_path": "autonomous-ai-agents/grok",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.848774+00:00",
+      "updated_at": "2026-06-11T16:09:57.848774+00:00"
+    },
+    "honcho": {
+      "source": "official",
+      "identifier": "official/autonomous-ai-agents/honcho",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:3092e450107aab14",
+      "install_path": "autonomous-ai-agents/honcho",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.849503+00:00",
+      "updated_at": "2026-06-11T16:09:57.849503+00:00"
+    },
+    "blender-mcp": {
+      "source": "official",
+      "identifier": "official/creative/blender-mcp",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:078712858b3b6e95",
+      "install_path": "creative/blender-mcp",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.869232+00:00",
+      "updated_at": "2026-06-11T16:09:57.869232+00:00"
+    },
+    "meme-generation": {
+      "source": "official",
+      "identifier": "official/creative/meme-generation",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:b6ae00d426008abc",
+      "install_path": "creative/meme-generation",
+      "files": [
+        "EXAMPLES.md",
+        "SKILL.md",
+        "scripts/.gitignore",
+        "scripts/generate_meme.py",
+        "scripts/templates.json"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.886869+00:00",
+      "updated_at": "2026-06-11T16:09:57.886869+00:00"
+    },
+    "docker-management": {
+      "source": "official",
+      "identifier": "official/devops/docker-management",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:b3b0513a7dc104fa",
+      "install_path": "devops/docker-management",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.890423+00:00",
+      "updated_at": "2026-06-11T16:09:57.890423+00:00"
+    },
+    "pinggy-tunnel": {
+      "source": "official",
+      "identifier": "official/devops/pinggy-tunnel",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:e3068d936a7b5b07",
+      "install_path": "devops/pinggy-tunnel",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.891069+00:00",
+      "updated_at": "2026-06-11T16:09:57.891069+00:00"
+    },
+    "adversarial-ux-test": {
+      "source": "official",
+      "identifier": "official/dogfood/adversarial-ux-test",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:e2b5234a7ea6857b",
+      "install_path": "dogfood/adversarial-ux-test",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.891589+00:00",
+      "updated_at": "2026-06-11T16:09:57.891589+00:00"
+    },
+    "agentmail": {
+      "source": "official",
+      "identifier": "official/email/agentmail",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:6e11274d6038cf0e",
+      "install_path": "email/agentmail",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.892085+00:00",
+      "updated_at": "2026-06-11T16:09:57.892085+00:00"
+    },
+    "mcporter": {
+      "source": "official",
+      "identifier": "official/mcp/mcporter",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:7b74dfd40934979e",
+      "install_path": "mcp/mcporter",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.906381+00:00",
+      "updated_at": "2026-06-11T16:09:57.906381+00:00"
+    },
+    "openclaw-migration": {
+      "source": "official",
+      "identifier": "official/migration/openclaw-migration",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:f714b94fa4ba316f",
+      "install_path": "migration/openclaw-migration",
+      "files": [
+        "SKILL.md",
+        "scripts/openclaw_to_hermes.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.908724+00:00",
+      "updated_at": "2026-06-11T16:09:57.908724+00:00"
+    },
+    "here-now": {
+      "source": "official",
+      "identifier": "official/productivity/here-now",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:6370b5bff0d63798",
+      "install_path": "productivity/here-now",
+      "files": [
+        "SKILL.md",
+        "scripts/drive.sh",
+        "scripts/publish.sh"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.932249+00:00",
+      "updated_at": "2026-06-11T16:09:57.932249+00:00"
+    },
+    "shop-app": {
+      "source": "official",
+      "identifier": "official/productivity/shop-app",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:97afafe6413c0d47",
+      "install_path": "productivity/shop-app",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.933120+00:00",
+      "updated_at": "2026-06-11T16:09:57.933120+00:00"
+    },
+    "shopify": {
+      "source": "official",
+      "identifier": "official/productivity/shopify",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:1329b36031a6fe08",
+      "install_path": "productivity/shopify",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.933746+00:00",
+      "updated_at": "2026-06-11T16:09:57.933746+00:00"
+    },
+    "siyuan": {
+      "source": "official",
+      "identifier": "official/productivity/siyuan",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:822840419c6a7fa4",
+      "install_path": "productivity/siyuan",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.934551+00:00",
+      "updated_at": "2026-06-11T16:09:57.934551+00:00"
+    },
+    "duckduckgo-search": {
+      "source": "official",
+      "identifier": "official/research/duckduckgo-search",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:25ae5cbdbb2bff0b",
+      "install_path": "research/duckduckgo-search",
+      "files": [
+        "SKILL.md",
+        "scripts/duckduckgo.sh"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.938728+00:00",
+      "updated_at": "2026-06-11T16:09:57.938728+00:00"
+    },
+    "gitnexus-explorer": {
+      "source": "official",
+      "identifier": "official/research/gitnexus-explorer",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:14e16f82ace77451",
+      "install_path": "research/gitnexus-explorer",
+      "files": [
+        "SKILL.md",
+        "scripts/proxy.mjs"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.939898+00:00",
+      "updated_at": "2026-06-11T16:09:57.939898+00:00"
+    },
+    "qmd": {
+      "source": "official",
+      "identifier": "official/research/qmd",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:ac5081bf93120fed",
+      "install_path": "research/qmd",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.950924+00:00",
+      "updated_at": "2026-06-11T16:09:57.950924+00:00"
+    },
+    "scrapling": {
+      "source": "official",
+      "identifier": "official/research/scrapling",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:d360d73e74744838",
+      "install_path": "research/scrapling",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.951500+00:00",
+      "updated_at": "2026-06-11T16:09:57.951500+00:00"
+    },
+    "searxng-search": {
+      "source": "official",
+      "identifier": "official/research/searxng-search",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:c9ae969f045fa519",
+      "install_path": "research/searxng-search",
+      "files": [
+        "SKILL.md",
+        "scripts/searxng.sh"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.952438+00:00",
+      "updated_at": "2026-06-11T16:09:57.952438+00:00"
+    },
+    "code-wiki": {
+      "source": "official",
+      "identifier": "official/software-development/code-wiki",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:d4801ac0398deaf4",
+      "install_path": "software-development/code-wiki",
+      "files": [
+        "SKILL.md",
+        "templates/README.md",
+        "templates/architecture.md",
+        "templates/getting-started.md",
+        "templates/module.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.963496+00:00",
+      "updated_at": "2026-06-11T16:09:57.963496+00:00"
+    },
+    "rest-graphql-debug": {
+      "source": "official",
+      "identifier": "official/software-development/rest-graphql-debug",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:95ecead5a6c1dcc7",
+      "install_path": "software-development/rest-graphql-debug",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.964359+00:00",
+      "updated_at": "2026-06-11T16:09:57.964359+00:00"
+    },
+    "subagent-driven-development": {
+      "source": "official",
+      "identifier": "official/software-development/subagent-driven-development",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:9cff560d47bf745d",
+      "install_path": "software-development/subagent-driven-development",
+      "files": [
+        "SKILL.md",
+        "references/context-budget-discipline.md",
+        "references/gates-taxonomy.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-11T16:09:57.965834+00:00",
+      "updated_at": "2026-06-11T16:09:57.965834+00:00"
+    }
+  }
+}

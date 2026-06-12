@@ -1,0 +1,31 @@
+name: tdd
+description: "Test-driven development with red-green-refactor loop. Use when user wants to build features or fix bugs using TDD, mentions red-green-refactor, wants integration tests, or asks for test-first development."
+tagline: "🔴🟢🔵 red-green-refactor TDD loop"
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: deep-modules.md
+    dest:   deep-modules.md
+    mode:   0o0700
+    raw:    true
+  - source: interface-design.md
+    dest:   interface-design.md
+    mode:   0o0700
+    raw:    true
+  - source: mocking.md
+    dest:   mocking.md
+    mode:   0o0700
+    raw:    true
+  - source: refactoring.md
+    dest:   refactoring.md
+    mode:   0o0700
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true
+  - source: tests.md
+    dest:   tests.md
+    mode:   0o0700
+    raw:    true

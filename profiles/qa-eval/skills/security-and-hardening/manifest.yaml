@@ -1,0 +1,10 @@
+name: security-and-hardening
+description: "Use when building anything that accepts user input, implements auth, stores sensitive data, integrates external APIs, adds file uploads, or handles payment or PII data."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

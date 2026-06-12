@@ -1,0 +1,8 @@
+# <profile> — Hermes Profile Distribution
+
+name: <profile>
+version: 0.1.0
+description: <one-line description>
+author: <your name>
+env_vars:
+  - OPENAI_API_KEY

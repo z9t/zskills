@@ -1,0 +1,79 @@
+# Hermes CLI Skin — Quick Reference
+
+Minimal skin YAML for an agent with personality. Browns/warm golds = austere solicitor's office. Full skin with spinner faces, thinking verbs, and branding.
+
+```yaml
+name: my-agent
+description: Short description
+
+# Colors — warm, muted, brown-toned
+colors:
+  banner_border: "#8B7355"
+  banner_title: "#DAA520"
+  banner_accent: "#CD853F"
+  banner_dim: "#A0522D"
+  banner_text: "#F5DEB3"
+  ui_accent: "#CD853F"
+  ui_label: "#DAA520"
+  ui_ok: "#6B8E23"
+  ui_error: "#CD5C5C"
+  ui_warn: "#DAA520"
+  prompt: "#F5DEB3"
+  input_rule: "#8B7355"
+  response_border: "#DAA520"
+  status_bar_bg: "#2C1810"
+  status_bar_text: "#C4A882"
+  status_bar_strong: "#DAA520"
+  status_bar_dim: "#8B8682"
+  status_bar_good: "#8FBCF8"
+  status_bar_warn: "#DAA520"
+  status_bar_bad: "#CD853F"
+  status_bar_critical: "#CD5C5C"
+  session_label: "#DAA520"
+  session_border: "#8B8682"
+  completion_menu_bg: "#2C1810"
+  completion_menu_current_bg: "#5C4033"
+
+# Spinner — faces and verbs during API calls
+spinner:
+  waiting_faces:
+    - "(😰)"
+    - "(📋)"
+  thinking_faces:
+    - "(🤔)"
+    - "(⚖️)"
+  thinking_verbs:
+    - "finding the vibe"
+    - "checking the files"
+    - "summing up"
+  wings:
+    - ["⚖️ ", " ⚖️"]
+    - ["📋 ", " 📋"]
+
+# Branding
+branding:
+  agent_name: "My Agent"
+  welcome: "What can I help with?"
+  goodbye: "Done. ☕"
+  response_label: " ⚖️ My Agent "
+  prompt_symbol: "❯"
+  help_header: "Commands:"
+
+# Tool styling
+tool_prefix: "┊"
+tool_emojis:
+  terminal: "🖨️"
+  web_search: "🔍"
+  file: "📋"
+  read_file: "📖"
+  write_file: "✍️"
+  patch: "🔧"
+```
+
+## Skin Storage
+
+- Built-in skins: `~/.hermes/hermes-agent/hermes_cli/skin_engine.py` (hardcoded)
+- User skins: `~/.hermes/skins/<name>.yaml`
+- Profile skins: `~/.hermes/profiles/<name>/skins/<name>.yaml`
+
+Reference in config: `display.skin: <name>`

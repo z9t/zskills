@@ -1,0 +1,33 @@
+{
+  "archive_checksum_file": "CHECKSUMS.sha256",
+  "profiles_published": [
+    "agent-eval",
+    "animator",
+    "architect",
+    "browserqa",
+    "builder",
+    "default",
+    "dennis",
+    "denuto",
+    "designer",
+    "knall",
+    "knowall",
+    "macsec",
+    "minim",
+    "perfeng",
+    "qa-eval",
+    "research",
+    "scout",
+    "seek",
+    "soop"
+  ],
+  "profiles_skipped": [
+    "mia-ollama",
+    "noelhelp",
+    "noel-hand"
+  ],
+  "repo": "z9t/zskills",
+  "sanitization": "Repacked from parent sanitized tarballs, additionally excluding hidden skill archives, curator backups/state, usage/audit logs, locks, caches, runtime/session/log/state/credential paths, links, and known private/secret-bearing skills detected during content review.",
+  "source_artifacts": "/Volumes/500gb-hfs/hermes_profile_exports/t_49d3e052_sanitized",
+  "source_parent_task": "t_49d3e052"
+}

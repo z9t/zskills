@@ -1,0 +1,22 @@
+name: task-decomposition-and-routing
+description: "Use when a large ambiguous task must be broken into subtasks, routed across scripts and model tiers, or converted into repeatable evaluations. Triggers on break this down, route this across agents, Gemma/GPT mini/Haiku can do the boring parts, reserve Opus/GPT-5.5 for judgment, turn these milestones/prompts into tests, evaluate worker outputs, or distill this into scripts/skills. Built from the dēmos milestone time-sink and the 2026-04-26 chat-index repair."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: agents/openai.yaml
+    dest:   agents/openai.yaml
+    mode:   0o0644
+    raw:    true
+  - source: references/demos-fixture-extraction.md
+    dest:   references/demos-fixture-extraction.md
+    mode:   0o0644
+    raw:    true
+  - source: scripts/extract_demos_task_fixtures.py
+    dest:   scripts/extract_demos_task_fixtures.py
+    mode:   0o0755
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

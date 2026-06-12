@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "installed": {
+    "hyperframes": {
+      "source": "url",
+      "identifier": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/optional-skills/creative/hyperframes/SKILL.md",
+      "trust_level": "community",
+      "scan_verdict": "caution",
+      "content_hash": "sha256:da32efe3b316e1a2",
+      "install_path": "hyperframes",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/optional-skills/creative/hyperframes/SKILL.md",
+        "awaiting_name": false
+      },
+      "installed_at": "2026-05-09T10:15:13.375493+00:00",
+      "updated_at": "2026-05-09T10:15:13.375500+00:00"
+    },
+    "solana": {
+      "source": "official",
+      "identifier": "official/blockchain/solana",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:468f98c7cd39fe4a",
+      "install_path": "blockchain/solana",
+      "files": [
+        "SKILL.md",
+        "scripts/solana_client.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.423440+00:00",
+      "updated_at": "2026-05-27T22:21:32.423440+00:00"
+    },
+    "one-three-one-rule": {
+      "source": "official",
+      "identifier": "official/communication/one-three-one-rule",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:0364ef5064afb843",
+      "install_path": "communication/one-three-one-rule",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.429282+00:00",
+      "updated_at": "2026-05-27T22:21:32.429282+00:00"
+    },
+    "adversarial-ux-test": {
+      "source": "official",
+      "identifier": "official/dogfood/adversarial-ux-test",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:e2b5234a7ea6857b",
+      "install_path": "dogfood/adversarial-ux-test",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.429723+00:00",
+      "updated_at": "2026-05-27T22:21:32.429723+00:00"
+    },
+    "3-statement-model": {
+      "source": "official",
+      "identifier": "official/finance/3-statement-model",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:db57ce74eb95f401",
+      "install_path": "finance/3-statement-model",
+      "files": [
+        "SKILL.md",
+        "references/formatting.md",
+        "references/formulas.md",
+        "references/sec-filings.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.432074+00:00",
+      "updated_at": "2026-05-27T22:21:32.432074+00:00"
+    },
+    "comps-analysis": {
+      "source": "official",
+      "identifier": "official/finance/comps-analysis",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:cc32f5167866f079",
+      "install_path": "finance/comps-analysis",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.432903+00:00",
+      "updated_at": "2026-05-27T22:21:32.432903+00:00"
+    },
+    "dcf-model": {
+      "source": "official",
+      "identifier": "official/finance/dcf-model",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:e79b9d1359871350",
+      "install_path": "finance/dcf-model",
+      "files": [
+        "SKILL.md",
+        "TROUBLESHOOTING.md",
+        "requirements.txt",
+        "scripts/validate_dcf.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.434698+00:00",
+      "updated_at": "2026-05-27T22:21:32.434698+00:00"
+    },
+    "excel-author": {
+      "source": "official",
+      "identifier": "official/finance/excel-author",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:a7b50cbb3ad67441",
+      "install_path": "finance/excel-author",
+      "files": [
+        "SKILL.md",
+        "scripts/recalc.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.435627+00:00",
+      "updated_at": "2026-05-27T22:21:32.435627+00:00"
+    },
+    "lbo-model": {
+      "source": "official",
+      "identifier": "official/finance/lbo-model",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:d54dcd27dc94e29d",
+      "install_path": "finance/lbo-model",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.436352+00:00",
+      "updated_at": "2026-05-27T22:21:32.436352+00:00"
+    },
+    "merger-model": {
+      "source": "official",
+      "identifier": "official/finance/merger-model",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:3322727eae7bd7ec",
+      "install_path": "finance/merger-model",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.436775+00:00",
+      "updated_at": "2026-05-27T22:21:32.436775+00:00"
+    },
+    "pptx-author": {
+      "source": "official",
+      "identifier": "official/finance/pptx-author",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:4ec63d16a63a7bcb",
+      "install_path": "finance/pptx-author",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.437118+00:00",
+      "updated_at": "2026-05-27T22:21:32.437118+00:00"
+    },
+    "neuroskill-bci": {
+      "source": "official",
+      "identifier": "official/health/neuroskill-bci",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:4c37d16f386ddb7d",
+      "install_path": "health/neuroskill-bci",
+      "files": [
+        "SKILL.md",
+        "references/api.md",
+        "references/metrics.md",
+        "references/protocols.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.440971+00:00",
+      "updated_at": "2026-05-27T22:21:32.440971+00:00"
+    },
+    "outlines": {
+      "source": "official",
+      "identifier": "official/mlops/inference/outlines",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:64c71ae5491d07e6",
+      "install_path": "mlops/inference/outlines",
+      "files": [
+        "SKILL.md",
+        "references/backends.md",
+        "references/examples.md",
+        "references/json_generation.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.450352+00:00",
+      "updated_at": "2026-05-27T22:21:32.450352+00:00"
+    },
+    "axolotl": {
+      "source": "official",
+      "identifier": "official/mlops/training/axolotl",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:08d6156e208d179a",
+      "install_path": "mlops/training/axolotl",
+      "files": [
+        "SKILL.md",
+        "references/api.md",
+        "references/dataset-formats.md",
+        "references/index.md",
+        "references/other.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.462471+00:00",
+      "updated_at": "2026-05-27T22:21:32.462471+00:00"
+    },
+    "trl-fine-tuning": {
+      "source": "official",
+      "identifier": "official/mlops/training/trl-fine-tuning",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:45f55cf60cf10a3a",
+      "install_path": "mlops/training/trl-fine-tuning",
+      "files": [
+        "SKILL.md",
+        "references/dpo-variants.md",
+        "references/grpo-training.md",
+        "references/online-rl.md",
+        "references/reward-modeling.md",
+        "references/sft-training.md",
+        "templates/basic_grpo_training.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.465778+00:00",
+      "updated_at": "2026-05-27T22:21:32.465778+00:00"
+    },
+    "unsloth": {
+      "source": "official",
+      "identifier": "official/mlops/training/unsloth",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:57a800707ecbbbd6",
+      "install_path": "mlops/training/unsloth",
+      "files": [
+        "SKILL.md",
+        "references/index.md",
+        "references/llms-full.md",
+        "references/llms-txt.md",
+        "references/llms.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.525644+00:00",
+      "updated_at": "2026-05-27T22:21:32.525644+00:00"
+    },
+    "1password": {
+      "source": "official",
+      "identifier": "official/security/1password",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:d5b68c504bedefa0",
+      "install_path": "security/1password",
+      "files": [
+        "SKILL.md",
+        "references/cli-examples.md",
+        "references/get-started.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.528707+00:00",
+      "updated_at": "2026-05-27T22:21:32.528707+00:00"
+    },
+    "oss-forensics": {
+      "source": "official",
+      "identifier": "official/security/oss-forensics",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:01b7476c7bb61c7f",
+      "install_path": "security/oss-forensics",
+      "files": [
+        "SKILL.md",
+        "references/evidence-types.md",
+        "references/github-archive-guide.md",
+        "references/investigation-templates.md",
+        "references/recovery-techniques.md",
+        "scripts/evidence-store.py",
+        "templates/forensic-report.md",
+        "templates/malicious-package-report.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.531676+00:00",
+      "updated_at": "2026-05-27T22:21:32.531676+00:00"
+    },
+    "sherlock": {
+      "source": "official",
+      "identifier": "official/security/sherlock",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:5c1da13887269a5e",
+      "install_path": "security/sherlock",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.532611+00:00",
+      "updated_at": "2026-05-27T22:21:32.532611+00:00"
+    },
+    "page-agent": {
+      "source": "official",
+      "identifier": "official/web-development/page-agent",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:d1bfdd031da222b1",
+      "install_path": "web-development/page-agent",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-05-27T22:21:32.533183+00:00",
+      "updated_at": "2026-05-27T22:21:32.533183+00:00"
+    },
+    "creative-ideation": {
+      "source": "official",
+      "identifier": "official/creative/creative-ideation",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:0045b1d6486f5e2e",
+      "install_path": "creative/creative-ideation",
+      "files": [
+        "SKILL.md",
+        "references/full-prompt-library.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:18.612038+00:00",
+      "updated_at": "2026-06-05T00:34:18.612038+00:00"
+    },
+    "minecraft-modpack-server": {
+      "source": "official",
+      "identifier": "official/gaming/minecraft-modpack-server",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:b10f2b1258e9012b",
+      "install_path": "gaming/minecraft-modpack-server",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:18.626538+00:00",
+      "updated_at": "2026-06-05T00:34:18.626538+00:00"
+    },
+    "pokemon-player": {
+      "source": "official",
+      "identifier": "official/gaming/pokemon-player",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:c1bc96fc9bb270c0",
+      "install_path": "gaming/pokemon-player",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:18.627255+00:00",
+      "updated_at": "2026-06-05T00:34:18.627255+00:00"
+    },
+    "dspy": {
+      "source": "official",
+      "identifier": "official/mlops/research/dspy",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:bbbe1148d27953a8",
+      "install_path": "mlops/research/dspy",
+      "files": [
+        "SKILL.md",
+        "references/examples.md",
+        "references/modules.md",
+        "references/optimizers.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-06-05T00:34:18.643605+00:00",
+      "updated_at": "2026-06-05T00:34:18.643605+00:00"
+    }
+  }
+}

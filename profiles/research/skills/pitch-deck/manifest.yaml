@@ -1,0 +1,33 @@
+name: pitch-deck
+description: 'Populates investment banking pitch deck templates with data from source
+  files. Use when: user provides a PowerPoint template to fill in, user has source
+  data (Excel/CSV) to populate into slides, user mentions populating or filling a
+  pitch deck template, or user needs to transfer data into existing slide layouts.
+  Not for creating presentations from scratch.'
+tags:
+- ported
+- financial
+- promoted-cross-domain
+vars: {}
+files:
+- source: reference/calculation-standards.md
+  dest: reference/calculation-standards.md
+  mode: 0o0644
+  raw: true
+- source: reference/formatting-standards.md
+  dest: reference/formatting-standards.md
+  mode: 0o0644
+  raw: true
+- source: reference/slide-templates.md
+  dest: reference/slide-templates.md
+  mode: 0o0644
+  raw: true
+- source: reference/xml-reference.md
+  dest: reference/xml-reference.md
+  mode: 0o0644
+  raw: true
+- source: SKILL.md
+  dest: SKILL.md
+  mode: 0o0644
+  raw: true
+hidden: false

@@ -1,0 +1,25 @@
+name: default
+version: 0.1.0
+description: Default Hermes profile distribution. Install with --name because Hermes
+  reserves the literal default profile name.
+author: Max
+env_vars:
+- AA_API_KEY
+- ANTHROPIC_API_KEY
+- ANTHROPIC_TOKEN
+- BWS_ACCESS_TOKEN
+- BW_ACCESS_TOKEN
+- DEEPSEEK_API_KEY
+- ELEVENLABS_API_KEY
+- FIRECRAWL_API_KEY
+- GEMINI_API_KEY
+- GLM_API_KEY
+- GOOGLE_API_KEY
+- KIMI_API_KEY
+- MINIMAX_API_KEY
+- MISTRAL_API_KEY
+- OPENAI_API_KEY
+- OPENROUTER_API_KEY
+- SUDO_PASSWORD
+- TS_API_KEY
+- XAI_API_KEY

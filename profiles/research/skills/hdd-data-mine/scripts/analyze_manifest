@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import json
+import re
+import argparse
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+from typing import Any
+import os
+
+
+DEFAULT_MANIFEST = os.environ.get(
+    "HDM_MANIFEST",
+    str(Path.home() / "know/hdd_data_mine/AA/hdd-data-mine-manifest.jsonl"),
+)
+DEFAULT_OUT_DIR = os.environ.get(
+    "HDM_OUT_DIR",
+    str(Path.home() / "know/hdd_data_mine/AA/analysis"),
+)
+
+WINDOW_START = "2026-03-20T00:00:00Z"
+WINDOW_END = "2026-04-05T23:59:59Z"
+
+STRICT_EVAL_TERMS = (
+    "evalreport",
+    "evalbrief",
+    "evalstamp",
+    "evaluation",
+    "rubric",
+    "benchmark",
+    "harness",
+    "judge",
+    "score",
+)
+SESSION_TERMS = (
+    "codex",
+    "claude",
+    "hermes",
+    "chat",
+    "conversation",
+    "transcript",
+    "rollout",
+    "history",
+    "session",
+)
+PLANNING_TERMS = (
+    "plan",
+    "roadmap",
+    "brief",
+    "spec",
+    "prd",
+    "adr",
+    "design",
+    "handoff",
+    "report",
+    "audit",
+    "review",
+    "memory",
+    "context",
+)
+PROJECT_MARKERS = {
+    "readme": "README",
+    "readme.md": "README.md",
+    "agents.md": "AGENTS.md",
+    "claude.md": "CLAUDE.md",
+    "todo": "TODO",
+    "todo.md": "TODO.md",
+    "next": "NEXT",
+    "next.md": "NEXT.md",
+    "package.json": "package.json",
+    "pyproject.toml": "pyproject.toml",
+}
+DB_EXTS = {".sqlite", ".db", ".sqlite3"}
+ARCHIVE_EXTS = {".zip", ".tar", ".tgz", ".gz", ".bz2", ".xz", ".7z", ".rar", ".dmg"}
+DEPRIORITIZE_SEGMENTS = {
+    "node_modules",
+    ".cache",
+    ".npm",
+    ".rustup",
+    "site-packages",
+    "vendor_imports",
+    ".git",
+    "__pycache__",
+}
+
+
+def parse_dt(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def ext_for(path: str) -> str:
+    name = PurePosixPath(path).name
+    if name.endswith(".tar.gz"):
+        return ".tar.gz"
+    return PurePosixPath(path).suffix.lower()
+
+
+def compact_row(row: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "path": row.get("path"),
+        "kind": row.get("kind"),
+        "size": row.get("size"),
+        "mtime": row.get("mtime"),
+        "depth": row.get("depth"),
+        "extension": ext_for(str(row.get("path") or "")),
+        "root": row.get("root"),
+    }
+
+
+def add_sample(bucket: list[dict[str, Any]], row: dict[str, Any], limit: int = 100) -> None:
+    if len(bucket) < limit:
+        bucket.append(compact_row(row))
+
+
+def top_root_for(path: str, root: str | None = None, levels: int = 5) -> str:
+    if root and root != path:
+        return root
+    parts = [p for p in PurePosixPath(path).parts if p != "/"]
+    if not parts:
+        return path
+    return "/" + "/".join(parts[: min(levels, len(parts))])
+
+
+def group_archive_root(path: str, root: str | None = None) -> str:
+    parts = list(PurePosixPath(path).parts)
+    for i, part in enumerate(parts):
+        low = part.lower()
+        if (
+            low.endswith((".zip", ".tar", ".tar.gz", ".tgz", ".7z", ".rar", ".dmg"))
+            or "archive" in low
+            or "backup" in low
+            or "pack-" in low
+        ):
+            return PurePosixPath(*parts[: i + 1]).as_posix()
+    return top_root_for(path, root)
+
+
+def priority_group_root(path: str, root: str | None = None) -> str:
+    path_l = path.lower()
+    anchors = (
+        "/eval/raw_chat_sessions/chat-source-dumps",
+        "/eval/raw_chat_sessions/chat-index/source-packs",
+        "/eval/raw_chat_sessions",
+        "/.codex/sessions",
+        "/.claude/projects",
+        "/.hermes/sessions",
+        "/m2/tar_archives",
+        "/m2/restored",
+        "/dotfoldersm2/.codex",
+        "/dotfoldersm2/.claude",
+        "/dotfoldersm2/.hermes",
+    )
+    for anchor in anchors:
+        idx = path_l.find(anchor)
+        if idx >= 0:
+            return path[: idx + len(anchor)]
+    return group_archive_root(path, root)
+
+
+def has_segment(path_l: str, segment: str) -> bool:
+    return f"/{segment}/" in path_l or path_l.endswith(f"/{segment}")
+
+
+def is_deprioritized(path_l: str) -> bool:
+    if "/.git/objects/" in path_l or "/plugins/cache/" in path_l or "/plugin-cache/" in path_l:
+        return True
+    return any(has_segment(path_l, seg) for seg in DEPRIORITIZE_SEGMENTS)
+
+
+def md_line(row: dict[str, Any]) -> str:
+    size = row.get("size")
+    return (
+        f"- `{row.get('path')}`"
+        f" | {row.get('kind')}"
+        f" | size={size if size is not None else ''}"
+        f" | mtime={row.get('mtime') or ''}"
+        f" | depth={row.get('depth')}"
+        f" | ext={row.get('extension') or ''}"
+    )
+
+
+def priority_score(path_l: str, row: dict[str, Any]) -> tuple[int, str]:
+    if any(term in path_l for term in ("/raw_chat_sessions/", "session_logs_private", "chat-source-dumps", "agent-chat-history-pack")):
+        return 100, "raw session archives"
+    if any(term in path_l for term in ("/.codex/sessions", "/.claude/projects", "/.hermes/sessions", "/hermes/pastes")):
+        return 96, "raw session archives"
+    if any(term in path_l for term in ("/m2/restored/", "/dotfoldersm2/.codex", "/dotfoldersm2/.claude", "/dotfoldersm2/.hermes", "/m2/home_")):
+        return 86, "M2 restored home and agent state"
+    if any(term in path_l for term in ("/.codex/", "/.claude/", "/.hermes/")):
+        return 78, "agent state roots"
+    name_l = PurePosixPath(str(row.get("path") or "")).name.lower()
+    if name_l in PROJECT_MARKERS or row.get("extension") in {".toml", ".json"} and any(x in name_l for x in ("package", "project")):
+        return 66, "project source archives"
+    if any(term in path_l for term in ("/docs/evals", "/eval/", "/evals/", "source-pack", "pack-2026")):
+        return 58, "docs/evals and source packs"
+    if row.get("extension") in DB_EXTS or "evalstamp" in path_l or "chat_index.sqlite" in path_l:
+        return 52, "databases and ledgers"
+    if row.get("extension") in {".md", ".html", ".jsonl"}:
+        return 36, "metadata documents"
+    return 10, "other"
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Stream a hdd_data_mine JSONL manifest and write compact metadata-only "
+            "project, session, eval-gap, and import-priority reports."
+        )
+    )
+    parser.add_argument(
+        "--manifest",
+        default=DEFAULT_MANIFEST,
+        help=f"JSONL manifest to analyze, default: {DEFAULT_MANIFEST}",
+    )
+    parser.add_argument(
+        "--out-dir",
+        default=DEFAULT_OUT_DIR,
+        help=f"report output directory, default: {DEFAULT_OUT_DIR}",
+    )
+    parser.add_argument(
+        "--window-start",
+        default=WINDOW_START,
+        help=f"inclusive eval-gap window start, default: {WINDOW_START}",
+    )
+    parser.add_argument(
+        "--window-end",
+        default=WINDOW_END,
+        help=f"inclusive eval-gap window end, default: {WINDOW_END}",
+    )
+    return parser
+
+
+def main() -> None:
+    args = build_parser().parse_args()
+    manifest = args.manifest
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    categories: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    root_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    totals: Counter[str] = Counter()
+    eval_broad: list[dict[str, Any]] = []
+    eval_strict: list[dict[str, Any]] = []
+    eval_broad_total = 0
+    eval_strict_total = 0
+    eval_container_total = 0
+    eval_container_samples: list[dict[str, Any]] = []
+    priority_roots: dict[str, dict[str, Any]] = {}
+
+    start = parse_dt(args.window_start)
+    end = parse_dt(args.window_end)
+    assert start and end
+
+    with open(manifest, "r", encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            path = str(row.get("path") or "")
+            path_l = path.lower()
+            name_l = PurePosixPath(path).name.lower()
+            ext = ext_for(path)
+            row["extension"] = ext
+            root = str(row.get("root") or top_root_for(path))
+            group_root = group_archive_root(path, root)
+
+            cats: list[str] = []
+            if any(term in path_l for term in SESSION_TERMS):
+                cats.append("sessions")
+            if ext == ".md" and any(term in name_l or f"/{term}" in path_l for term in PLANNING_TERMS):
+                cats.append("planning_md")
+            if name_l in PROJECT_MARKERS or name_l in {"todo.txt", "next.txt"}:
+                cats.append("project_markers")
+            if ext in {".html", ".htm"} and ("index" in name_l or "catalog" in name_l):
+                cats.append("html_indexes")
+            if ext in DB_EXTS or name_l in {"logs_2.sqlite", "chat_index.sqlite", "session_eval.sqlite"} or "evalstamp" in path_l:
+                cats.append("databases")
+            if "manifest" in name_l or "/manifest" in path_l:
+                cats.append("manifests")
+            if ext in ARCHIVE_EXTS or "archive" in path_l or "backup" in path_l:
+                cats.append("archives")
+
+            for cat in cats:
+                totals[cat] += 1
+                add_sample(categories[cat], row)
+                root_counts[cat][group_root] += 1
+
+            mtime = parse_dt(row.get("mtime"))
+            in_window = bool(mtime and start <= mtime <= end)
+            if in_window:
+                under_eval_raw = bool(re.search(r"/eval(s)?/(raw|raw_chat_sessions)(/|$)", path_l))
+                evalish_container = bool(re.search(r"/eval(s|uation)?(/|$)", path_l)) or under_eval_raw
+                strict_hit = any(term in path_l for term in STRICT_EVAL_TERMS)
+                if evalish_container or strict_hit:
+                    eval_broad_total += 1
+                    item = compact_row(row)
+                    item["under_eval_raw_container"] = under_eval_raw
+                    item["actual_eval_artifact"] = strict_hit
+                    if len(eval_broad) < 250:
+                        eval_broad.append(item)
+                    if under_eval_raw:
+                        eval_container_total += 1
+                        if len(eval_container_samples) < 100:
+                            eval_container_samples.append(item)
+                if strict_hit:
+                    eval_strict_total += 1
+                    item = compact_row(row)
+                    item["under_eval_raw_container"] = under_eval_raw
+                    item["actual_eval_artifact"] = True
+                    if len(eval_strict) < 250:
+                        eval_strict.append(item)
+
+            if cats:
+                score, reason = priority_score(path_l, row)
+                if is_deprioritized(path_l):
+                    score -= 35
+                    reason = f"deprioritized dependency/cache: {reason}"
+                priority_root = priority_group_root(path, root)
+                entry = priority_roots.setdefault(
+                    priority_root,
+                    {
+                        "root": priority_root,
+                        "score": score,
+                        "reason": reason,
+                        "count": 0,
+                        "categories": Counter(),
+                        "samples": [],
+                    },
+                )
+                entry["score"] = max(entry["score"], score)
+                if score >= entry["score"]:
+                    entry["reason"] = reason
+                entry["count"] += 1
+                for cat in cats:
+                    entry["categories"][cat] += 1
+                add_sample(entry["samples"], row, limit=10)
+
+    project_json = {
+        "manifest": manifest,
+        "category_totals": dict(totals),
+        "categories": {},
+    }
+    for cat in sorted(totals):
+        project_json["categories"][cat] = {
+            "total": totals[cat],
+            "top_roots": root_counts[cat].most_common(100),
+            "samples": categories[cat],
+        }
+
+    eval_json = {
+        "manifest": manifest,
+        "date_window": {"start": args.window_start, "end": args.window_end},
+        "broad_eval_container_or_term_hits": eval_broad_total,
+        "strict_actual_eval_artifact_hits": eval_strict_total,
+        "under_eval_raw_container_hits": eval_container_total,
+        "strict_terms": STRICT_EVAL_TERMS,
+        "broad_samples": eval_broad,
+        "under_eval_raw_container_samples": eval_container_samples,
+        "strict_samples": eval_strict,
+    }
+
+    priority = sorted(priority_roots.values(), key=lambda x: (x["score"], x["count"]), reverse=True)
+    priority_json = []
+    for item in priority:
+        priority_json.append(
+            {
+                "root": item["root"],
+                "score": item["score"],
+                "reason": item["reason"],
+                "count": item["count"],
+                "categories": dict(item["categories"]),
+                "samples": item["samples"],
+            }
+        )
+
+    with open(out_dir / "project-info-locations.json", "w", encoding="utf-8") as handle:
+        json.dump(project_json, handle, indent=2, sort_keys=True)
+    with open(out_dir / "eval-gap-candidates.json", "w", encoding="utf-8") as handle:
+        json.dump(eval_json, handle, indent=2, sort_keys=True)
+
+    with open(out_dir / "project-info-locations.md", "w", encoding="utf-8") as handle:
+        handle.write("# Project Info Locations\n\n")
+        handle.write(f"Manifest: `{manifest}`\n\n")
+        handle.write("## Category Totals\n\n")
+        for cat, total in totals.most_common():
+            handle.write(f"- {cat}: {total}\n")
+        for cat in sorted(totals):
+            handle.write(f"\n## {cat}\n\n")
+            handle.write("### Top Roots\n\n")
+            for root, count in root_counts[cat].most_common(20):
+                handle.write(f"- `{root}`: {count}\n")
+            handle.write("\n### Samples\n\n")
+            for row in categories[cat][:40]:
+                handle.write(md_line(row) + "\n")
+
+    with open(out_dir / "eval-gap-candidates.md", "w", encoding="utf-8") as handle:
+        handle.write("# Eval Gap Candidates\n\n")
+        handle.write(f"Manifest: `{manifest}`\n\n")
+        handle.write(f"Date window: `{args.window_start}` through `{args.window_end}` inclusive.\n\n")
+        handle.write(f"- Broad eval container or term hits: {eval_broad_total}\n")
+        handle.write(f"- Under eval/raw container hits: {eval_container_total}\n")
+        handle.write(f"- Strict actual eval artifact hits: {eval_strict_total}\n\n")
+        handle.write("## Broad Eval Container Hits\n\n")
+        handle.write("These include paths under eval/evals containers and strict-term hits in the date window.\n\n")
+        for row in eval_broad[:80]:
+            suffix = " | eval_raw_container=" + str(row.get("under_eval_raw_container"))
+            suffix += " | actual_eval_artifact=" + str(row.get("actual_eval_artifact"))
+            handle.write(md_line(row) + suffix + "\n")
+        handle.write("\n## Under eval/raw Container\n\n")
+        handle.write("These are container hits and may be raw source material rather than actual eval artifacts.\n\n")
+        for row in eval_container_samples[:80]:
+            handle.write(md_line(row) + "\n")
+        handle.write("\n## Strict Actual Eval Artifact Hits\n\n")
+        handle.write("These match strict eval terms: " + ", ".join(STRICT_EVAL_TERMS) + ".\n\n")
+        for row in eval_strict[:80]:
+            suffix = " | eval_raw_container=" + str(row.get("under_eval_raw_container"))
+            handle.write(md_line(row) + suffix + "\n")
+
+    with open(out_dir / "import-priority-roots.md", "w", encoding="utf-8") as handle:
+        handle.write("# Import Priority Roots\n\n")
+        handle.write("Ranked from metadata only. Dependency and cache-heavy roots are deprioritized.\n\n")
+        for i, item in enumerate(priority_json[:100], 1):
+            handle.write(f"## {i}. `{item['root']}`\n\n")
+            handle.write(f"- score: {item['score']}\n")
+            handle.write(f"- reason: {item['reason']}\n")
+            handle.write(f"- matching metadata rows: {item['count']}\n")
+            cats = ", ".join(f"{k}={v}" for k, v in sorted(item["categories"].items()))
+            handle.write(f"- categories: {cats}\n")
+            handle.write("- samples:\n")
+            for row in item["samples"][:5]:
+                handle.write(md_line(row) + "\n")
+            handle.write("\n")
+
+    with open(out_dir / "import-priority-roots.json", "w", encoding="utf-8") as handle:
+        json.dump({"manifest": manifest, "roots": priority_json}, handle, indent=2, sort_keys=True)
+
+    summary = {
+        "outputs": [
+            str(out_dir / "project-info-locations.md"),
+            str(out_dir / "project-info-locations.json"),
+            str(out_dir / "eval-gap-candidates.md"),
+            str(out_dir / "eval-gap-candidates.json"),
+            str(out_dir / "import-priority-roots.md"),
+            str(out_dir / "import-priority-roots.json"),
+            str(out_dir / "summary.json"),
+        ],
+        "category_totals": dict(totals),
+        "eval_broad": eval_broad_total,
+        "eval_strict": eval_strict_total,
+        "top_10_import_priority_roots": [
+            {"root": item["root"], "score": item["score"], "reason": item["reason"], "count": item["count"]}
+            for item in priority_json[:10]
+        ],
+    }
+    with open(out_dir / "summary.json", "w", encoding="utf-8") as handle:
+        json.dump(summary, handle, indent=2, sort_keys=True)
+    print(json.dumps(summary, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

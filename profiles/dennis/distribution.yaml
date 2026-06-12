@@ -1,0 +1,16 @@
+name: dennis
+version: 0.1.0
+description: Dennis companion assistant/product-layer profile for VibeLaw-related
+  workflows.
+author: Max
+env_vars:
+- BWS_ACCESS_TOKEN
+- DEEPSEEK_API_KEY
+- ELEVENLABS_API_KEY
+- GEMINI_API_KEY
+- GOOGLE_API_KEY
+- MISTRAL_API_KEY
+- OPENAI_API_KEY
+- OPENROUTER_API_KEY
+- OPENVIKING_API_KEY
+- XAI_API_KEY

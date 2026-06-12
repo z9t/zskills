@@ -1,0 +1,151 @@
+# skill-review-cycle
+
+Comprehensive review workflow for a SkillMD skill that has been flagged
+(or proactively submitted) for upgrade. Pairs SkillMD's static
+best-practice check with empirical testing and a refinement pass.
+
+## When to use
+
+- `bin/skillmd-bp` (or the `bp_check` MCP tool) flagged a skill with
+  REJECT-tier or repeated SUGGEST-tier findings.
+- The operator says: "review skill X", "upgrade X", "X isn't working
+  properly", "skillmd flagged this".
+- A skill has been in the library for ≥1 month without revision and
+  you suspect drift (model behavior may have changed under it).
+- About to promote a ported skill (one ported via `port-skill.sh`)
+  from "ported, untested" to "verified working."
+
+Do **not** use this skill for:
+- Net-new skill authoring — use `write-a-skill` (or equivalent) first;
+  only review *after* a candidate exists.
+- Single-line description tweaks — go straight to the file.
+
+## The cycle
+
+Five phases, in strict order. Each phase produces an artifact; do not
+skip phases.
+
+### Phase 1 — Static audit
+
+Run the best-practice check on the target skill:
+
+```bash
+bin/skillmd-bp --json | jq '.by_skill["<skill-name>"]'
+```
+
+For each finding, decide:
+
+- **REJECT-tier** → must fix before this cycle continues. If the
+  finding is contested (the rule is wrong for this skill), surface
+  to the operator and tag the rule for review in `bp_rules.py`. Do
+  not silently ignore.
+- **SUGGEST-tier** → triage. If it would change behavior, fix. If it's
+  purely stylistic, defer to Phase 5 (refinement) and decide there.
+
+Output: a short table — `rule_id | severity | decision | action`.
+
+### Phase 2 — Smoke test
+
+Verify the skill still loads + renders end-to-end for at least the
+target profile(s):
+
+```bash
+bin/render-prompt <profile> - --skill <name>     # e.g. claude / codex / hermes
+```
+
+Then call the rendered skill from a real agent session (Claude Code,
+Codex, or Hermes per profile) with a minimal triggering prompt. The
+prompt should be one sentence that should obviously hit the skill's
+trigger. Confirm the agent actually loads/uses the skill (check the
+event log, not just the final answer).
+
+Output: `loads: yes/no`, `triggers on intended phrase: yes/no`,
+verbatim event-log excerpt showing the load.
+
+### Phase 3 — Edge-case test
+
+Probe the boundaries. For the skill's stated trigger conditions,
+construct 3–5 prompts of these types:
+
+- **Near miss** — phrase that *almost* triggers but shouldn't. Verify
+  the skill stays dormant.
+- **Adversarial overlap** — phrase that triggers this skill but
+  conflicts with a neighbouring skill. Verify the agent picks the
+  right one or surfaces the ambiguity.
+- **Underspecified input** — the trigger fires but the user gave too
+  little detail. Verify the skill asks the right clarifying question
+  rather than guessing.
+- **Wrong context** — trigger fires in a project where the skill
+  shouldn't apply (e.g. a Codex skill called inside a Hermes session).
+  Verify graceful no-op.
+
+Output: a small table — `case | prompt | observed | expected | pass/fail`.
+
+### Phase 4 — Cross-family A/B test
+
+**Delegate to the `skill-ab-testing` skill.** That skill encodes the
+methodology (vary one thing, isolated workspaces, identical prompts
+verbatim, pre-registered comparison dimensions, capture full event
+logs, cross-family review, ≥3–5 trials per arm for shipping
+confidence). Do not re-derive any of that here.
+
+The variable under test is the candidate refined skill vs. the current
+in-library version. The "baseline" arm uses the current SKILL.md; the
+"treatment" arm uses your proposed refinement.
+
+Outputs (per the skill-ab-testing protocol):
+- `raw/baseline-events.jsonl`, `raw/treatment-events.jsonl`
+- Pre-registered comparison table filled in by a cross-family reviewer
+- One-paragraph "what this proves" grounded in event evidence
+- Cost delta (tokens in/out/reasoning) per arm
+
+If skill-ab-testing flags any sentinel anti-pattern (two arms differ
+in more than one variable; same model grades itself; one trial used
+to justify shipping; etc.) — stop. The cycle is invalid; fix the test
+design and re-run Phase 4.
+
+### Phase 5 — Refinement and propose-back
+
+Produce a candidate replacement `SKILL.md.j2` that addresses every
+REJECT, every actionable SUGGEST, every edge case that failed, and any
+behavior delta the A/B revealed. Do **not** apply the change yet.
+
+Present the operator with:
+
+1. **Diff** between current and proposed SKILL.md.j2 (unified, ≤200
+   lines visible; longer goes in an attached file).
+2. **Evidence pack** — phase 1 audit table, phase 2 smoke log
+   excerpt, phase 3 edge-case table, phase 4 A/B report path.
+3. **Cost** — token delta per turn (rendered size + likely behavior
+   change in tokens).
+4. **Risks** — anything the refinement might regress; tests that
+   weren't run; assumptions that depend on the current model class
+   ({{ model_class }} on this profile).
+5. **Recommendation** — `ship` / `iterate` / `drop`.
+
+The operator decides. If approved, the agent writes the new
+`SKILL.md.j2`, runs `bin/skillmd-bp` to confirm the refinement passes,
+runs `bin/skillmd-health` to confirm rendering, then `scripts/deploy.sh
+--restart` to publish.
+
+## Reporting protocol
+
+End the review turn with up to four short lines (omit empty):
+
+- `Static audit:` <REJECT count → 0 after Phase 5; SUGGEST resolved/deferred>
+- `Behavior delta:` <what the A/B actually showed>
+- `Recommendation:` <ship | iterate | drop>
+- `Operator decision:` <pending | approved | rejected>
+
+## Related skills
+
+- `script-first` — when refining a skill, extract any mechanical
+  steps into scripts the skill *calls* rather than describes.
+- `modular-first` — generic vs project-specific separation when the
+  skill bundles helper files.
+- `skill-ab-testing` — invoked directly in Phase 4. Do not re-implement
+  its methodology here.
+- `agent-pipeline-spawning` — for multi-stage pipelines this skill
+  validates a single stage of.
+- `pipeline-acceptance-gates` — the ten hard gates an entire pipeline
+  must pass; this cycle validates *one rule* inside those gates.

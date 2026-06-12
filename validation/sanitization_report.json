@@ -1,0 +1,37 @@
+{
+  "exclude_reason_counts": {
+    "archive/cache hidden dir": 1163,
+    "private/secret-bearing skill dir": 167,
+    "runtime metadata file": 86
+  },
+  "private_name_hit_count": 0,
+  "private_name_hits_redacted": [],
+  "profiles": [
+    "agent-eval",
+    "animator",
+    "architect",
+    "browserqa",
+    "builder",
+    "default",
+    "dennis",
+    "denuto",
+    "designer",
+    "knall",
+    "knowall",
+    "macsec",
+    "minim",
+    "perfeng",
+    "qa-eval",
+    "research",
+    "scout",
+    "seek",
+    "soop"
+  ],
+  "secret_pattern_hit_count": 0,
+  "secret_pattern_hits_redacted": [],
+  "skipped": [
+    "mia-ollama",
+    "noelhelp",
+    "noel-hand"
+  ]
+}

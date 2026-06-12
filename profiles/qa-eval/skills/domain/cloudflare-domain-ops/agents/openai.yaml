@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cloudflare Domain Ops"
+  short_description: "Manage Cloudflare DNS and tunnels"
+  default_prompt: "Use this skill to manage Cloudflare zones, DNS records, nameserver cutovers, tunnels, Access service-token policies, redirects, and Proton Mail DNS handoffs."

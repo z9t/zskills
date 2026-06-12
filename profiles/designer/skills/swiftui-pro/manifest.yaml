@@ -1,0 +1,98 @@
+name: swiftui-pro
+description: "Comprehensively reviews SwiftUI code for best practices on modern APIs, maintainability, and performance. Use when reading, writing, or reviewing SwiftUI projects."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: .claude-plugin/plugin.json
+    dest:   .claude-plugin/plugin.json
+    mode:   0o0644
+    raw:    true
+  - source: agents/openai.yaml
+    dest:   agents/openai.yaml
+    mode:   0o0644
+    raw:    true
+  - source: assets/swiftui-pro-icon.svg
+    dest:   assets/swiftui-pro-icon.svg
+    mode:   0o0644
+    raw:    true
+  - source: references/accessibility.md
+    dest:   references/accessibility.md
+    mode:   0o0644
+    raw:    true
+  - source: references/api.md
+    dest:   references/api.md
+    mode:   0o0644
+    raw:    true
+  - source: references/data.md
+    dest:   references/data.md
+    mode:   0o0644
+    raw:    true
+  - source: references/design.md
+    dest:   references/design.md
+    mode:   0o0644
+    raw:    true
+  - source: references/hygiene.md
+    dest:   references/hygiene.md
+    mode:   0o0644
+    raw:    true
+  - source: references/navigation.md
+    dest:   references/navigation.md
+    mode:   0o0644
+    raw:    true
+  - source: references/performance.md
+    dest:   references/performance.md
+    mode:   0o0644
+    raw:    true
+  - source: references/swift.md
+    dest:   references/swift.md
+    mode:   0o0644
+    raw:    true
+  - source: references/views.md
+    dest:   references/views.md
+    mode:   0o0644
+    raw:    true
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/accessibility.md
+    dest:   skills/swiftui-pro/references/accessibility.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/api.md
+    dest:   skills/swiftui-pro/references/api.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/data.md
+    dest:   skills/swiftui-pro/references/data.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/design.md
+    dest:   skills/swiftui-pro/references/design.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/hygiene.md
+    dest:   skills/swiftui-pro/references/hygiene.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/navigation.md
+    dest:   skills/swiftui-pro/references/navigation.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/performance.md
+    dest:   skills/swiftui-pro/references/performance.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/swift.md
+    dest:   skills/swiftui-pro/references/swift.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/references/views.md
+    dest:   skills/swiftui-pro/references/views.md
+    mode:   0o0644
+    raw:    true
+  - source: skills/swiftui-pro/SKILL.md
+    dest:   skills/swiftui-pro/SKILL.md
+    mode:   0o0644
+    raw:    true

@@ -1,0 +1,10 @@
+name: hook-scan
+description: "Comprehensive scan for hook-related security and integrity issues across AI coding tools, git, npm, and system-level hooks. Catches orphaned targets, injection vectors, exfiltration, stealth persistence, and conflicting hook chains. Use when user says scan hooks, check for hook issues, audit hooks, or suspects something is running that shouldnt be."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

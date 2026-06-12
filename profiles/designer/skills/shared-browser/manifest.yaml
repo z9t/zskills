@@ -1,0 +1,10 @@
+name: shared-browser
+description: "Attach to the shared X-logged-in headless Chrome running on z9t-hub instead of opening a local browser. Use whenever any task needs a logged-in browser session (X/Twitter, Reddit auth-walled pages, anything where a fresh browser would hit a login wall or anti-bot challenge). Dont open a local browser if this skill is available."
+tags: [ported]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o0644
+    raw:    true

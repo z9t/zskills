@@ -1,0 +1,25 @@
+#!/bin/bash
+# soop-status — quick health check + packet counts for Hermes skill
+set -euo pipefail
+cd /Users/max/Documents/Code/soop
+echo "=== SOOP Health ==="
+BOOP_ROOT=/Users/max/Documents/Code/soop /Users/max/Documents/Code/soop/boop_health 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+print(f\"Status: {d['status']}\")
+print(f\"Summary: {d['summary']}\")
+for c in d.get('checks',[]):
+    print(f\"  {c['status']:6s} {c['boop']}\")
+"
+echo ""
+echo "=== Packet State ==="
+./soop/soop status 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+c=d['counts']
+print(f\"inbox:{c['inbox']} queue:{c['queue']} assigned:{c['assigned']} running:{c['running']} done:{c['done']} blocked:{c['blocked']} failed:{c['failed']}\")
+"
+echo ""
+echo "=== Kanban ==="
+export PATH="$HOME/.local/bin:$PATH"
+hermes kanban --board soop list 2>&1 | head -5

@@ -1,0 +1,11 @@
+name: lay-of-the-land
+description: "Use at the start of a session, or whenever a new agent / new context window needs to orient quickly in this fleet. Maps the two machines (Mac + z9t-hub), how to reach them, what lives where, the mining + indexing scripts in the SkillMD library, and the conventions for sessions, evals, and HDD inventory work."
+tagline: "🗺️ fleet map — hosts, dirs, tooling"
+tags: [meta, inventory, orientation, sessions, eval]
+profile: claude
+vars: {}
+files:
+  - source: SKILL.md
+    dest:   SKILL.md
+    mode:   0o644
+    raw:    true
