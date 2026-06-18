@@ -54,11 +54,11 @@ Sci-Hub URL pattern: `https://sci-hub.usualwant.com/{doi}`
 ```python
 import subprocess, os
 
-DEST = "/Users/max/Papers/Inbox/Hermes_Drops"
+DEST = "$HOME/Papers/Inbox/Hermes_Drops"
 os.makedirs(DEST, exist_ok=True)
 
 r = subprocess.run(
-    ["python3", "/Users/max/.hermes/skills/research/sci-papers/scripts/search_sci.py",
+    ["python3", "$HOME/.hermes/skills/research/sci-papers/scripts/search_sci.py",
      "--id", "2310.05736", "--download"],
     capture_output=True, text=True, timeout=90,
     cwd=DEST   # <— this is what actually controls where the file lands

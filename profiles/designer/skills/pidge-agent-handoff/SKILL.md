@@ -16,29 +16,29 @@ Use this skill when the user asks you to communicate through Pidge, process a Pi
 
 1. Set the Pidge root explicitly for every command:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge ...
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge ...
    ```
 2. List the inbox for your role:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for <role> --json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for <role> --json
    ```
 3. If there are multiple messages, pick the newest actionable message whose `state` is `new` unless the user specifies otherwise.
 4. Claim/read the message with an explicit actor:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive --by <role> <msg_id>
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive --by <role> <msg_id>
    ```
 5. Read decoded payload paths reported by `receive`; do not assume the inline preview is complete.
 6. Write all implementation artifacts into the requested project/output directory.
 7. Send downstream handoff/review messages with explicit payload files:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send \
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send \
      --from <role> --to <target> --kind <kind> \
      --summary "Short concrete summary" \
      --payload /absolute/path/to/payload.json
    ```
 8. Complete the claimed message with explicit actor and summary:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete \
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete \
      --by <role> \
      --summary "What was completed" \
      --payload /absolute/path/to/completion-or-handoff.json \
@@ -50,7 +50,7 @@ Use this skill when the user asks you to communicate through Pidge, process a Pi
 - `receive <msg_id>` may be shown in older handoff instructions, but the current CLI requires `--by <role>`.
 - `complete <msg_id>` may be shown in older handoff instructions, but the current CLI requires `--by` and `--summary`; include `--payload` when you produced a concrete artifact.
 - Avoid piping Pidge JSON directly into an interpreter in one shell command; security guards can block `pidge | python`. If you need to filter JSON, write/read it in separate steps or inspect the relevant lines manually.
-- Pidge payload previews can be truncated. Prefer decoded files under `/Users/max/.pidge/messages/<msg_id>/decoded/` or absolute paths listed in the payload.
+- Pidge payload previews can be truncated. Prefer decoded files under `$HOME/.pidge/messages/<msg_id>/decoded/` or absolute paths listed in the payload.
 - In scheduled/cron mode, do not ask for clarification. Make a reasonable role-specific choice, finish the handoff, and complete the Pidge message.
 
 ## Artifact conventions

@@ -1,6 +1,6 @@
 # Awwwards Labeled Tech Dataset
 
-Directory: `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/`
+Directory: `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/`
 
 ## Source files (7 tech lists)
 
@@ -20,7 +20,7 @@ Total: **4,938 labeled sites**
 
 ## Combined labeled dataset
 
-`/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled.json`
+`$HOME/Documents/Code/Minimal Gallery Parser/awwards_labeled.json`
 
 Format:
 ```json

@@ -4,10 +4,10 @@
 
 The Codex OpenViking memory plugin is at:
 ```
-/Users/max/.codex/openviking-plugins-local-marketplace/openviking-memory/
+$HOME/.codex/openviking-plugins-local-marketplace/openviking-memory/
 ```
 
-It's enabled in `/Users/max/.codex/config.toml` via four lifecycle hooks:
+It's enabled in `$HOME/.codex/config.toml` via four lifecycle hooks:
 - `SessionStart` (source=clear|startup) — commit orphaned prior sessions
 - `UserPromptSubmit` — auto-recall relevant memories
 - `Stop` — auto-capture conversation turns
@@ -61,7 +61,7 @@ X-OpenViking-Agent: codex
 
 ## Hermes HOME override pitfall
 
-When testing the plugin config from within a Hermes session, `homedir()` resolves to the Hermes profile home (`~/.hermes/profiles/<name>/home/`), not the real `~`. The plugin won't find `~/.openviking/ovcli.conf`. Either set `HOME=/Users/max` explicitly, or set `OPENVIKING_URL` directly.
+When testing the plugin config from within a Hermes session, `homedir()` resolves to the Hermes profile home (`~/.hermes/profiles/<name>/home/`), not the real `~`. The plugin won't find `~/.openviking/ovcli.conf`. Either set `HOME=$HOME` explicitly, or set `OPENVIKING_URL` directly.
 
 ## Useful env vars
 

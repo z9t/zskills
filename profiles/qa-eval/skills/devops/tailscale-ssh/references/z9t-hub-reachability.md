@@ -15,7 +15,7 @@ Session pattern observed 2026-05-02:
 - Fleet probe command:
 
 ```sh
-python3 /Users/max/.claude/skills/agent-status/scripts/check_agent_status.py --machines z9t-hub
+python3 $HOME/.claude/skills/agent-status/scripts/check_agent_status.py --machines z9t-hub
 ```
 
 Expected unhealthy output shape:

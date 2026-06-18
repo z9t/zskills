@@ -215,7 +215,7 @@ any remedy is yours. Brief a solicitor before filing proceedings.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — full ACL reference
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — full ACL reference
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 - Competition and Consumer Act 2010 (Cth), Schedule 2: https://www.austlii.edu.au/au/legis/cth/consol_act/caca2010265/
 - ACCC: https://www.accc.gov.au

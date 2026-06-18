@@ -35,9 +35,9 @@ print says. The dominant impression.
 
 Before reviewing, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL provisions, s18
+1. `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL provisions, s18
    analysis, key misleading conduct cases, ACCC enforcement tools
-2. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — competition law,
+2. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — competition law,
    contract principles, broader statutory context
 3. The practice profile at `~/.claude/plugins/config/legal_au/product/CLAUDE.md`
    → `## Marketing tolerance` and `## Consumer-facing posture`
@@ -394,8 +394,8 @@ before launching any campaign with identified risks.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md`
-- `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md`
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md`
+- `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md`
 - Competition and Consumer Act 2010 (Cth), Schedule 2 (ACL), ss 18, 219, 224
 - Therapeutic Goods Act 1989 (Cth) — TGA regulation of therapeutic claims
 - ACCC enforcement priorities: https://www.accc.gov.au

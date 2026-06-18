@@ -107,7 +107,7 @@ the SkillMD library at `library/skills/<category>/<name>/SKILL.md`.
 - **`Path.home()` in tests resolves to sandbox.** When running plugin tests via
   pytest in the hermes-agent venv, `Path.home()` returns the profile sandbox home
   (`~/.hermes/profiles/<name>/home/`), not `/Users/<user>/`. Use absolute paths
-  to locate the plugin directory: `Path(\"/Users/max/.hermes/plugins/my-plugin\")`.
+  to locate the plugin directory: `Path(\"$HOME/.hermes/plugins/my-plugin\")`.
 - **Relative imports in `__init__.py` need namespace setup in tests.** Plugins use
   `from . import checks`, which requires `importlib.util.spec_from_file_location`
   with `submodule_search_locations` and a proper `__package__` set. Follow the
@@ -131,7 +131,7 @@ cd ~/.hermes/hermes-agent && venv/bin/python -m pytest tests/plugins/test_my_plu
 ```python
 import importlib.util
 
-PLUGIN_DIR = Path(\"/Users/max/.hermes/plugins/my-plugin\")
+PLUGIN_DIR = Path(\"$HOME/.hermes/plugins/my-plugin\")
 
 def _load_checks():
     spec = importlib.util.spec_from_file_location(

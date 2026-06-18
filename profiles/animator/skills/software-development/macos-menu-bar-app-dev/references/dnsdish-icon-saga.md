@@ -21,7 +21,7 @@
 
 ## Project Paths
 
-- Source: `/Users/max/Documents/Code/DNSdish/`
+- Source: `$HOME/Documents/Code/DNSdish/`
 - Icons: `Sources/DNSDishCore/Resources/dish-left.svg`, `dish-right.svg`, `finger-up.svg`
 - Dist: `dist/DNSDish.app`
 - Token file: `~/Library/Application Support/dnsdish/.token`
@@ -30,7 +30,7 @@
 ## Build & Deploy
 
 ```bash
-cd /Users/max/Documents/Code/DNSdish
+cd $HOME/Documents/Code/DNSdish
 swift build -c release
 cp .build/arm64-apple-macosx/release/DNSDish dist/DNSDish.app/Contents/MacOS/
 cp -R .build/arm64-apple-macosx/release/dnsdish_DNSDishCore.bundle dist/DNSDish.app/Contents/Resources/

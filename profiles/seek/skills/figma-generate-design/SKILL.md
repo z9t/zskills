@@ -26,4 +26,4 @@ Use this skill to create or update Figma screens by reusing published design sys
 
 ## Reference
 
-Full source (Codex curated, 20KB): `/Users/max/.codex/vendor_imports/skills/skills/.curated/figma-generate-design/SKILL.md`
+Full source (Codex curated, 20KB): `$HOME/.codex/vendor_imports/skills/skills/.curated/figma-generate-design/SKILL.md`

@@ -32,7 +32,7 @@ risks of the project rather than justifying a foregone conclusion.
 
 Before generating, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md` →
+1. `$HOME/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md` →
    Privacy Act 1988, all 13 APPs, NDB scheme, OAIC guidance
 2. The practice profile at `~/.claude/plugins/config/legal_au/privacy/CLAUDE.md`
    → `## Privacy posture`, `## Data handling`, `## Breach response`
@@ -471,5 +471,5 @@ and updated as the project evolves and privacy law reforms progress.
 - Australian Government Agencies Privacy Code 2017: https://www.legislation.gov.au/F2017L01041
 - ASD Essential Eight: https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight
 - Privacy Legislation Amendment Bill 2024 — Explanatory Memorandum
-- `/Users/max/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md`
+- `$HOME/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md`
 - `~/.claude/plugins/config/legal_au/privacy/CLAUDE.md` (practice profile)

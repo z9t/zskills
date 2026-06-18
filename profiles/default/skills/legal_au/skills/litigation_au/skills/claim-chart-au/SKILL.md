@@ -20,7 +20,7 @@ It's the single most useful tool for pleadings analysis and trial preparation.
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+`$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
 
 ## ⚠️ Disclaimer
 
@@ -99,7 +99,7 @@ It's the single most useful tool for pleadings analysis and trial preparation.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+- `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
 - Civil Procedure Act 2010 (Vic) — overarching obligations on pleadings
 - UCPR (NSW) — pleading requirements
 - *Aon Risk Services v ANU* [2009] HCA 27 — amendments

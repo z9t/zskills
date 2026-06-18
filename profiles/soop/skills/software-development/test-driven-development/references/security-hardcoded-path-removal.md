@@ -6,7 +6,7 @@ Use this pattern when removing user-specific secret paths, credential-file fallb
 
 1. Add a narrow regression test first.
    - For compiled languages where the behavior is private or hard to trigger safely, a source-level guard is acceptable for security literals.
-   - Assert the forbidden literals are absent from production source, e.g. `.deepseek`, `secrets.json`, `/Users/max`, or a legacy credential path.
+   - Assert the forbidden literals are absent from production source, e.g. `.deepseek`, `secrets.json`, `$HOME`, or a legacy credential path.
    - Keep the guard scoped to production source where possible so the test itself may mention the forbidden string without failing repository-wide search.
 
 2. Run the focused test and confirm RED.

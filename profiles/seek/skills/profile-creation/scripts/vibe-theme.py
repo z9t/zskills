@@ -10,9 +10,9 @@ Example:
 """
 import sys, os, json, argparse
 
-SKINS_DIR = "/Users/max/.hermes/skins"
-PROFILES_DIR = "/Users/max/.hermes/profiles"
-ITERM_DIR = "/Users/max/Library/Application Support/iTerm2/DynamicProfiles"
+SKINS_DIR = "$HOME/.hermes/skins"
+PROFILES_DIR = "$HOME/.hermes/profiles"
+ITERM_DIR = "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
 
 # Archetype database — vibe patterns → character suggestions
 ARCHETYPES = {

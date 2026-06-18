@@ -25,7 +25,7 @@ security list-keychains -d user -s login.keychain
 
 ## SDK: bitwarden_sdk v2.1.0
 - pip install bitwarden_sdk-2.1.0-cp39-abi3-macosx_11_0_arm64.whl
-- Hermes venv: /Users/max/.hermes/hermes-agent/venv/bin/pip3.11 install <whl>
+- Hermes venv: $HOME/.hermes/hermes-agent/venv/bin/pip3.11 install <whl>
 
 ## Credential flow
 1. auth-dish gets request: get_key("seek", "OPENROUTER_API_KEY")

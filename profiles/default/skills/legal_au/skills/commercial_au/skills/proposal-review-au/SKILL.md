@@ -50,9 +50,9 @@ including in tender responses.
 
 Before reviewing anything, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act,
+1. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act,
    ACL, contract law, PPSR, key cases, foreign investment
-2. `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics,
+2. `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics,
    unfair terms, consumer guarantees where relevant
 3. The practice profile at `~/.claude/plugins/config/legal_au/commercial/CLAUDE.md`
    → `## Playbook` → `Proposal review positions`
@@ -784,9 +784,9 @@ Use the GREEN / YELLOW / RED format above. Always include:
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act, ACL, contract law, PPSR, key cases, foreign investment
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL detail, consumer guarantees, unfair terms, enforcement
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — legal system, regulators, terminology
+- `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act, ACL, contract law, PPSR, key cases, foreign investment
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL detail, consumer guarantees, unfair terms, enforcement
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — legal system, regulators, terminology
 - Competition and Consumer Act 2010 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/caca2010265/
 - Commonwealth Procurement Rules: https://www.finance.gov.au/government/procurement/commonwealth-procurement-rules
 - Hughes Aircraft Systems International v Airservices Australia (1997) 146 ALR 1: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FCA/1997/558.html

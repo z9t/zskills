@@ -220,9 +220,9 @@ preparation. If the stakes are high, get a strata solicitor.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/STRATA_TITLE.md` — full strata reference
-- `/Users/max/Code/vibelaw/au/reference/VCAT_STRATA.md` — Victorian precedents, 5-tier system, causes of action, litigation framework
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
-- `/Users/max/Code/vibelaw/au/reference/PERSONAL_INJURY_NEGLIGENCE.md`
+- `$HOME/Code/vibelaw/au/reference/STRATA_TITLE.md` — full strata reference
+- `$HOME/Code/vibelaw/au/reference/VCAT_STRATA.md` — Victorian precedents, 5-tier system, causes of action, litigation framework
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/au/reference/PERSONAL_INJURY_NEGLIGENCE.md`
 - NSW: Strata Schemes Management Act 2015 — https://www.austlii.edu.au/au/legis/nsw/consol_act/ssma2015242/
 - VIC: Owners Corporations Act 2006 — https://www.austlii.edu.au/au/legis/vic/consol_act/oca2006296/

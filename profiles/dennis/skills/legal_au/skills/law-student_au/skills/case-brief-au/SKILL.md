@@ -38,14 +38,14 @@ own prior decisions.
 
 Before briefing any case, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
+1. `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
    legal system overview, court abbreviations, terminology
-2. `/Users/max/Code/vibelaw/au/reference/COURT_HIERARCHY.md` — to understand
+2. `$HOME/Code/vibelaw/au/reference/COURT_HIERARCHY.md` — to understand
    whether the case is binding, persuasive, or of limited authority based on
    the court that decided it
 3. The AGLC4 (Australian Guide to Legal Citation, 4th edition) for case
    citation format: https://law.unimelb.edu.au/mulr/aglc
-4. Relevant practice area references in `/Users/max/Code/vibelaw/au/reference/`
+4. Relevant practice area references in `$HOME/Code/vibelaw/au/reference/`
    depending on the subject matter of the case
 
 ## Mandatory Disclaimer

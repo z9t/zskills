@@ -207,4 +207,4 @@ litigation solicitor.
 - *Esso Australia Resources v Commissioner of Taxation* [1999] HCA 67: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1999/67.html
 - *Expense Reduction Analysts v Armstrong* [2013] HCA 46: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/46.html
 - *Commissioner of Taxation v PricewaterhouseCoopers* [2022] FCA 152
-- `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+- `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`

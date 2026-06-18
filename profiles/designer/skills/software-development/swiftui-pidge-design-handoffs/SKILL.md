@@ -13,15 +13,15 @@ Use this skill when acting as a SwiftUI/macOS implementer in a local Pidge desig
 
 1. **List the inbox for the assigned role.**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for swiftui --json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for swiftui --json
    ```
    In scheduled cron jobs, if there are no `state: "new"` messages, report no work and stop.
 2. **Claim/read the newest actionable message with an explicit actor.**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive <msg_id> --by swiftui
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive <msg_id> --by swiftui
    ```
    Pitfall: prompts may omit `--by`; the current CLI requires it.
-3. **Read decoded payload and referenced files.** Look under `/Users/max/.pidge/messages/<msg_id>/decoded/` and follow payload paths to design decisions, wireframes, polished code, or animation notes.
+3. **Read decoded payload and referenced files.** Look under `$HOME/.pidge/messages/<msg_id>/decoded/` and follow payload paths to design decisions, wireframes, polished code, or animation notes.
 4. **Translate design intent to native macOS.** Use `MenuBarExtra`, `Form`, `ScrollView`, semantic AppKit colors, SF Symbols, native sheets, keyboard shortcuts, accessibility labels, and light/dark mode. Do not literally draw Excalidraw rectangles unless the task is a visual prototype.
 5. **Preserve credential security.** Secret values stay in Keychain; never log, export, render, or embed actual secrets in handoff files. Use masked previews and metadata-only export examples.
 6. **Write durable artifacts under the pipeline directory.** Include implementation Swift, implementation notes, animator handoff JSON, and designer review JSON.
@@ -31,12 +31,12 @@ Use this skill when acting as a SwiftUI/macOS implementer in a local Pidge desig
    ```
 8. **Send both outputs.**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send --from swiftui --to animator --kind handoff --summary "Round N implementation: ..." --payload /absolute/path/animator-handoff.json
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send --from swiftui --to designer --kind review --summary "Review of designer Round N: ..." --payload /absolute/path/designer-review.json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send --from swiftui --to animator --kind handoff --summary "Round N implementation: ..." --payload /absolute/path/animator-handoff.json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send --from swiftui --to designer --kind review --summary "Review of designer Round N: ..." --payload /absolute/path/designer-review.json
    ```
 9. **Complete the source message with actor and summary.**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete <msg_id> --by swiftui --summary "What was completed" --payload /absolute/path/handoff-or-completion.json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete <msg_id> --by swiftui --summary "What was completed" --payload /absolute/path/handoff-or-completion.json
    ```
 10. **Drain safe follow-up inbox items.** After completing the primary handoff, re-list the inbox. Review/admin-notice messages can be acknowledged/completed when they only require acknowledgement or when their feedback has been incorporated. Avoid starting long-running work if an admin notice says the pipeline may pause.
 

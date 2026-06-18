@@ -4,14 +4,14 @@
 
 Profile: `denuto` on `deepseek-chat`
 Canonical source: `~/Code/vibelaw/au/` (git repo)
-Runtime profile: `/Users/max/.hermes/profiles/denuto/`
+Runtime profile: `$HOME/.hermes/profiles/denuto/`
 
 ## Architecture
 
 - **SOUL.md** — Dennis Denuto / The Castle ethos. "It's the vibe of the thing."
   Canonical at `~/Code/vibelaw/au/SOUL.md`. Synced to profile via sync.sh.
 - **23 legal skills** loaded from `~/Code/vibelaw/au/skills/`
-- **config.yaml** — skills external_dirs: `/Users/max/Code/vibelaw/au/skills`
+- **config.yaml** — skills external_dirs: `$HOME/Code/vibelaw/au/skills`
 - **Idiot check hook** — `transform_llm_output` → canonical at `~/Code/vibelaw/scripts/idiot-check`
 - **Sync** — `~/Code/vibelaw/sync.sh` deploys to denuto profile + SkillMD library
 

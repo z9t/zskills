@@ -91,7 +91,7 @@ for p in sorted(base.glob('*.md')):
     text = p.read_text(encoding='utf-8')
     checks = {
         'balanced_fences': text.count('```') % 2 == 0,
-        'no_project_abs_path': '/Users/max/Code/regionaliser' not in text,
+        'no_project_abs_path': '$HOME/Code/regionaliser' not in text,
         'nonempty': len(text.strip()) > 0,
     }
     print(p.name, checks)

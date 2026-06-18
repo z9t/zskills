@@ -86,4 +86,4 @@ plugins:
 ## Canonical Example
 
 The `deletion-safety-hook` plugin at:
-`/Users/max/.hermes/plugins/deletion-safety-hook/__init__.py`
+`$HOME/.hermes/plugins/deletion-safety-hook/__init__.py`

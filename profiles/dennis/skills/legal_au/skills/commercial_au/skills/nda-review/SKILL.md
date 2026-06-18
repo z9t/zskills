@@ -33,7 +33,7 @@ Consumer Act 2010).
 
 Before triaging anything, read:
 
-1. `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
+1. `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
    the canonical Australian legal reference (legislation, regulators, terminology)
 2. The practice profile at `~/.claude/plugins/config/legal_au/commercial/CLAUDE.md`
    → `## Playbook` → `NDA triage positions`
@@ -224,5 +224,5 @@ without checking — they're often non-negotiable.
 ## Reference
 
 Load before using this skill:
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 - `~/.claude/plugins/config/legal_au/commercial/CLAUDE.md` (practice profile)

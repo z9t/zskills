@@ -38,7 +38,7 @@ similar to an Australian mark with the same word spelled correctly.
 
 Before performing any clearance assessment, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md` — trade marks
+1. `$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md` — trade marks
    overview, key statutes, registrability concepts, AustLII links
 2. The full Trade Marks Act 1995 (Cth):
    https://www.austlii.edu.au/au/legis/cth/consol_act/tma1995121/
@@ -493,4 +493,4 @@ to a mark that cannot be registered.
 - Madrid Protocol (WIPO): https://www.wipo.int/madrid/en/
 - ASIC Business Names Register: https://connectonline.asic.gov.au/
 - auDA (.au domains): https://www.auda.org.au/
-- `/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md` — full IP reference
+- `$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md` — full IP reference

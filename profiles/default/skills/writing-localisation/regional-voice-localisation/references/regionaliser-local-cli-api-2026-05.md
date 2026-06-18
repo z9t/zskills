@@ -1,6 +1,6 @@
 # Regionaliser local CLI/API pattern — 2026-05
 
-Session learning from extending `/Users/max/Code/regionaliser` after AU/US/UK/CA data expansion.
+Session learning from extending `$HOME/Code/regionaliser` after AU/US/UK/CA data expansion.
 
 ## Durable pattern
 

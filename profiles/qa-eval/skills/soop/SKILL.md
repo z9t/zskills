@@ -29,13 +29,13 @@ Use when:
 
 ## Core commands
 
-All commands run from the SOOP workspace: `/Users/max/Documents/Code/soop`
+All commands run from the SOOP workspace: `$HOME/Documents/Code/soop`
 
 ### Status and health
 
 ```sh
 # Full system health check (11 BOOPs)
-BOOP_ROOT=/Users/max/Documents/Code/soop /Users/max/Documents/Code/soop/boop_health
+BOOP_ROOT=$HOME/Documents/Code/soop $HOME/Documents/Code/soop/boop_health
 
 # Packet folder counts and state
 ./soop/soop status

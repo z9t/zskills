@@ -5,7 +5,7 @@ Use this reference when coordinating Hermes/Gemma/Codex/Claude through the local
 ## Current local installation
 
 ```text
-Project: /Users/max/Documents/Code/agent-bus
+Project: $HOME/Documents/Code/agent-bus
 CLI:     ~/.local/bin/agentbus
 Store:   ~/.agent-bus
 ```

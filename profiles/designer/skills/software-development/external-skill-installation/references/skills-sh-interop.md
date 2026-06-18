@@ -49,7 +49,7 @@ Verify the output includes the active Hermes profile path:
 Then verify the file:
 
 ```bash
-test -f /Users/max/.hermes/profiles/designer/skills/high-end-visual-design/SKILL.md
+test -f $HOME/.hermes/profiles/designer/skills/high-end-visual-design/SKILL.md
 ```
 
 ## Reporting
@@ -63,7 +63,7 @@ Skill:
 <name>
 
 Path:
-/Users/max/.hermes/profiles/designer/skills/<name>/SKILL.md
+$HOME/.hermes/profiles/designer/skills/<name>/SKILL.md
 ```
 
 Mention fallbacks only if useful: direct skills.sh failed, so the GitHub/raw or npx installer path was used.

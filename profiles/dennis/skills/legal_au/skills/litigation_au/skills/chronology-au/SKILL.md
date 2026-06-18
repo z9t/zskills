@@ -19,7 +19,7 @@ settlement negotiations, and trial.
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+`$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
 
 ## ⚠️ Disclaimer
 
@@ -98,4 +98,4 @@ Flag events that trigger limitation periods:
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+- `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`

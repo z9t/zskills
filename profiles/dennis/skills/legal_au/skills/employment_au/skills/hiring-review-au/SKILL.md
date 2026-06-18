@@ -40,7 +40,7 @@ when they are cheapest to fix.
 ## Load the Reference
 
 Before analysing:
-1. Read: `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+1. Read: `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 2. Key legislation: Fair Work Act 2009 (Cth), especially:
    - Part 2-2 — National Employment Standards (ss59-131)
    - Part 2-3 — Modern Awards (ss134-168)
@@ -48,7 +48,7 @@ Before analysing:
    - ss333M-333S — right to disconnect (from 26 August 2024 for most employers)
    - s535 — employer record-keeping obligations
 3. For contractor vs employee: see the worker-classification-au skill
-   (`/Users/max/Code/vibelaw/au/skills/employment_au/skills/worker-classification/SKILL.md`)
+   (`$HOME/Code/vibelaw/au/skills/employment_au/skills/worker-classification/SKILL.md`)
 
 ## ⚠️ Mandatory Disclaimer
 
@@ -367,8 +367,8 @@ for non-compliance (s535(4) — civil remedy provision).
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
-- `/Users/max/Code/vibelaw/au/skills/employment_au/skills/worker-classification/SKILL.md` — contractor vs employee analysis
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/skills/employment_au/skills/worker-classification/SKILL.md` — contractor vs employee analysis
 - Fair Work Act 2009 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009112/
 - Fair Work Ombudsman — "Find My Award": https://www.fairwork.gov.au/employment-conditions/awards/find-my-award
 - Fair Work Ombudsman — hiring employees: https://www.fairwork.gov.au/starting-employment

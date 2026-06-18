@@ -35,7 +35,7 @@ and sets everything up. No manual SSH needed.
 
 - **Device:** Raspberry Pi 5 in garage
 - **User:** `timoshaughnessy`
-- **SSH key:** `/Users/max/.ssh/minidad_id_ed25519`
+- **SSH key:** `$HOME/.ssh/minidad_id_ed25519`
 - **Local IP:** `192.168.4.45` (before Tailscale)
 - **Runs:** Portainer, Home Assistant, Grafana, InfluxDB, Pi-hole
 - **Display:** None (headless). Dad accesses via Mac Mini in lounge room.

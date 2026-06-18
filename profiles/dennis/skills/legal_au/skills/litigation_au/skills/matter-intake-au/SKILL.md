@@ -38,7 +38,7 @@ surfaces the questions that must be answered before proceedings are commenced.
 
 Before conducting any intake assessment, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md` — court
+1. `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md` — court
    hierarchy, costs rules, limitation periods, LPP, discovery, key cases
 2. The practice profile at `~/.claude/plugins/config/legal_au/litigation/CLAUDE.md`
    → `## Playbook` → `Matter intake criteria`

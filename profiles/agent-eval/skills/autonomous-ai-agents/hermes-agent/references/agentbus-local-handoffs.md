@@ -9,8 +9,8 @@ Session-derived convention for z9t's local multi-agent workflows.
 Canonical project and install paths observed in this session:
 
 ```sh
-/Users/max/Documents/Code/agent-bus
-/Users/max/.local/bin/agentbus
+$HOME/Documents/Code/agent-bus
+$HOME/.local/bin/agentbus
 ~/.agent-bus
 ```
 
@@ -86,7 +86,7 @@ agentbus ack <msg_id> --by <agent-name> --note "received"
 
 ## Verification commands
 
-From `/Users/max/Documents/Code/agent-bus`:
+From `$HOME/Documents/Code/agent-bus`:
 
 ```sh
 bash tests/smoke.sh

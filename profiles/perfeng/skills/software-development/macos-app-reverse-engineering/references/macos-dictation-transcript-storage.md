@@ -10,7 +10,7 @@ Check the sandbox container directly using the real user home, not an agent/prof
 
 ```bash
 BID="com.example.app"
-C="/Users/max/Library/Containers/$BID"
+C="$HOME/Library/Containers/$BID"
 find "$C" -maxdepth 8 -type f 2>/dev/null \
   | grep -Ei 'sqlite|sqlite3|\.db$|\.json$|\.plist$|\.txt$|\.wav$|\.m4a$|\.caf$|transcript|history|record|audio|speech|whisper|realm|store|data'
 ```
@@ -34,7 +34,7 @@ Look for `cwd` or open files under:
 Voice Type stored recent transcript history in:
 
 ```text
-/Users/max/Library/Containers/com.carelesswhisper.app/Data/Library/Preferences/com.carelesswhisper.app.plist
+$HOME/Library/Containers/com.carelesswhisper.app/Data/Library/Preferences/com.carelesswhisper.app.plist
 ```
 
 The relevant key was:

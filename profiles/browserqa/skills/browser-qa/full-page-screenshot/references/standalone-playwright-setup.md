@@ -26,9 +26,9 @@ cd /tmp/fullpage-capture
 npm init -y >/dev/null
 npm install playwright >/dev/null
 npx playwright install chromium
-cp /Users/max/.hermes/profiles/browserqa/skills/browser-qa/full-page-screenshot/scripts/full-page-shot.mjs ./full-page-shot.mjs
+cp $HOME/.hermes/profiles/browserqa/skills/browser-qa/full-page-screenshot/scripts/full-page-shot.mjs ./full-page-shot.mjs
 node ./full-page-shot.mjs 'http://127.0.0.1:8796' \
-  --out /Users/max/Desktop/full-page-8796.jpg \
+  --out $HOME/Desktop/full-page-8796.jpg \
   --format jpeg \
   --quality 82 \
   --dpr 2 \
@@ -38,8 +38,8 @@ node ./full-page-shot.mjs 'http://127.0.0.1:8796' \
 ## Verification
 
 ```sh
-file /Users/max/Desktop/full-page-8796.jpg /Users/max/Desktop/full-page-8796.json
-du -h /Users/max/Desktop/full-page-8796.jpg /Users/max/Desktop/full-page-8796.json
+file $HOME/Desktop/full-page-8796.jpg $HOME/Desktop/full-page-8796.json
+du -h $HOME/Desktop/full-page-8796.jpg $HOME/Desktop/full-page-8796.json
 ```
 
 Expected metadata shape:

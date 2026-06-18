@@ -38,7 +38,7 @@ without waiving privilege, conceding liability, or creating new exposure.
 
 Before responding to any regulatory notice, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
+1. `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
    section on Key Regulators for a quick overview of each agency's
    jurisdiction and powers.
 2. The practice profile at `~/.claude/plugins/config/legal_au/regulatory/CLAUDE.md`
@@ -619,7 +619,7 @@ A regulatory response is a major project. Manage it accordingly.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — Key Regulators section
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — Key Regulators section
 - Competition and Consumer Act 2010 (Cth), s155: https://www.austlii.edu.au/au/legis/cth/consol_act/caca2010265/s155.html
 - ASIC Act 2001 (Cth), s19: https://www.austlii.edu.au/au/legis/cth/consol_act/aa2001114/s19.html
 - *Esso Australia Resources Ltd v Commissioner of Taxation* (1999) 201 CLR 49: https://www.austlii.edu.au/au/cases/cth/HCA/1999/67.html

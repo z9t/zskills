@@ -29,6 +29,6 @@ Items to exclude from extraction:
 - `#` — anchor links
 
 ## Key files
-- Parser: `/Users/max/Documents/Code/Minimal Gallery Parser/parse_minimal_gallery.py`
-- Output: `/Users/max/Documents/Code/Minimal Gallery Parser/minimal_gallery_sites.json`
+- Parser: `$HOME/Documents/Code/Minimal Gallery Parser/parse_minimal_gallery.py`
+- Output: `$HOME/Documents/Code/Minimal Gallery Parser/minimal_gallery_sites.json`
 - API key: `.env` in same folder (first line, raw key)

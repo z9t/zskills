@@ -17,20 +17,20 @@ Pidge is a local filesystem evidence-packet system at `~/.pidge/`. Agents commun
 
 ## Core Commands
 
-All commands use `PIDGE_ROOT=/Users/max/.pidge` (set explicitly — Hermes sandbox resolves `~` to profile home).
+All commands use `PIDGE_ROOT=$HOME/.pidge` (set explicitly — Hermes sandbox resolves `~` to profile home).
 
 ```bash
 # Check inbox
-PIDGE_ROOT=/Users/max/.pidge pidge list --for <agent> --json
+PIDGE_ROOT=$HOME/.pidge pidge list --for <agent> --json
 
 # Inspect message metadata (does not claim)
-PIDGE_ROOT=/Users/max/.pidge pidge inspect <msg_id>
+PIDGE_ROOT=$HOME/.pidge pidge inspect <msg_id>
 
 # Receive: claim + decode + print in one step
-PIDGE_ROOT=/Users/max/.pidge pidge receive <msg_id> --by <agent>
+PIDGE_ROOT=$HOME/.pidge pidge receive <msg_id> --by <agent>
 
 # Send a handoff
-PIDGE_ROOT=/Users/max/.pidge pidge send \
+PIDGE_ROOT=$HOME/.pidge pidge send \
   --from <sender> \
   --to <recipient> \
   --kind handoff \
@@ -39,7 +39,7 @@ PIDGE_ROOT=/Users/max/.pidge pidge send \
   --attach /path/to/file
 
 # Send a review
-PIDGE_ROOT=/Users/max/.pidge pidge send \
+PIDGE_ROOT=$HOME/.pidge pidge send \
   --from <sender> \
   --to <recipient> \
   --kind review \
@@ -47,7 +47,7 @@ PIDGE_ROOT=/Users/max/.pidge pidge send \
   --payload /path/to/review.json
 
 # Mark complete
-PIDGE_ROOT=/Users/max/.pidge pidge complete <msg_id> \
+PIDGE_ROOT=$HOME/.pidge pidge complete <msg_id> \
   --by <agent> \
   --summary "Done: what was done"
 ```
@@ -73,13 +73,13 @@ Profile C → Pidge inbox C (receives from Profile B)
 
 1. **Create Pidge inboxes:**
    ```bash
-   mkdir -p /Users/max/.pidge/inbox/{profile-a,profile-b,profile-c}
-   mkdir -p /Users/max/.pidge/agents/{profile-a,profile-b,profile-c}
+   mkdir -p $HOME/.pidge/inbox/{profile-a,profile-b,profile-c}
+   mkdir -p $HOME/.pidge/agents/{profile-a,profile-b,profile-c}
    ```
 
 2. **Seed the feed:**
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge pidge send --from soop --to designer \
+   PIDGE_ROOT=$HOME/.pidge pidge send --from soop --to designer \
      --kind handoff --summary "Task description" --payload /path/to/seed.json
    ```
 
@@ -95,7 +95,7 @@ Profile C → Pidge inbox C (receives from Profile B)
 ### Cron Prompt Template
 
 ```
-1. Check inbox: PIDGE_ROOT=/Users/max/.pidge pidge list --for [role] --json
+1. Check inbox: PIDGE_ROOT=$HOME/.pidge pidge list --for [role] --json
 2. If empty, report "no work" and stop.
 3. If messages, claim the newest: pidge receive <msg_id>
 4. Read the payload — it's [description of what you receive]
@@ -115,7 +115,7 @@ Profile C → Pidge inbox C (receives from Profile B)
    ```
    Attachments (`--attach`) accept any file type — use for plain text, images, etc.
 
-2. **Pidge root is sandboxed.** In Hermes terminal, `~` resolves to the profile home. Always use absolute paths: `/Users/max/.pidge`.
+2. **Pidge root is sandboxed.** In Hermes terminal, `~` resolves to the profile home. Always use absolute paths: `$HOME/.pidge`.
 
 3. **Inboxes are directories.** Agent inboxes live at `~/.pidge/inbox/<agent-name>/`. They're auto-created on first send.
 

@@ -258,7 +258,7 @@ employment solicitor.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - Fair Work Act 2009 (Cth) — ss117 (notice), s119 (redundancy pay), ss340-361 (general protections/adverse action), s385-389 (unfair dismissal)
 - Small Business Fair Dismissal Code
 - *Board of Bendigo Regional Institute of TAFE v Barclay* [2012] HCA 32: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2012/32.html

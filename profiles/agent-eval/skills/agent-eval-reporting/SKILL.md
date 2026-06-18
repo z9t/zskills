@@ -139,7 +139,7 @@ Also inspect, where relevant:
 
 Create an artifact directory under:
 
-`/Users/max/Documents/docs/eval/<agent-or-system>/artifacts/<YYYY-MM-DD>-<slug>/`
+`$HOME/Documents/docs/eval/<agent-or-system>/artifacts/<YYYY-MM-DD>-<slug>/`
 
 Include:
 
@@ -233,7 +233,7 @@ For each finding include:
 
 ### 8. Write JSON companion
 
-Use fields compatible with `/Users/max/Documents/docs/eval/AGENT_EVAL_FORMAT.md` and add these fields when useful:
+Use fields compatible with `$HOME/Documents/docs/eval/AGENT_EVAL_FORMAT.md` and add these fields when useful:
 
 ```json
 {

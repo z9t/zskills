@@ -13,9 +13,9 @@ That means a complete department buildout includes operational profiles, routing
 1. Inventory existing state before creating anything:
    - `hermes profile list`
    - existing `~/.hermes/profiles/<profile>/profile.yaml`
-   - department docs under `/Users/max/org/departments/security/`
-   - canonical knowledge under `/Users/max/know/org/departments/security/`
-   - profile operations map under `/Users/max/know/org/profile-operations/PROFILE_OPERATIONS_MAP.md`
+   - department docs under `$HOME/org/departments/security/`
+   - canonical knowledge under `$HOME/know/org/departments/security/`
+   - profile operations map under `$HOME/know/org/profile-operations/PROFILE_OPERATIONS_MAP.md`
 
 2. Establish roster shape:
    - `soop-sec` as department head/coordinator, not an ordinary worker.
@@ -36,23 +36,23 @@ That means a complete department buildout includes operational profiles, routing
    - `SOUL.md` describing role, reporting line, scope boundaries, evidence doctrine.
    - `profile.yaml` with routing description and tags.
    - security skills copied or installed under `skills/security/`.
-   - `terminal.cwd` set to `/Users/max/org/departments/security`.
+   - `terminal.cwd` set to `$HOME/org/departments/security`.
    - skin and icon following profile visual identity doctrine.
    - aliases where useful (`ssec`, `msec`, `sre`, `smob`, `sfirm`, `sfor`, `sosint`, `sappsec`).
 
 5. Update department docs:
-   - `/Users/max/org/departments/security/README.md`
-   - `/Users/max/org/departments/security/interfaces/README.md`
-   - `/Users/max/org/departments/security/skills/README.md`
-   - `/Users/max/org/departments/security/profiles/*/README.md`
-   - `/Users/max/org/departments/security/prompts/soop-sec-master.md`
-   - `/Users/max/org/departments/security/prompts/security-worker-card-template.md`
+   - `$HOME/org/departments/security/README.md`
+   - `$HOME/org/departments/security/interfaces/README.md`
+   - `$HOME/org/departments/security/skills/README.md`
+   - `$HOME/org/departments/security/profiles/*/README.md`
+   - `$HOME/org/departments/security/prompts/soop-sec-master.md`
+   - `$HOME/org/departments/security/prompts/security-worker-card-template.md`
 
 6. Update canonical knowledge/index docs:
-   - `/Users/max/know/org/distillations/SECURITY_DEPARTMENT_DISTILLATION.md`
-   - `/Users/max/know/org/profile-operations/PROFILE_OPERATIONS_MAP.md`
-   - `/Users/max/know/org-profile-notebooks/department-security.md`
-   - `/Users/max/know/org-profile-notebooks/profile-*.md`
+   - `$HOME/know/org/distillations/SECURITY_DEPARTMENT_DISTILLATION.md`
+   - `$HOME/know/org/profile-operations/PROFILE_OPERATIONS_MAP.md`
+   - `$HOME/know/org-profile-notebooks/department-security.md`
+   - `$HOME/know/org-profile-notebooks/profile-*.md`
 
 7. Verify with real commands:
    - `hermes profile list` shows profiles and aliases.

@@ -34,7 +34,7 @@ missing.
 
 Before giving advice, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md` — full IP
+1. `$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md` — full IP
    reference including Copyright Act, moral rights, Key Differences from US
 2. Copyright Act 1968 (Cth):
    https://www.austlii.edu.au/au/legis/cth/consol_act/ca1968133/
@@ -530,4 +530,4 @@ licences are granted, and whether there are any gaps]
 - Patents Act 1990 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/pa1990121/
 - Designs Act 2003 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/da200399/
 - IceTV Pty Ltd v Nine Network Australia Pty Ltd [2009] HCA 14: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2009/14.html
-- `/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md` — full IP reference
+- `$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md` — full IP reference

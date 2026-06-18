@@ -33,8 +33,8 @@ All department SOOP profiles keep the SOOP warm-brown base and use the departmen
 - Main SOOP badge text: uppercase `S`, preferably Fraunces font, text colour `#F6E14A`, transparent background.
 - Department SOOP badges: uppercase `S`, preferably Fraunces, text colour = department highlight, transparent background.
 - SOOP favicon/icon assets:
-  - yellow-on-brown reference: `/Users/max/Documents/Code/soop/soopdesign/assets/favicons/favicon-yellow-on-brown.svg`
-  - upright S source for recolouring: `/Users/max/Documents/Code/soop/soopdesign/assets/favicons/favicon-s-upright-black-transparent.svg`
+  - yellow-on-brown reference: `$HOME/Documents/Code/soop/soopdesign/assets/favicons/favicon-yellow-on-brown.svg`
+  - upright S source for recolouring: `$HOME/Documents/Code/soop/soopdesign/assets/favicons/favicon-s-upright-black-transparent.svg`
 
 ## Runner / iTerm briefing style
 

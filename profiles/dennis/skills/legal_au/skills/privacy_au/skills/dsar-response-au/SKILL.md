@@ -36,7 +36,7 @@ for, and when to push back.
 
 Before responding, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md` →
+1. `$HOME/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md` →
    Privacy Act 1988, APP 12 (access), APP 13 (correction), NDB scheme,
    employee records exemption
 2. The practice profile at `~/.claude/plugins/config/legal_au/privacy/CLAUDE.md`
@@ -565,5 +565,5 @@ exemption claims before responding.
 - Freedom of Information Act 1982 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/foia1982222/
 - Privacy Act Part IIIA — Credit reporting
 - Employee records exemption — s7B(3) Privacy Act 1988
-- `/Users/max/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md`
+- `$HOME/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md`
 - `~/.claude/plugins/config/legal_au/privacy/CLAUDE.md` (practice profile)

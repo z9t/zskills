@@ -118,4 +118,4 @@ Plugins can expose FastAPI routes via `dashboard/plugin_api.py`. Routes mount at
 ## Reference
 
 Full docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/extending-the-dashboard
-Local copy: `/Users/max/know/max_knowall/Hermes reference/hermes-agent/website/docs/user-guide/features/extending-the-dashboard.md`
+Local copy: `$HOME/know/max_knowall/Hermes reference/hermes-agent/website/docs/user-guide/features/extending-the-dashboard.md`

@@ -39,9 +39,9 @@ of responsibility.
 
 Before reviewing anything, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act,
+1. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act,
    ACL, contract law, PPSR, key cases
-2. `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics,
+2. `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics,
    unfair terms, consumer guarantees
 3. The practice profile at `~/.claude/plugins/config/legal_au/commercial/CLAUDE.md`
    → `## Playbook` → `Vendor review positions`
@@ -452,9 +452,9 @@ usually a deal-breaker.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act, ACL, contract law, PPSR
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL detail, consumer guarantees, unfair terms
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — legal system, regulators
+- `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act, ACL, contract law, PPSR
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL detail, consumer guarantees, unfair terms
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — legal system, regulators
 - Personal Property Securities Act 2009 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/ppsa2009311/
 - Competition and Consumer Act 2010 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/caca2010265/
 - Modern Slavery Act 2018 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/msa2018164/

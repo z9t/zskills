@@ -16,7 +16,7 @@ Use this when creating, auditing, or correcting Hermes profile colours, skins, i
    - `~/.hermes/profiles/<profile>/profile.yaml`
    - `~/.hermes/profiles/<profile>/skins/*.yaml`
    - `~/.hermes/profiles/<profile>/icons/*`
-   - org docs under `/Users/max/org/**` when working on SOOP/departments.
+   - org docs under `$HOME/org/**` when working on SOOP/departments.
 3. If the user is still drafting colours, do not send Kanban messages, create cards, or patch files. Return a clean prompt/brief instead.
 4. Before applying changes, make backups of edited skin/icon/config files.
 5. Preserve manual/newer edits. If there is a conflict between a live file and an older doctrine card/doc, ask or produce a diff plan instead of overwriting.

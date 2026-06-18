@@ -18,12 +18,12 @@ from pathlib import Path
 # Path.home() can resolve to a profile-isolated home when run within
 # a Hermes profile context (e.g. ~/.hermes/profiles/seek/home/).
 # Use the global shared eval directory instead — override with
-# HERMES_GLOBAL_HOME env var, default to /Users/max for this machine.
+# HERMES_GLOBAL_HOME env var, default to $HOME for this machine.
 GLOBAL_HOME = Path(os.environ.get("HERMES_GLOBAL_HOME", str(Path.home())))
 EVAL_DIR = GLOBAL_HOME / ".hermes" / "eval"
 # If the default didn't find the real registry, try absolute fallback
 if not (EVAL_DIR / "test-registry.json").exists():
-    FALLBACK = Path("/Users/max/.hermes/eval")
+    FALLBACK = Path("$HOME/.hermes/eval")
     if (FALLBACK / "test-registry.json").exists():
         EVAL_DIR = FALLBACK
 TEST_REGISTRY = EVAL_DIR / "test-registry.json"

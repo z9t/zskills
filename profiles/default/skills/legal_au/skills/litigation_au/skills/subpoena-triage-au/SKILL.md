@@ -20,7 +20,7 @@ provides a systematic response framework.
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+`$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
 
 ## ⚠️ Disclaimer
 
@@ -210,7 +210,7 @@ Brief a litigation solicitor.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+- `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
 - Evidence Act 1995 (Cth) — s128 (self-incrimination certificate)
 - Federal Court Rules 2011 — Part 24 (subpoenas)
 - UCPR 2005 (NSW) — Part 33 (subpoenas)

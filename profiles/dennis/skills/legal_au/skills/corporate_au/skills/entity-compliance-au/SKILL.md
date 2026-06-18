@@ -40,7 +40,7 @@ variations for core corporate compliance.
 
 Before assessing compliance, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act
+1. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act
    overview, PPSR, director's duties
 2. The practice profile at `~/.claude/plugins/config/legal_au/corporate/CLAUDE.md`
    → `## Playbook` → `Compliance positions`

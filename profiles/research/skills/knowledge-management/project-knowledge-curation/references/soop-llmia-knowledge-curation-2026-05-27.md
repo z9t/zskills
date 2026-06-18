@@ -18,15 +18,15 @@ Important user framing:
 Created source packs under:
 
 ```text
-/Users/max/know/projects/knowledge-sources/
+$HOME/know/projects/knowledge-sources/
 ```
 
 Main files:
 
 ```text
-/Users/max/know/projects/knowledge-sources/PROJECT_KNOWLEDGE_CURATION_REPORT.md
-/Users/max/know/projects/knowledge-sources/knowledge-source-manifest.json
-/Users/max/know/projects/knowledge-sources/notebooklm-upload-results.json
+$HOME/know/projects/knowledge-sources/PROJECT_KNOWLEDGE_CURATION_REPORT.md
+$HOME/know/projects/knowledge-sources/knowledge-source-manifest.json
+$HOME/know/projects/knowledge-sources/notebooklm-upload-results.json
 ```
 
 Each project/technology directory contained:
@@ -83,7 +83,7 @@ The pass grouped folders into project systems:
 Added a QMD collection for the curated source packs:
 
 ```bash
-qmd collection add /Users/max/know/projects/knowledge-sources knowledge-sources --pattern '**/*.md'
+qmd collection add $HOME/know/projects/knowledge-sources knowledge-sources --pattern '**/*.md'
 qmd search 'SOOP LLMIA A-Eyes Pidge' -c knowledge-sources -n 5
 ```
 

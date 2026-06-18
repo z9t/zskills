@@ -102,9 +102,9 @@ held keys.
 
 ## Pidge / Agent Handoff Integration (animator profile)
 
-When the active profile is **animator** and the task involves the auth-dish pipeline (PIDGE_ROOT=/Users/max/.pidge, pidge binary at ~/Documents/Code/pidge/pidge):
+When the active profile is **animator** and the task involves the auth-dish pipeline (PIDGE_ROOT=$HOME/.pidge, pidge binary at ~/Documents/Code/pidge/pidge):
 
-1. **Always start by listing inbox**: `PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for animator --json`
+1. **Always start by listing inbox**: `PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for animator --json`
 2. Claim the newest `new` handoff from `swiftui` using `pidge receive <msg_id> --by animator`
 3. Read the payload.json + artifacts (implementation-*.swift + notes-*.md) from the decoded/ or artifacts/ directory under the message.
 4. **Review for animation surface**: Look for isolated components (BillingStack, ProviderLogoView, InlineErrorBanner, ToastView, sheets, button styles, transitions on selectedCredential/activeScreen). Note hooks like recordCredentialAccess, showToast, showError.
@@ -116,7 +116,7 @@ When the active profile is **animator** and the task involves the auth-dish pipe
    - Error/success surfaces (asymmetric insertion for InlineErrorBanner + optional shake; toast choreography with scale/offset/spring).
    - Sheet presentation (slide-up + scale for ResetConfirmationSheet; button enable transition on destructive action).
    - Always wrap in `@Environment(\.accessibilityReduceMotion)` guards; use AuthDishMotion enum for consistent springs.
-6. Write polished implementation + animation notes (what added, why, UX impact) to /Users/max/Documents/Code/auth-dish-pipeline/ (e.g. implementation-roundN-animator.swift).
+6. Write polished implementation + animation notes (what added, why, UX impact) to $HOME/Documents/Code/auth-dish-pipeline/ (e.g. implementation-roundN-animator.swift).
 7. Send handoff back to designer (`pidge send --from animator --to designer --kind handoff --summary "Round N polished: [list key animations]" --payload <path-to-json-or-swift>`).
 8. Send review to swiftui (`pidge send --from animator --to swiftui --kind review --summary "Review of implementation Round N: [feedback on animation surface, suggestions for matchedGeometry/ForEach id/etc.]" --payload <same-or-review-json>`).
 9. Complete the message: `pidge complete <msg_id> --by animator --summary "Animation polish complete..."`
@@ -135,10 +135,10 @@ When the active profile is `animator` and the task involves the auth-dish
 menu bar credential app, follow this exact workflow after loading the
 `macos-computer-use` skill:
 
-1. Check inbox: `PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for animator --json`
+1. Check inbox: `PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for animator --json`
 2. Claim newest message with `--by animator`
 3. Read the SwiftUI implementation (payload.json or decoded files in the
-   message dir or linked in `/Users/max/Documents/Code/auth-dish-pipeline/`)
+   message dir or linked in `$HOME/Documents/Code/auth-dish-pipeline/`)
 4. Review for animation surface area (list transitions, popover entry,
    button press/squish feedback, status color transitions, loading shimmer,
    error shake, badge scale, matchedGeometry, prefersReducedMotion guards)
@@ -147,7 +147,7 @@ menu bar credential app, follow this exact workflow after loading the
    on badges/press, centralized `AuthDishMotion` enum, explicit reduceMotion
    checks.
 6. Write polished code + detailed animation notes (what, why, UX impact) to
-   `/Users/max/Documents/Code/auth-dish-pipeline/`
+   `$HOME/Documents/Code/auth-dish-pipeline/`
 7. Send handoff back to designer (`--to designer --kind handoff`) and review
    to swiftui (`--to swiftui --kind review`)
 8. Complete the message ID
@@ -253,7 +253,7 @@ your conversation context.
 
 ## Pidge / agent-handoff specific patterns (added from animator profile usage)
 
-When the task involves the Pidge local agent handoff system (`PIDGE_ROOT=/Users/max/.pidge`, pidge CLI at `~/Documents/Code/pidge/pidge`):
+When the task involves the Pidge local agent handoff system (`PIDGE_ROOT=$HOME/.pidge`, pidge CLI at `~/Documents/Code/pidge/pidge`):
 
 - **Start every cycle with `list --for <your-role> --json`** to discover new messages.
 - **Claim with `--by <role>`** (e.g. `--by animator`) — the bare `receive <id>` command is invalid and returns usage error.
@@ -293,7 +293,7 @@ When the active profile is `animator` and the task involves the auth-dish design
 3. Claim with `pidge receive --by animator <msg_id>` (absolute paths).
 4. Read decoded payload + implementation-roundN.swift + notes.
 5. Review for animation opportunities (list transitions, popover, button press, status colors, loading shimmer/pulse, error shake, matchedGeometry, springs, reduceMotion).
-6. Produce polished SwiftUI + animation-notes-roundN.md in `/Users/max/Documents/Code/auth-dish-pipeline/`.
+6. Produce polished SwiftUI + animation-notes-roundN.md in `$HOME/Documents/Code/auth-dish-pipeline/`.
 7. Send handoff to designer + review to swiftui using `pidge send` (with `--payload` pointing to polished files).
 8. `pidge complete --by animator --summary "..." <msg_id>`.
 9. If Pidge CLI errors (missing --by, JSON decode, payload path), inspect with `cat`, fix command flags, and retry via `terminal`. Do not fall back to GUI driving unless the task explicitly requires native app interaction.

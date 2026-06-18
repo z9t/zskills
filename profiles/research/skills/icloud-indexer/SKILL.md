@@ -23,7 +23,7 @@ Google Workspace is now integrated via OAuth2. Auth status: `~/.hermes/google_to
 
 **API usage:**
 ```bash
-GAPI="python /Users/max/.hermes/skills/productivity/google-workspace/scripts/google_api.py"
+GAPI="python $HOME/.hermes/skills/productivity/google-workspace/scripts/google_api.py"
 $GAPI drive search "" --max 500  # List Drive files
 ```
 

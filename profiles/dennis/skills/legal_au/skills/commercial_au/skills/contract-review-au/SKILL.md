@@ -39,9 +39,9 @@ event in litigation — loser pays.
 
 Before reviewing anything, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act,
+1. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act,
    ACL, contract law, PPSR, key cases, foreign investment
-2. `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics,
+2. `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics,
    unfair terms, consumer guarantees where relevant
 3. The practice profile at `~/.claude/plugins/config/legal_au/commercial/CLAUDE.md`
    → `## Playbook` → `Contract review positions`
@@ -508,9 +508,9 @@ For YELLOW and RED reviews, include specific clause references, risk ratings
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act, ACL, contract law, PPSR, key cases
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics, unfair terms, consumer guarantees
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — legal system, regulators, terminology
+- `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act, ACL, contract law, PPSR, key cases
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics, unfair terms, consumer guarantees
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — legal system, regulators, terminology
 - Corporations Act 2001 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/ca2001172/
 - Corporations Act 2001 (Cth) s127 (execution): https://www.austlii.edu.au/au/legis/cth/consol_act/ca2001172/s127.html
 - Corporations Act 2001 (Cth) s129 (assumptions): https://www.austlii.edu.au/au/legis/cth/consol_act/ca2001172/s129.html

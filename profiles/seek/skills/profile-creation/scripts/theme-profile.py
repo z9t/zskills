@@ -2,9 +2,9 @@
 """Theme a single profile. Usage: theme-profile.py <profile> <hex_color> <character> <catchphrase> <country>"""
 import sys, os
 
-SKINS_DIR = "/Users/max/.hermes/skins"
-PROFILES_DIR = "/Users/max/.hermes/profiles"
-ITERM_DIR = "/Users/max/Library/Application Support/iTerm2/DynamicProfiles"
+SKINS_DIR = "$HOME/.hermes/skins"
+PROFILES_DIR = "$HOME/.hermes/profiles"
+ITERM_DIR = "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
 
 if len(sys.argv) < 6:
     print("Usage: theme-profile.py <profile> <hex> <character> <catchphrase> <country>")

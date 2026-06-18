@@ -22,7 +22,7 @@ sender into the defendant.
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
+`$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
 
 ## ⚠️ Mandatory Disclaimer
 
@@ -204,5 +204,5 @@ Yours faithfully,
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
+- `$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
 - IP Australia: https://www.ipaustralia.gov.au

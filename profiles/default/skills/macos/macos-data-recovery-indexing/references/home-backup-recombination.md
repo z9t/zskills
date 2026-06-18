@@ -31,7 +31,7 @@ Large extractions should run as tracked background jobs with completion notifica
 Overlay example:
 
 ```bash
-rsync -av "/path/to/TAR_ARCHIVES/Users 14/z9t/.hermes/" "/path/to/restored/Users/max/.hermes/"
+rsync -av "/path/to/TAR_ARCHIVES/Users 14/z9t/.hermes/" "/path/to/restored$HOME/.hermes/"
 ```
 
 ## iCloud/Documents salvage extension

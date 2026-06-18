@@ -192,4 +192,4 @@ What the user needs to know about getting their licence back:
 
 - Human-facing: `drink-drug-driving-au`
 - State-specific road transport legislation
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

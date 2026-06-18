@@ -15,7 +15,7 @@ security find-generic-password -s "auth-dish" -a "BW_ACCESS_TOKEN" -w
 # Returns: "The specified item could not be found in the keychain."
 
 # But with explicit path:
-security find-generic-password -s "auth-dish" -a "BW_ACCESS_TOKEN" -w /Users/max/Library/Keychains/login.keychain-db
+security find-generic-password -s "auth-dish" -a "BW_ACCESS_TOKEN" -w $HOME/Library/Keychains/login.keychain-db
 # Returns: the token (in hex)
 ```
 
@@ -23,7 +23,7 @@ security find-generic-password -s "auth-dish" -a "BW_ACCESS_TOKEN" -w /Users/max
 
 ### Option A: Add login keychain to default search (preferred)
 ```bash
-security list-keychains -d user -s /Users/max/Library/Keychains/login.keychain-db
+security list-keychains -d user -s $HOME/Library/Keychains/login.keychain-db
 python3 -c "import keyring; print(bool(keyring.get_password('auth-dish', 'BW_ACCESS_TOKEN')))"
 # Should return True
 ```
@@ -37,7 +37,7 @@ Store credential via plaintext backend (writes to `~/.local/share/python_keyring
 
 ### Option C: Direct `security` CLI
 ```bash
-security add-generic-password -a "BW_ACCESS_TOKEN" -s "auth-dish" -w "token-value" -A -U /Users/max/Library/Keychains/login.keychain-db
+security add-generic-password -a "BW_ACCESS_TOKEN" -s "auth-dish" -w "token-value" -A -U $HOME/Library/Keychains/login.keychain-db
 ```
 
 ## Keyring macOS Known Issue

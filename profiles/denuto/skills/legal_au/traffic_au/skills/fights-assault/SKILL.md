@@ -241,4 +241,4 @@ criminal advice — they're connected.
 - VIC: Crimes Act 1958
 - QLD: Criminal Code 1899
 - Legal Aid in your state for free initial advice if eligible
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

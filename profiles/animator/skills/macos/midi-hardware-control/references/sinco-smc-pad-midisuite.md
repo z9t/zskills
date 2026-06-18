@@ -176,7 +176,7 @@ Do not infer causality from delayed exports.
 Baseline export:
 
 ```text
-/Users/max/Desktop/current.spc
+$HOME/Desktop/current.spc
 size: 3539 bytes
 sha256: af42d77efca782bfe6f4e48e773d42ed30167299d3e4303918e7d00c9c4648e3
 ```
@@ -184,7 +184,7 @@ sha256: af42d77efca782bfe6f4e48e773d42ed30167299d3e4303918e7d00c9c4648e3
 Later file:
 
 ```text
-/Users/max/Desktop/current+2.spc
+$HOME/Desktop/current+2.spc
 size: 3539 bytes
 sha256: a4521bc796724bb36f4d8c61dceb06bc1d7092963155e801e63a48f78a07066b
 ```

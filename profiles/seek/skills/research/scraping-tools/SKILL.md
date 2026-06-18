@@ -86,7 +86,7 @@ with urllib.request.urlopen(req, timeout=30) as resp:
 
 The Firecrawl cloud API key is typically stored in the project's `.env` file as a `fc-...` line. Check these locations:
 
-- `/Users/max/Documents/Code/<project>/.env` — look for a line starting with `fc-`
+- `$HOME/Documents/Code/<project>/.env` — look for a line starting with `fc-`
 - `FIRECRAWL_API_KEY` env var in Hermes `.env`
 - The MCP config (`config.yaml`) may also have a reference
 
@@ -252,9 +252,9 @@ data = json.dumps({
 
 When evaluating tool accuracy, use known-tech sites as ground truth. The awwwards-tech-lists directory contains curated lists of sites tagged with the specific technology they use:
 
-- `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/` — 108 tech categories scraped from awwwards (Crawlee + Playwright)
-- `/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled_master.json` — combined labeled dataset (13,963 domains, 6,899 multi-tech)
-- `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/scraped/<tech>.json` — per-category files
+- `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/` — 108 tech categories scraped from awwwards (Crawlee + Playwright)
+- `$HOME/Documents/Code/Minimal Gallery Parser/awwards_labeled_master.json` — combined labeled dataset (13,963 domains, 6,899 multi-tech)
+- `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/scraped/<tech>.json` — per-category files
 - z9t-hub `~/know/fleet/data/site_eval.db` — SQLite database with all sites, source attribution, ad flagging, and scan status columns
 
 See `references/awwards-category-list.md` for the full category list, tech-only filter, pagination pattern, and per-category file format.
@@ -273,9 +273,9 @@ For filtering gallery URL lists to remove awwwards-known sites (so they serve as
 ## Multi-tool eval pipeline
 
 For thorough site analysis, combine tools:
-1. **whiffler** — tech fingerprinting: `node /Users/max/Documents/Code/whiffler/src/cli/whiffler.js --json <url>`
+1. **whiffler** — tech fingerprinting: `node $HOME/Documents/Code/whiffler/src/cli/whiffler.js --json <url>`
 2. **designlang** — design language extraction: `npx designlang <url> --out <dir>`
-3. **domain-intel** — passive OSINT: `python3 /Users/max/.hermes/skills/research/domain-intel/scripts/domain_intel.py dns <domain>`
+3. **domain-intel** — passive OSINT: `python3 $HOME/.hermes/skills/research/domain-intel/scripts/domain_intel.py dns <domain>`
 4. **rizzfizz tech-scan** — wraps whiffler output: `cd ~/Code/rizzfizz && node bin/cli.js tech-scan --url <url>`
 
 ## JS-Rendered Gallery Sites
@@ -290,7 +290,7 @@ For JS-heavy gallery sites (land-book.com, awwwards), the gallery items load dyn
 
 ## Existing project architecture
 
-Rather than building a new scraper from scratch, use **200ok** (`/Users/max/Documents/Code/200ok/`) which has crawlee 1.6.3 + playwright + proxy support already wired:
+Rather than building a new scraper from scratch, use **200ok** (`$HOME/Documents/Code/200ok/`) which has crawlee 1.6.3 + playwright + proxy support already wired:
 
 - `uv sync --extra browser` to install browser deps
 - `uv run --extra browser python3 ...` to run scripts
@@ -316,7 +316,7 @@ SOCKS tunnel to z9t-hub: `ssh -D 1080 -N -C z9t-hub` (runs in background). Traff
 
 - **ALWAYS use a proxy for direct scraping.** Firecrawl cloud first. Mullvad on this machine is an option but ask first. SOCKS tunnel through z9t-hub (`ssh -D 1080 -N -C z9t-hub`) routes through Mullvad there.
 - **SOCKS tunnel management:** The SOCKS tunnel (`ssh -D 1080 -N -C z9t-hub`) and SSH to z9t-hub share the same connection. If Mullvad is active on this machine, it can block Tailscale — meaning killing the tunnel also kills your ability to SSH back in. The only way back is the z9t-hub console.
-- **Firecrawl cloud API key is often in project .env files** — check `/Users/max/Documents/Code/<project>/.env` for `fc-...` lines before assuming none exist.
+- **Firecrawl cloud API key is often in project .env files** — check `$HOME/Documents/Code/<project>/.env` for `fc-...` lines before assuming none exist.
 - **Firecrawl MCP can point at dead self-hosted** — if `mcp test firecrawl` fails, check `config.yaml` for `FIRECRAWL_API_URL`. Either fix self-hosted or switch to cloud `https://api.firecrawl.dev`.
 
 ### Tool-Specific
@@ -353,6 +353,6 @@ meta = await fullpage_screenshot(url="https://example.com", out_dir="/tmp/screen
 - **NEVER merge source datasets without asking.** Gallery URLs from different sources (minimal.gallery, land-book.com, awwwards) belong in separate files. The user needs to trace each URL back to its origin. Save as `gallery_filtered.json`, `landbook_filtered.json` etc. — never a single `combined_test_set.json` without explicit approval.
 - **Official list downloads beat JS scraping every time.** For awwwards, the downloadable technology category txt files are the only reliable source. Firecrawl scraping of the same categories returns nav/footer noise.
 - **NO FALLBACK DATA** — if scraping returns empty or few results, report the failure honestly. Do not inject fallback lists of URLs, sites, or data. The user would rather see 0 results than fabricated data that wastes their time.
-- **Firecrawl cloud API key is often in project .env files** — check `/Users/max/Documents/Code/<project>/.env` for `fc-...` lines before assuming none exist.
+- **Firecrawl cloud API key is often in project .env files** — check `$HOME/Documents/Code/<project>/.env` for `fc-...` lines before assuming none exist.
 - **Firecrawl MCP can point at dead self-hosted** — if `mcp test firecrawl` fails, check `config.yaml` for `FIRECRAWL_API_URL`. Either fix self-hosted or switch to cloud `https://api.firecrawl.dev`.
 - **Awwwards has 103 tech categories** — full list at `awwards-tech-lists/technologies-list-awwards.txt`. Ground-truth dataset for tech detection accuracy testing.

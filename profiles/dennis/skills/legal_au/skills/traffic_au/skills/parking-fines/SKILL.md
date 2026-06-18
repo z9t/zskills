@@ -188,4 +188,4 @@ or "liquidated damages," it's private.
   (penalty doctrine) — https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2016/28.html
 - Australian Road Rules (national model) — Part 12 (Parking)
 - Each state's road transport legislation and local government regulations
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

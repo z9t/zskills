@@ -35,7 +35,7 @@ git remote -v
 Audit before edits:
 
 ```bash
-/Users/max/Code/skillmd/library/scripts/repo-rename-audit/repo-rename-audit.py \
+$HOME/Code/skillmd/library/scripts/repo-rename-audit/repo-rename-audit.py \
   /path/to/checkout \
   --old OLD-NAME \
   --new NEW-NAME \

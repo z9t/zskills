@@ -2,7 +2,7 @@
 
 When the built-in `session_search` tool returns sparse results, check the
 full session database directly at:
-`/Users/max/Documents/SessionFiles/agentlog_active/ledger.sqlite`
+`$HOME/Documents/SessionFiles/agentlog_active/ledger.sqlite`
 
 413K messages, 4,800 sessions, 499K tool calls, FTS5-indexed.
 

@@ -228,7 +228,7 @@ node /tmp/full-page-shot.mjs 'http://127.0.0.1:8781/' \
 Run headed/manual with the bundled helper:
 
 ```sh
-node /Users/max/.hermes/profiles/browserqa/skills/browser-qa/full-page-screenshot/scripts/full-page-shot.mjs \
+node $HOME/.hermes/profiles/browserqa/skills/browser-qa/full-page-screenshot/scripts/full-page-shot.mjs \
   'http://127.0.0.1:8781/' \
   --headed \
   --manual \
@@ -250,12 +250,12 @@ If Node cannot resolve `playwright`, or Playwright reports that the Chromium exe
 
 ## a-eyes Mode
 
-Use this when a-eyes exists in `/Users/max/Documents/Code/a-eyes` or when the current project already depends on the a-eyes capture service.
+Use this when a-eyes exists in `$HOME/Documents/Code/a-eyes` or when the current project already depends on the a-eyes capture service.
 
 ### Start service
 
 ```sh
-cd /Users/max/Documents/Code/a-eyes
+cd $HOME/Documents/Code/a-eyes
 npm run dev
 ```
 
@@ -268,7 +268,7 @@ http://127.0.0.1:8790
 ### CLI wrapper
 
 ```sh
-cd /Users/max/Documents/Code/a-eyes
+cd $HOME/Documents/Code/a-eyes
 npm run full-page -- 'http://127.0.0.1:8781/' \
   --format jpeg \
   --quality 82 \

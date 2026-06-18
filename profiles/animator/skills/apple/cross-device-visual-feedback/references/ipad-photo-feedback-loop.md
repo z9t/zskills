@@ -23,9 +23,9 @@ Why:
    - Body: multipart form or raw image
    - Fields: `image`, `prompt`, `source`, `timestamp`
 5. Receiver saves:
-   - timestamped image: `/Users/max/Pictures/hermes-ipad-captures/YYYY-MM-DD_HHMMSS.jpg`
-   - latest pointer/copy: `/Users/max/Pictures/hermes-ipad-captures/latest.jpg`
-   - metadata: `/Users/max/Pictures/hermes-ipad-captures/latest.json`
+   - timestamped image: `$HOME/Pictures/hermes-ipad-captures/YYYY-MM-DD_HHMMSS.jpg`
+   - latest pointer/copy: `$HOME/Pictures/hermes-ipad-captures/latest.jpg`
+   - metadata: `$HOME/Pictures/hermes-ipad-captures/latest.json`
 6. Hermes analyses `latest.jpg` or the returned timestamped path.
 
 ## Alternatives

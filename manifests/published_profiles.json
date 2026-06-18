@@ -28,6 +28,7 @@
   ],
   "repo": "z9t/zskills",
   "sanitization": "Repacked from parent sanitized tarballs, additionally excluding hidden skill archives, curator backups/state, usage/audit logs, locks, caches, runtime/session/log/state/credential paths, links, and known private/secret-bearing skills detected during content review.",
-  "source_artifacts": "/Volumes/500gb-hfs/hermes_profile_exports/t_49d3e052_sanitized",
-  "source_parent_task": "t_49d3e052"
+  "source_artifacts": "omitted: local staging path removed before publication",
+  "source_parent_task": "omitted: internal task id removed before publication",
+  "publication_safety_note": "Host-specific home-directory paths were replaced with $HOME in text assets before publication; profile terminal.cwd values were normalized to . where needed."
 }

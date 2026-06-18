@@ -14,7 +14,7 @@ Use when a Kanban task crashes before startup with `Unknown skill(s): ...`, or w
 ```sh
 python3 - <<'PY'
 from pathlib import Path
-root=Path('/Users/max/.hermes/profiles')
+root=Path('$HOME/.hermes/profiles')
 profiles=sorted(p for p in root.iterdir() if p.is_dir())
 missing=[]; present=[]
 for prof in profiles:
@@ -32,7 +32,7 @@ PY
 python3 - <<'PY'
 import subprocess, os
 from pathlib import Path
-profiles=sorted(p.name for p in Path('/Users/max/.hermes/profiles').iterdir() if p.is_dir())
+profiles=sorted(p.name for p in Path('$HOME/.hermes/profiles').iterdir() if p.is_dir())
 missing=[]; errors=[]
 for name in profiles:
     env=os.environ.copy(); env['HERMES_PROFILE']=name
@@ -51,11 +51,11 @@ PY
 
 ## Check default profile separately
 
-The `default` profile can live at `/Users/max/.hermes` rather than under `/Users/max/.hermes/profiles`, so check it separately:
+The `default` profile can live at `$HOME/.hermes` rather than under `$HOME/.hermes/profiles`, so check it separately:
 
 ```sh
 HERMES_PROFILE=default hermes skills list | grep -E 'kanban-worker|kanban-orchestrator|task-decomposition'
-find /Users/max/.hermes/skills -maxdepth 4 \( -path '*/kanban-worker/SKILL.md' -o -path '*/kanban-orchestrator/SKILL.md' \) -print
+find $HOME/.hermes/skills -maxdepth 4 \( -path '*/kanban-worker/SKILL.md' -o -path '*/kanban-orchestrator/SKILL.md' \) -print
 ```
 
 ## If missing
@@ -63,7 +63,7 @@ find /Users/max/.hermes/skills -maxdepth 4 \( -path '*/kanban-worker/SKILL.md' -
 Prefer restoring from the affected profile's curator backup before copying from another profile:
 
 ```sh
-PROFILE=/Users/max/.hermes/profiles/<profile>
+PROFILE=$HOME/.hermes/profiles/<profile>
 find "$PROFILE/skills/.curator_backups" -maxdepth 3 -print
 find "$PROFILE/skills/.archive" -maxdepth 5 -print
 ```

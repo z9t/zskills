@@ -234,4 +234,4 @@ protection requires early and active steps — don't delay.
 - *ASIC v Rich* [2009] NSWSC 1229 — s180 care and diligence standard
 - *Morley v ASIC* [2010] NSWCA 331 — director's duty to disclose
 - ASX Listing Rule 3.1 — continuous disclosure
-- `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md`
+- `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md`

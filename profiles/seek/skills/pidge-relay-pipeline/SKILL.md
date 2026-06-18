@@ -59,7 +59,7 @@ You work in a relay loop. Receive work in your Pidge inbox,
 send output to the next agent's inbox.
 
 ## Pidge workflow
-1. Check inbox: `PIDGE_ROOT=/Users/max/.pidge pidge list --for designer --json`
+1. Check inbox: `PIDGE_ROOT=$HOME/.pidge pidge list --for designer --json`
 2. If empty, report "no work" and stop.
 3. If messages, claim the newest: `pidge receive <msg_id>`
 4. Process the work (use excalidraw, sketch, whatever tools)
@@ -70,8 +70,8 @@ send output to the next agent's inbox.
 ### 2. Create Pidge agents and send seed
 
 ```bash
-mkdir -p /Users/max/.pidge/inbox/{designer,swiftui,animator}
-PIDGE_ROOT=/Users/max/.pidge pidge send --from soop --to designer --kind handoff --summary "Seed: task description" --payload /path/to/seed-payload.json
+mkdir -p $HOME/.pidge/inbox/{designer,swiftui,animator}
+PIDGE_ROOT=$HOME/.pidge pidge send --from soop --to designer --kind handoff --summary "Seed: task description" --payload /path/to/seed-payload.json
 ```
 
 ### 3. Create cron jobs for each profile
@@ -85,7 +85,7 @@ hermes cronjob create \
   --schedule "every 15 min" \
   --workdir /path/to/pipeline \
   --skills excalidraw,sketch \
-  --prompt "You are the designer. Check your Pidge inbox: PIDGE_ROOT=/Users/max/.pidge pidge list --for designer --json. If empty, stop. If messages, claim newest, process, send to swiftui, complete."
+  --prompt "You are the designer. Check your Pidge inbox: PIDGE_ROOT=$HOME/.pidge pidge list --for designer --json. If empty, stop. If messages, claim newest, process, send to swiftui, complete."
 ```
 
 **CRITICAL**: The cron jobs are stored in the profile where `cronjob create` is called (usually the seek/default profile). The `profile=` parameter on the job tells the scheduler which SOUL.md/model to use. The seek gateway MUST be running for cron dispatch to work.
@@ -140,7 +140,7 @@ To verify autonomy: check `hermes cronjob list` — all three jobs should show `
 
 3. **Pidge --payload requires JSON.** Always. Wrap text in JSON before sending. See format section above.
 
-4. **PIDGE_ROOT must be absolute in cron prompts.** Cron jobs run under profile sandboxes where `~` resolves to the profile home, not the user home. Always use `PIDGE_ROOT=/Users/max/.pidge`.
+4. **PIDGE_ROOT must be absolute in cron prompts.** Cron jobs run under profile sandboxes where `~` resolves to the profile home, not the user home. Always use `PIDGE_ROOT=$HOME/.pidge`.
 
 5. **Agent-created Pidge messages can pile up.** Old round messages stay "new" if not completed. The cron job's prompt should tell the agent to complete stale messages or they accumulate and waste tokens on re-checking.
 
@@ -156,8 +156,8 @@ Run the seed message, start gateways, wait one full cycle:
 
 ```bash
 # Check inboxes after ~15 min
-PIDGE_ROOT=/Users/max/.pidge pidge list --for swiftui --json  # should have new message
-PIDGE_ROOT=/Users/max/.pidge pidge list --for animator --json  # should have new message after swiftui's tick
+PIDGE_ROOT=$HOME/.pidge pidge list --for swiftui --json  # should have new message
+PIDGE_ROOT=$HOME/.pidge pidge list --for animator --json  # should have new message after swiftui's tick
 ```
 
 Check cron status:

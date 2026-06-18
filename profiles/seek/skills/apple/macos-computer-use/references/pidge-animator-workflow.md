@@ -6,19 +6,19 @@ This reference captures the exact CLI-driven workflow used in the auth-dish anim
 
 ```bash
 # 1. List inbox (JSON for parsing)
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for animator --json
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for animator --json
 
 # 2. Claim newest message (use --by animator)
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive --by animator <msg_id>
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive --by animator <msg_id>
 
 # 3. Read decoded payload (SwiftUI implementation + animation_hooks)
-cat /Users/max/.pidge/messages/<msg_id>/decoded/payload.json
+cat $HOME/.pidge/messages/<msg_id>/decoded/payload.json
 # or read_file on the decoded/summary.md and implementation-notes-*.md
 
 # 4. Read implementation & notes
-read_file /Users/max/Documents/Code/auth-dish-pipeline/implementation-roundN.swift
-read_file /Users/max/Documents/Code/auth-dish-pipeline/implementation-notes-roundN.md
-read_file /Users/max/Documents/Code/auth-dish-pipeline/design-decisions-roundN.md
+read_file $HOME/Documents/Code/auth-dish-pipeline/implementation-roundN.swift
+read_file $HOME/Documents/Code/auth-dish-pipeline/implementation-notes-roundN.md
+read_file $HOME/Documents/Code/auth-dish-pipeline/design-decisions-roundN.md
 
 # 5. Polish (edit SwiftUI + write animation notes)
 # Use patch or write_file on implementation-roundN.swift
@@ -28,19 +28,19 @@ read_file /Users/max/Documents/Code/auth-dish-pipeline/design-decisions-roundN.m
 #   - Review for swiftui (animation surface area, suggestions)
 
 # 6. Send handoff to designer
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send \
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send \
   --from animator --to designer --kind handoff \
   --summary "Round N polished: [concise list of added motion]" \
-  --payload /Users/max/Documents/Code/auth-dish-pipeline/payload-to-designer-roundN.json
+  --payload $HOME/Documents/Code/auth-dish-pipeline/payload-to-designer-roundN.json
 
 # 7. Send review to swiftui
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send \
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send \
   --from animator --to swiftui --kind review \
   --summary "Review of Round N: ..." \
-  --payload /Users/max/Documents/Code/auth-dish-pipeline/review-to-swiftui-roundN.json
+  --payload $HOME/Documents/Code/auth-dish-pipeline/review-to-swiftui-roundN.json
 
 # 8. Complete the message
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete --by animator --summary "Round N animation polish complete" <msg_id>
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete --by animator --summary "Round N animation polish complete" <msg_id>
 ```
 
 ## Key Conventions Observed in This Session

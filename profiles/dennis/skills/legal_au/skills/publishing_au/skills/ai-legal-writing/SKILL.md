@@ -212,4 +212,4 @@ Your client is relying on you. Act accordingly.
 - Australian Solicitors' Conduct Rules 2015
 - AustLII: https://www.austlii.edu.au
 - Federal Register of Legislation: https://www.legislation.gov.au
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

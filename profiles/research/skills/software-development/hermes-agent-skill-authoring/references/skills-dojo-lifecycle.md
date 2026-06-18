@@ -88,12 +88,12 @@ Start with small, repeatable tests:
 
 ## Useful local seed paths from the 2026-06-12 Dojo excavation
 
-- `/Users/max/know/org/skills-dojo/skills-dojo-research-and-operating-model-20260612.md`
-- `/Users/max/know/principles/writing-a-skill.md`
-- `/Users/max/.hermes/profiles/seek/skills/autonomous-ai-agents/skill-ab-testing/SKILL.md`
-- `/Users/max/.hermes/profiles/seek/skills/autonomous-ai-agents/skill-ab-testing/references/eval-criteria.md`
-- `/Users/max/.hermes/profiles/seek/skills/autonomous-ai-agents/skill-ab-testing/references/test-design-library.md`
-- `/Users/max/know/research/hermes_curator_skill_curation_report_2026-05-26.md`
-- `/Users/max/know/AI_Research/Agent_Benchmarks/Terminal_Bench_Related_Papers/terminal_bench_related_scientific_literature_report.md`
-- `/Users/max/know/max_knowall/AI_Research/Benchmarks/Terminal-Bench/terminal_bench_eval_framework_brief.md`
-- `/Users/max/know/max_knowall/AI_Research/Benchmarks/Terminal-Bench/terminal_bench_task_inventory.csv`
+- `$HOME/know/org/skills-dojo/skills-dojo-research-and-operating-model-20260612.md`
+- `$HOME/know/principles/writing-a-skill.md`
+- `$HOME/.hermes/profiles/seek/skills/autonomous-ai-agents/skill-ab-testing/SKILL.md`
+- `$HOME/.hermes/profiles/seek/skills/autonomous-ai-agents/skill-ab-testing/references/eval-criteria.md`
+- `$HOME/.hermes/profiles/seek/skills/autonomous-ai-agents/skill-ab-testing/references/test-design-library.md`
+- `$HOME/know/research/hermes_curator_skill_curation_report_2026-05-26.md`
+- `$HOME/know/AI_Research/Agent_Benchmarks/Terminal_Bench_Related_Papers/terminal_bench_related_scientific_literature_report.md`
+- `$HOME/know/max_knowall/AI_Research/Benchmarks/Terminal-Bench/terminal_bench_eval_framework_brief.md`
+- `$HOME/know/max_knowall/AI_Research/Benchmarks/Terminal-Bench/terminal_bench_task_inventory.csv`

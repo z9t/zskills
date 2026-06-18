@@ -28,7 +28,7 @@ agent:
 terminal:
   backend: local
   modal_mode: auto
-  cwd: /Users/max/org/departments/security
+  cwd: .
   timeout: 180
   env_passthrough: []
   shell_init_files: []
@@ -489,7 +489,7 @@ streaming:
   transport: auto
   edit_interval: 0.8
   buffer_threshold: 24
-  cursor: " \u2589"
+  cursor: ' ▉'
   fresh_final_after_seconds: 60.0
 sessions:
   auto_prune: false

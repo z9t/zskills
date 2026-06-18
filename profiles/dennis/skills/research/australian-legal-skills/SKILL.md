@@ -81,7 +81,7 @@ the law technically says.]
 ## Reference
 - [Legislation links]
 - [Case citations with AustLII URLs]
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 ```
 
 ### Agent-Facing Skills
@@ -281,7 +281,7 @@ Every denuto response should pass through a post-output hook that checks:
 3. **Unsupported claims** — bare assertions like "courts have held" or "the law
    requires" without specific legislation sections or case names?
 
-The hook is at `/Users/max/.hermes/agent-hooks/idiot-check` and is wired via
+The hook is at `$HOME/.hermes/agent-hooks/idiot-check` and is wired via
 `transform_llm_output` in denuto's config.yaml. See
 `references/idiot-check-hook.md` for setup and test procedure.
 

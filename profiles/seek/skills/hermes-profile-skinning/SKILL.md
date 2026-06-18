@@ -274,7 +274,7 @@ This lets you identify profile families at a glance from iTerm tab colour.
 - `customCSS` capped at 32 KiB per theme
 - iTerm profiles need restart to pick up new dynamic profiles
 - Spinner faces inherit from `default` skin when empty
-- **Sandboxed `~` in Hermes tools**: `write_file`, `cp ~/`, etc. resolve `~` to the Hermes profile home (e.g. `~/.hermes/profiles/seek/home/`), NOT `/Users/max/`. Always use absolute paths like `/Users/max/...` when writing to the real filesystem. This also applies to `terminal()` commands inside `execute_code`.
+- **Sandboxed `~` in Hermes tools**: `write_file`, `cp ~/`, etc. resolve `~` to the Hermes profile home (e.g. `~/.hermes/profiles/seek/home/`), NOT `$HOME/`. Always use absolute paths like `$HOME/...` when writing to the real filesystem. This also applies to `terminal()` commands inside `execute_code`.
 - **iTerm profile creation**: AppleScript with iTerm2 is fragile and version-dependent. Prefer `DynamicProfiles` JSON files at `~/Library/Application Support/iTerm2/DynamicProfiles/<name>.json` — they're auto-detected and avoid AppleScript entirely.
 - **iTerm DynamicProfiles MUST have `Guid` field**: Every profile in a DynamicProfiles JSON must include a `"Guid": "<UUID>"` field. iTerm spams errors for every profile missing it. Generate with `uuid.uuid4()`.
 - **No subdirectories in DynamicProfiles**: iTerm scans everything in the DynamicProfiles folder as profile files. Archives or backup folders placed there will produce repeated "The file 'archive' couldn't be opened" errors. Keep archives elsewhere (e.g. `~/.hermes/profile-archives/`).

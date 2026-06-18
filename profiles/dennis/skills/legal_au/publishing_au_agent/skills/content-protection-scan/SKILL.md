@@ -167,4 +167,4 @@ Groundless threats expose you to liability. Brief an IP solicitor.
 - Copyright Act 1968 (Cth) — s36 (infringement), s115A (site blocking), ss116AA-116AJ (safe harbour — limited)
 - eSafety Commissioner: https://www.esafety.gov.au
 - DMCA (US) — applicable to US-based platforms
-- `/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
+- `$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`

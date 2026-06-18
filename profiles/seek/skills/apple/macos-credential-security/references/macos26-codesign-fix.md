@@ -60,7 +60,7 @@ This is the only reliable path on macOS 26.
 
 ## Keychain Files
 
-- Login keychain: `/Users/max/Library/Keychains/login.keychain-db` (exists)
+- Login keychain: `$HOME/Library/Keychains/login.keychain-db` (exists)
 - Custom keychains (BriefWeaverBar, SOOPBar): stored at `~/Library/Application Support/brief-weaver-menubar/signing/` and `~/Library/Application Support/soop-menubar/signing/` respectively
 - **Passwords stored in `.pass` files** alongside keychain files: `BriefWeaverBar.keychain.pass` and `SOOPBar.keychain.pass`. These are base64-encoded random strings, usable as-is with `security unlock-keychain -p "$(cat <file>)"`.
 - **The real keychain search list** on macOS 26 is `com.apple.security.plist` → `DLDBSearchList`, NOT `security list-keychains`. Read with `defaults read com.apple.security`. Codesign searches keychains in the order listed there; locked keychains trigger prompts.
@@ -69,7 +69,7 @@ This is the only reliable path on macOS 26.
 
 ### certtool c (interactive — requires pty scripting)
 ```bash
-printf "Hermes Dev\nr\n2048\ny\ns\n2\ny\nHermes Dev\n\n\n\n\n\ny\ny\n" | certtool c k=/Users/max/Library/Keychains/login.keychain-db x=a
+printf "Hermes Dev\nr\n2048\ny\ns\n2\ny\nHermes Dev\n\n\n\n\n\ny\ny\n" | certtool c k=$HOME/Library/Keychains/login.keychain-db x=a
 ```
 Creates a keypair + self-signed cert. Stores key as generic item (class 0x00000010) rather than proper CSSM private key, so `security find-identity` can't find it. Not suitable for codesign.
 

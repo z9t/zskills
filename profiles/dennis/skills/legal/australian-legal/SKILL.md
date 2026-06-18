@@ -24,13 +24,13 @@ Australian-specific legal skills.
 The canonical Australian legal reference doc, adapted skills, and original
 US legal library live in the SkillMD repo:
 
-- **Reference:** `/Users/max/Code/skillmd/library/legal_au/AUSTRALIAN_LEGAL_REFERENCE.md`
+- **Reference:** `$HOME/Code/skillmd/library/legal_au/AUSTRALIAN_LEGAL_REFERENCE.md`
   — legislation, regulators, terminology, key differences from US law
-- **Adapted skills:** `/Users/max/Code/skillmd/library/legal_au/{area}_au/skills/`
+- **Adapted skills:** `$HOME/Code/skillmd/library/legal_au/{area}_au/skills/`
   — Australian-adapted NDA review, privacy review, product launch review
-- **Original US library:** `/Users/max/Code/skillmd/library/legal/`
+- **Original US library:** `$HOME/Code/skillmd/library/legal/`
   — 151 skills from `anthropics/claude-for-legal` for further adaptation
-- **Index:** `/Users/max/Code/skillmd/library/legal_au/README.md`
+- **Index:** `$HOME/Code/skillmd/library/legal_au/README.md`
 
 Always load the reference doc alongside any Australian legal work.
 

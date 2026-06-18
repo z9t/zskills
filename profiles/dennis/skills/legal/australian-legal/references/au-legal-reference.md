@@ -89,6 +89,6 @@ No GDPR-style right to erasure. No mandatory DPO.
 
 ## Reference Location
 
-Full reference: `/Users/max/Code/skillmd/library/legal_au/AUSTRALIAN_LEGAL_REFERENCE.md`
-Adapted skills: `/Users/max/Code/skillmd/library/legal_au/{area}_au/skills/`
-Original US library: `/Users/max/Code/skillmd/library/legal/` (151 skills)
+Full reference: `$HOME/Code/skillmd/library/legal_au/AUSTRALIAN_LEGAL_REFERENCE.md`
+Adapted skills: `$HOME/Code/skillmd/library/legal_au/{area}_au/skills/`
+Original US library: `$HOME/Code/skillmd/library/legal/` (151 skills)

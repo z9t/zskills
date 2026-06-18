@@ -32,8 +32,8 @@ This list is not permanent; re-evaluate worthiness each time.
 Create or refresh:
 
 ```text
-/Users/max/Code/library/skillmd/skills/eval/<skill-name>/
-/Users/max/Code/library/skillmd/skills/eval/INDEX.md
+$HOME/Code/library/skillmd/skills/eval/<skill-name>/
+$HOME/Code/library/skillmd/skills/eval/INDEX.md
 ```
 
 The backup folder is for browsing and recovery. It is not the live SkillMD serving shape.
@@ -43,8 +43,8 @@ The backup folder is for browsing and recovery. It is not the live SkillMD servi
 Create or refresh flat canonical directories:
 
 ```text
-/Users/max/Code/skillmd/library/skills/<skill-name>/manifest.yaml
-/Users/max/Code/skillmd/library/skills/<skill-name>/SKILL.md
+$HOME/Code/skillmd/library/skills/<skill-name>/manifest.yaml
+$HOME/Code/skillmd/library/skills/<skill-name>/SKILL.md
 ```
 
 SkillMD's loader scans immediate children of `library/skills`; it does not recursively discover `library/skills/eval/<name>`.
@@ -60,10 +60,10 @@ Use targeted rsync:
 
 ```bash
 for name in ...; do
-  rsync -az --delete "/Users/max/Code/skillmd/library/skills/${name}/" \
+  rsync -az --delete "$HOME/Code/skillmd/library/skills/${name}/" \
     "Z:/srv/skillmd/library/skills/${name}/"
 done
-rsync -az --delete "/Users/max/Code/library/skillmd/skills/eval/" \
+rsync -az --delete "$HOME/Code/library/skillmd/skills/eval/" \
   "Z:/home/z9t-hub/eval/skills/"
 ```
 

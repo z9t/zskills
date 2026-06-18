@@ -39,8 +39,8 @@ If you're running in a Hermes sandbox (separate $HOME), the sandbox has its own 
 
 ```python
 import shutil
-source = "/Users/max/.notebooklm-mcp-cli"
-target = "/Users/max/.hermes/profiles/seek/home/.notebooklm-mcp-cli"
+source = "$HOME/.notebooklm-mcp-cli"
+target = "$HOME/.hermes/profiles/seek/home/.notebooklm-mcp-cli"
 if os.path.exists(target):
     shutil.rmtree(target)
 shutil.copytree(source, target)
@@ -63,8 +63,8 @@ Before setting up the MCP server, credentials must exist in the sandbox. If alre
 
 ```python
 import shutil, os
-source = "/Users/max/.notebooklm-mcp-cli"
-target = "/Users/max/.hermes/profiles/seek/home/.notebooklm-mcp-cli"
+source = "$HOME/.notebooklm-mcp-cli"
+target = "$HOME/.hermes/profiles/seek/home/.notebooklm-mcp-cli"
 if os.path.exists(target):
     shutil.rmtree(target)
 shutil.copytree(source, target)
@@ -196,5 +196,5 @@ Skip files over ~50MB which may fail to upload. Keep notebook titles consistent 
 
 ## Related
 
-- Hermes docs at `/Users/max/know/hermes-ref/combined/` — 13 combined files across CLI, architecture, guides, plugins, providers
-- AI papers at `/Users/max/know/max_knowall/AI_Research/Papers/` — organized by category for per-category notebooks
+- Hermes docs at `$HOME/know/hermes-ref/combined/` — 13 combined files across CLI, architecture, guides, plugins, providers
+- AI papers at `$HOME/know/max_knowall/AI_Research/Papers/` — organized by category for per-category notebooks

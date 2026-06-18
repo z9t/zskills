@@ -23,7 +23,7 @@ with the duty to preserve for litigation.
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+`$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
 
 ## ⚠️ Disclaimer
 
@@ -195,6 +195,6 @@ This notice remains in effect until you receive a written release.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+- `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
 - Evidence Act 1995 (Cth)
 - Privacy Act 1988 (Cth) — APP 11.2 (destruction of personal information)

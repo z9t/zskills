@@ -41,7 +41,7 @@ and strategically positioned — without creating unintended exposure.
 
 Before drafting a submission, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
+1. `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
    Key Regulators section and the overview of the Australian federal system.
 2. The practice profile at `~/.claude/plugins/config/legal_au/regulatory/CLAUDE.md`
    → `## Submissions posture`, `## Government relations`, `## Lobbyist register status`
@@ -624,7 +624,7 @@ must be reviewed by a solicitor before lodgement.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 - Parliamentary Privileges Act 1987 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/ppa1987230/
 - Freedom of Information Act 1982 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/foia1982222/
 - ACCC Merger Process: https://www.accc.gov.au/business/mergers

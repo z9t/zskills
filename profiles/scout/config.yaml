@@ -17,8 +17,7 @@ compression:
   enabled: true
   threshold: 0.5
 skills:
-  external_dirs:
-  - /Users/max/.hermes/skills-synced/scout
+  external_dirs: []
   assigned:
   - session-file-analysis
 dashboard:

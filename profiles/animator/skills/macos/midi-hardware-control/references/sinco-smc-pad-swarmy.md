@@ -190,8 +190,8 @@ For repeatable LED probing, copy/run `scripts/midi_led_test.swift` with destinat
 ## swarmy file locations from this session
 
 ```text
-/Users/max/Documents/Code/swarm-suite/swarm-deck/controllers/sinco-smc-pad.profile.json
-/Users/max/Documents/Code/swarm-suite/swarm-deck/docs/multi-controller-model.md
-/Users/max/Documents/Code/swarm-suite/swarm-deck/controllers/sinco-smc-pad/captures/smc-pad-capture-20260528-report.md
-/Users/max/Documents/Code/swarm-suite/swarm-deck/controllers/sinco-smc-pad/led-feedback-tests.md
+$HOME/Documents/Code/swarm-suite/swarm-deck/controllers/sinco-smc-pad.profile.json
+$HOME/Documents/Code/swarm-suite/swarm-deck/docs/multi-controller-model.md
+$HOME/Documents/Code/swarm-suite/swarm-deck/controllers/sinco-smc-pad/captures/smc-pad-capture-20260528-report.md
+$HOME/Documents/Code/swarm-suite/swarm-deck/controllers/sinco-smc-pad/led-feedback-tests.md
 ```

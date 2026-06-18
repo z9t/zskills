@@ -18,13 +18,13 @@ hermes gateway status
 The built-in `session_search` may be sparse (empty or few results).
 The real session database is at:
 
-    /Users/max/Documents/SessionFiles/agentlog_active/ledger.sqlite
+    $HOME/Documents/SessionFiles/agentlog_active/ledger.sqlite
 
 Query it directly via `execute_code` with sqlite3:
 
 ```python
 import sqlite3
-db = sqlite3.connect("/Users/max/Documents/SessionFiles/agentlog_active/ledger.sqlite")
+db = sqlite3.connect("$HOME/Documents/SessionFiles/agentlog_active/ledger.sqlite")
 
 # Search messages with LIKE (FTS5 dislikes hyphens)
 results = db.execute("""

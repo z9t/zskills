@@ -82,8 +82,8 @@ AustLII URL pattern:
 
 ## Source Material
 
-- US legal skills: `/Users/max/Code/skillmd/library/legal/` (151 skills from anthropics/claude-for-legal)
-- Australian reference: `/Users/max/Code/skillmd/library/legal_au/AUSTRALIAN_LEGAL_REFERENCE.md`
+- US legal skills: `$HOME/Code/skillmd/library/legal/` (151 skills from anthropics/claude-for-legal)
+- Australian reference: `$HOME/Code/skillmd/library/legal_au/AUSTRALIAN_LEGAL_REFERENCE.md`
 - Australian legislation: http://www.austlii.edu.au/au/legis/cth/consol_act/
 - OAIC (privacy): https://www.oaic.gov.au
 - ACCC (consumer/competition): https://www.accc.gov.au

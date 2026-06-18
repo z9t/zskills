@@ -1,6 +1,6 @@
 # Security Knowledge-Base Research Prompt Packs
 
-Session lesson: when building knowledge bases for Security specialist profiles, create one self-contained fresh-agent prompt per profile and place the prompt pack under `/Users/max/know`, with any org folder pointing back by symlink if needed.
+Session lesson: when building knowledge bases for Security specialist profiles, create one self-contained fresh-agent prompt per profile and place the prompt pack under `$HOME/know`, with any org folder pointing back by symlink if needed.
 
 ## Trigger
 
@@ -10,7 +10,7 @@ Use when Max asks for Security profile/domain research, NotebookLM source packs,
 
 For each Security profile, the prompt should require:
 
-- source folder under `/Users/max/know/org/departments/security/knowledge-bases/<profile>/`
+- source folder under `$HOME/know/org/departments/security/knowledge-bases/<profile>/`
 - NotebookLM notebook or import plan
 - `sources/source-manifest.csv`
 - `sources/papers/`, `sources/talks/`, `sources/books/`, `sources/forums/`, `sources/tools/`
@@ -54,4 +54,4 @@ Prompts should preserve active Red-vs-Blue Security doctrine and Eval authority:
 - `sec-js-php-api`
 
 Canonical prompt-pack directory created in that session:
-`/Users/max/know/org/departments/security/knowledge-base-research-prompts/`
+`$HOME/know/org/departments/security/knowledge-base-research-prompts/`

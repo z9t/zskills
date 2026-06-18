@@ -149,7 +149,7 @@ Shift + 64-71 -> sessions 9-16
 Existing path:
 
 ```text
-/Users/max/Documents/Code/swarm-suite/swarm-deck/apc-mini-bridge/scripts/swarmdeck_iterm_apc.swift
+$HOME/Documents/Code/swarm-suite/swarm-deck/apc-mini-bridge/scripts/swarmdeck_iterm_apc.swift
 ```
 
 The bridge can list/focus iTerm sessions and write selected target JSON for Alfred/other tools.

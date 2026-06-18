@@ -203,4 +203,4 @@ Self-defence is a complete defence. If established, not guilty. The test
 
 - Human-facing: `fights-assault-au`
 - Zecevic v DPP [1987] HCA 26 (self-defence): https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1987/26.html
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

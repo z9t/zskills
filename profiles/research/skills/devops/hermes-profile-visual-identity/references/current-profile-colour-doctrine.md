@@ -64,7 +64,7 @@ Use dark blue. Anchor: `#052167`.
 - `soop-marketing`: dark blue family.
 - `marketing`: dark blue family around `#052167`.
 
-Note: additional marketing profiles may exist as org specs under `/Users/max/org/departments/marketing/profiles/` without being active Hermes profiles. Check both org specs and `~/.hermes/profiles`.
+Note: additional marketing profiles may exist as org specs under `$HOME/org/departments/marketing/profiles/` without being active Hermes profiles. Check both org specs and `~/.hermes/profiles`.
 
 ## Knowledge
 

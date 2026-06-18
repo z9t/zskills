@@ -19,7 +19,7 @@ similar, same goods/services), patents (claims construction), and designs.
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
+`$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
 
 ## ⚠️ Mandatory Disclaimer
 
@@ -175,7 +175,7 @@ knew or ought to have known in some cases).
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
+- `$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
 - Copyright Act 1968 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/ca1968133/
 - Trade Marks Act 1995 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/tma1995121/
 - Patents Act 1990 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/pa1990109/

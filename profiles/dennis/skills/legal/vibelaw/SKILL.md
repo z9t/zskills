@@ -124,7 +124,7 @@ Both plugins are active out of the box in all install paths.
 
 Tests live in the Hermes agent repo at `tests/plugins/test_idiot_check.py`.
 Use `importlib.util.spec_from_file_location` to load plugin modules without
-the relative import issues. Use absolute paths (`Path("/Users/max/...")`)
+the relative import issues. Use absolute paths (`Path("$HOME/...")`)
 not `Path.home()` — the sandbox home != real home.
 
 ```bash

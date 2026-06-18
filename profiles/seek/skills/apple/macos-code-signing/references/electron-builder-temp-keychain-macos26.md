@@ -7,7 +7,7 @@ Cert: "Hermes Dev" (EE5332898A228C06D83EB4337C9ABEC2D6C7DC72) in login keychain
 ## Cert Verification (successful)
 
 ```
-$ security find-identity -v -p codesigning /Users/max/Library/Keychains/login.keychain-db
+$ security find-identity -v -p codesigning $HOME/Library/Keychains/login.keychain-db
 1) EE5332898A228C06D83EB4337C9ABEC2D6C7DC72 "Hermes Dev"
 ```
 

@@ -6,14 +6,14 @@ Runs after every turn via `transform_llm_output`.
 ## Hook Location
 
 Canonical: `~/Code/vibelaw/scripts/idiot-check`
-Runtime: `/Users/max/.hermes/agent-hooks/idiot-check`
+Runtime: `$HOME/.hermes/agent-hooks/idiot-check`
 
 ## Config (denuto config.yaml)
 
 ```yaml
 hooks:
   transform_llm_output:
-    - command: "/Users/max/.hermes/agent-hooks/idiot-check"
+    - command: "$HOME/.hermes/agent-hooks/idiot-check"
       timeout: 10
 ```
 
@@ -55,5 +55,5 @@ hermes -p denuto hooks test transform_llm_output
 
 # Direct test with sample response
 echo '{"extra":{"assistant_response":"Mr X stole code. Courts have held this is illegal."}}' \
-  | /Users/max/.hermes/agent-hooks/idiot-check | python3 -m json.tool
+  | $HOME/.hermes/agent-hooks/idiot-check | python3 -m json.tool
 ```

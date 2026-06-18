@@ -6,10 +6,10 @@ import os, json, subprocess, sys, time, re
 from pathlib import Path
 from urllib.parse import urlparse
 
-AUDIT_DIR = Path("/Users/max/Documents/redkey-audit")
+AUDIT_DIR = Path("$HOME/Documents/redkey-audit")
 CLIENTS_DIR = AUDIT_DIR / "clients"
-WHIFFLER_CLI = "/Users/max/Documents/Code/whiffler/src/cli/whiffler.js"
-RIZZFIZZ_CLI = "/Users/max/Documents/Code/rizzfizz/bin/cli.js"
+WHIFFLER_CLI = "$HOME/Documents/Code/whiffler/src/cli/whiffler.js"
+RIZZFIZZ_CLI = "$HOME/Documents/Code/rizzfizz/bin/cli.js"
 
 # === EDIT THIS DICT WITH YOUR SITES ===
 CLIENTS = {
@@ -44,7 +44,7 @@ def run_rizzfizz(client_name, url, out_dir):
     if not whiffler_file.exists():
         return {"status": "skipped", "reason": "no whiffler output"}
     stdout, stderr, code = run(
-        f"cd /Users/max/Documents/Code/rizzfizz && node bin/cli.js tech-scan --input {whiffler_file} --out {out_file}",
+        f"cd $HOME/Documents/Code/rizzfizz && node bin/cli.js tech-scan --input {whiffler_file} --out {out_file}",
         timeout=30)
     if out_file.exists():
         try:

@@ -31,9 +31,9 @@ before launch. It complements `launch-review-au` (comprehensive pre-launch scan)
 
 Before reviewing, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL provisions, consumer
+1. `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL provisions, consumer
    guarantees, product liability, product safety regime, enforcement framework
-2. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — AFSL triggers,
+2. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — AFSL triggers,
    Corporations Act, competition law context
 3. The practice profile at `~/.claude/plugins/config/legal_au/product/CLAUDE.md`
    → `## Risk appetite`, `## Consumer-facing posture`, `## Feature risk tolerance`
@@ -487,8 +487,8 @@ Brief your solicitor before launching features with identified high-severity ris
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md`
-- `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md`
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md`
+- `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md`
 - Competition and Consumer Act 2010 (Cth), Schedule 2 (ACL), Parts 3-2, 3-3, 3-5
 - Privacy Act 1988 (Cth), Australian Privacy Principles (APPs), NDB Scheme
 - Disability Discrimination Act 1992 (Cth)

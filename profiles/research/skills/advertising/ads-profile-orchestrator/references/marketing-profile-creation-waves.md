@@ -5,7 +5,7 @@ Session lesson: Marketing department profile creation should not jump from a bro
 ## Correct sequence
 
 1. Alignment/review parent belongs to `soop` when the work spans Marketing, Eval, Security, Dev, Design, Knowledge, and Ops.
-2. Produce an alignment pack under `/Users/max/know/org/departments/marketing/profile-alignment/`.
+2. Produce an alignment pack under `$HOME/know/org/departments/marketing/profile-alignment/`.
 3. Run review lanes for Eval, Marketing, Dev, Design, Knowledge, Security, and Ops.
 4. Integrate reviews into `FINAL_REVIEW_SYNTHESIS.md`.
 5. Wave 0 creates gate artifacts/templates and refreshes specs.

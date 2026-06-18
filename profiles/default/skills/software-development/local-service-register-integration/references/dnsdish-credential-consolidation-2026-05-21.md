@@ -8,11 +8,11 @@ DNSDish had credentials on disk, but the app showed providers as unconfigured be
 
 Secret source conventions checked without printing values:
 
-- Project auth: `/Users/max/Documents/Code/DNSdish/assets/.auth/.env`
-- User auth drop: `/Users/max/Documents/.auth/`
-- Clean Cloudflare env: `/Users/max/Documents/.auth/inbox/cloudflare-clean.env`
-- App state: `/Users/max/Library/Application Support/dnsdish/`
-- Optional dot-dir: `/Users/max/.dnsdish`
+- Project auth: `$HOME/Documents/Code/DNSdish/assets/.auth/.env`
+- User auth drop: `$HOME/Documents/.auth/`
+- Clean Cloudflare env: `$HOME/Documents/.auth/inbox/cloudflare-clean.env`
+- App state: `$HOME/Library/Application Support/dnsdish/`
+- Optional dot-dir: `$HOME/.dnsdish`
 
 Runtime target services used by the app:
 
@@ -44,10 +44,10 @@ Never report:
 
 ## Practical findings from this session
 
-- `/Users/max/Documents/.auth/inbox/cloudflare-clean.env` was a clean shell-env source with `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_BROWSER_RENDERING_TOKEN`; this is the preferred Cloudflare import source.
-- `/Users/max/Documents/Code/DNSdish/assets/.auth/.env` existed and contained Namecheap, GoDaddy, and Cloudflare-labeled material, but it was not shell-env shaped. Treat it as manual or parse only with exact label anchors.
-- `/Users/max/Library/Application Support/dnsdish/` contained app state (`config.json`, `websites.json`), not provider secrets.
-- `/Users/max/.dnsdish` was absent.
+- `$HOME/Documents/.auth/inbox/cloudflare-clean.env` was a clean shell-env source with `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_BROWSER_RENDERING_TOKEN`; this is the preferred Cloudflare import source.
+- `$HOME/Documents/Code/DNSdish/assets/.auth/.env` existed and contained Namecheap, GoDaddy, and Cloudflare-labeled material, but it was not shell-env shaped. Treat it as manual or parse only with exact label anchors.
+- `$HOME/Library/Application Support/dnsdish/` contained app state (`config.json`, `websites.json`), not provider secrets.
+- `$HOME/.dnsdish` was absent.
 - Disk credentials alone did not satisfy app configuration because the Swift app checked Keychain services.
 
 ## Recommended reusable scripts for this class
@@ -73,8 +73,8 @@ Never report:
 For local secret sources, include:
 
 ```bash
-chmod 600 /Users/max/Documents/Code/DNSdish/assets/.auth/.env
-chmod 600 /Users/max/Documents/.auth/inbox/cloudflare-clean.env
+chmod 600 $HOME/Documents/Code/DNSdish/assets/.auth/.env
+chmod 600 $HOME/Documents/.auth/inbox/cloudflare-clean.env
 ```
 
 Do not capture the existence of these specific paths as universal facts for other projects; capture the pattern: source discovery -> exact runtime target mapping -> dry-run import -> QA status.

@@ -20,7 +20,7 @@ Pidge is a local agent handoff system. The user may provide `PIDGE_ROOT` and the
 1. Check the inbox for the target agent:
 
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for <agent> --json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for <agent> --json
    ```
 
 2. If there are no actionable `state: new` messages, report no work and stop.
@@ -28,13 +28,13 @@ Pidge is a local agent handoff system. The user may provide `PIDGE_ROOT` and the
 3. Claim/receive the newest actionable message. Current CLI requires `--by` even if an older handoff note omits it:
 
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive <msg_id> --by <agent>
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive <msg_id> --by <agent>
    ```
 
 4. Read decoded payloads from the paths printed by `receive`, commonly:
 
-   - `/Users/max/.pidge/messages/<msg_id>/decoded/payload.json`
-   - `/Users/max/.pidge/messages/<msg_id>/decoded/summary.md`
+   - `$HOME/.pidge/messages/<msg_id>/decoded/payload.json`
+   - `$HOME/.pidge/messages/<msg_id>/decoded/summary.md`
    - any `wireframe_path`, `design_decisions_path`, or artifact paths referenced by the payload.
 
 5. Write durable outputs to the project/output directory requested by the user.
@@ -42,7 +42,7 @@ Pidge is a local agent handoff system. The user may provide `PIDGE_ROOT` and the
 6. Send handoff messages with payload files, not raw blobs in the command line:
 
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send \
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send \
      --from <agent> \
      --to <recipient> \
      --kind <kind> \
@@ -53,7 +53,7 @@ Pidge is a local agent handoff system. The user may provide `PIDGE_ROOT` and the
 7. Complete the original message. Current CLI requires `--by` and `--summary`, and accepts an optional completion payload:
 
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete <msg_id> \
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete <msg_id> \
      --by <agent> \
      --summary "What was completed" \
      --payload /absolute/path/to/output.json

@@ -42,9 +42,9 @@ school work.
 
 Before formatting citations, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
+1. `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
    legal system overview, court abbreviations, terminology
-2. `/Users/max/Code/vibelaw/au/reference/COURT_HIERARCHY.md` — full court
+2. `$HOME/Code/vibelaw/au/reference/COURT_HIERARCHY.md` — full court
    hierarchy and correct court identifiers for medium neutral citations
 3. The AGLC4 itself (freely available):
    https://law.unimelb.edu.au/mulr/aglc

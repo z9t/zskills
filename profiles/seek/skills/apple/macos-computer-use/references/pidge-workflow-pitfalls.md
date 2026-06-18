@@ -4,7 +4,7 @@
 - `pidge receive <id>` fails without `--by animator` → always use `pidge receive --by animator <msg_id>`
 - `pidge send` fails with "invalid JSON in payload.json" when passing large Swift file directly → prefer simple markdown notes (`animation-notes-roundN.md`) as payload; use full absolute path for `--payload`
 - `pidge complete` requires `--by animator --summary "..."` (and `--force` if already completed) → capture exact summary of polish performed
-- Working directory matters for relative payloads → run pidge commands from pipeline dir (`/Users/max/Documents/Code/auth-dish-pipeline`) or use absolute paths everywhere
+- Working directory matters for relative payloads → run pidge commands from pipeline dir (`$HOME/Documents/Code/auth-dish-pipeline`) or use absolute paths everywhere
 - `list --for animator --json` returns rich message list with state ("new" vs "complete"), artifacts, payload paths → parse newest "new" state message first
 - After `receive`, payload and decoded files land in `~/.pidge/messages/<id>/` — use `read_file` on `decoded/payload.json` or `implementation-roundN.swift` immediately
 
@@ -29,7 +29,7 @@
 - Respect `UIAccessibility.isReduceMotionEnabled` or `@Environment(\.accessibilityReduceMotion)`.
 - Button press scale feedback, logo retry (spinner → checkmark pop), status color transitions, toast move+scale, list row scale+opacity, footer selection spring.
 - Embed full animation notes as comment block at top of polished Swift file for easy designer handoff.
-- Output files always to `/Users/max/Documents/Code/auth-dish-pipeline/`.
+- Output files always to `$HOME/Documents/Code/auth-dish-pipeline/`.
 
 These patterns prevent repeated CLI failures in future animator cron jobs. Update this reference when new pidge edge cases appear.
 

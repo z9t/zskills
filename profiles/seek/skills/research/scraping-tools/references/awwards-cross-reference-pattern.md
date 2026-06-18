@@ -51,4 +51,4 @@ multi = {d: ts for d, ts in domain_to_techs.items() if len(ts) >= 2}
 }
 ```
 
-Saved at `/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled_master.json`.
+Saved at `$HOME/Documents/Code/Minimal Gallery Parser/awwards_labeled_master.json`.

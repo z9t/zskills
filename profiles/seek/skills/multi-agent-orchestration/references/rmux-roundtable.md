@@ -14,22 +14,22 @@ brew install helvesec/rmux/rmux w3m
 
 ```bash
 # Default web session
-/Users/max/bin/roundtable
+$HOME/bin/roundtable
 
 # Named sessions per type
-/Users/max/bin/roundtable web bench         # http://bench.z:8090
-/Users/max/bin/roundtable backend api       # http://api.z:8090
-/Users/max/bin/roundtable menubar my-bar    # http://my-bar.z:8090
-/Users/max/bin/roundtable ios my-app        # http://my-app.z:8090
+$HOME/bin/roundtable web bench         # http://bench.z:8090
+$HOME/bin/roundtable backend api       # http://api.z:8090
+$HOME/bin/roundtable menubar my-bar    # http://my-bar.z:8090
+$HOME/bin/roundtable ios my-app        # http://my-app.z:8090
 
 # Scripting / multi-session
-/Users/max/bin/roundtable --detach web bench
-/Users/max/bin/roundtable --detach backend api
+$HOME/bin/roundtable --detach web bench
+$HOME/bin/roundtable --detach backend api
 
 # Management
-/Users/max/bin/roundtable list              # list running sessions
-/Users/max/bin/roundtable kill bench        # kill + cleanup
-/Users/max/bin/roundtable new web bench     # force fresh
+$HOME/bin/roundtable list              # list running sessions
+$HOME/bin/roundtable kill bench        # kill + cleanup
+$HOME/bin/roundtable new web bench     # force fresh
 ```
 
 ## Layout
@@ -100,11 +100,11 @@ Launch multiple roundtables simultaneously — each is an independent rmux sessi
 ```bash
 # Detached mode for scripting
 for name in architecture bench bar-deck deck-bench; do
-    /Users/max/bin/roundtable --detach web "$name"
+    $HOME/bin/roundtable --detach web "$name"
 done
 
 # Attach to any
-/Users/max/bin/roundtable architecture
+$HOME/bin/roundtable architecture
 ```
 
 All sessions share port 8090 (the HTTP server binds 127.0.0.1, serves the first session's directory). For full isolation per session, set different ports.
@@ -124,11 +124,11 @@ Each table gets designer+swiftui+animator agents collaborating in real time with
 
 ## Script location
 
-`/Users/max/bin/roundtable` — full bash script with all types, DNSdish integration, `--detach` flag, and cleanup.
+`$HOME/bin/roundtable` — full bash script with all types, DNSdish integration, `--detach` flag, and cleanup.
 
 ## Swarm-suite documentation
 
-`/Users/max/Documents/Code/swarm-suite/ROUNDTABLE-TOOL.md` — comprehensive reference for swarm suite agents.
+`$HOME/Documents/Code/swarm-suite/ROUNDTABLE-TOOL.md` — comprehensive reference for swarm suite agents.
 
 ## Known issues
 

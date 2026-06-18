@@ -69,7 +69,7 @@ curl -X DELETE https://api.tailscale.com/api/v2/tailnet/z9t.github/keys/<key-id>
 Current active key: `tskey-auth-kxQdiLX62d11CNTRL-LmSxs7UCsY5UCo387CTdY5i84eTz8NvM`
 Expires 2026-08-20. Pre-authorized, reusable.
 
-SSH once on Tailscale: `ssh-add /Users/max/.ssh/minidad_id_ed25519`
+SSH once on Tailscale: `ssh-add $HOME/.ssh/minidad_id_ed25519`
 
 ## Pitfalls
 

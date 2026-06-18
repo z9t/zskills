@@ -1,6 +1,6 @@
 # Regionaliser AU/US/UK/CA expansion — 2026-05
 
-Context: The user asked to complete `/Users/max/Code/vibelaw/docs/prompt-au-english-skill.md`, which led to expanding `/Users/max/Code/regionaliser` regional data for AU, US, UK, and Canada. The important reusable lesson was not the specific row contents, but the shape of the data and safeguards needed to avoid shallow national caricature.
+Context: The user asked to complete `$HOME/Code/vibelaw/docs/prompt-au-english-skill.md`, which led to expanding `$HOME/Code/regionaliser` regional data for AU, US, UK, and Canada. The important reusable lesson was not the specific row contents, but the shape of the data and safeguards needed to avoid shallow national caricature.
 
 ## Useful project pattern
 

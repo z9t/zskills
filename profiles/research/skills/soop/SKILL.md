@@ -22,7 +22,7 @@ Product doctrine: SOOP should be highly capable behind the curtain while staying
 
 Visual/profile identity doctrine: main SOOP is a neutral operations supervisor, not a fictional-character persona and not a Dr Tim household router. Use the brown/yellow SOOP identity (`#2E1A06` + `#F6E14A`), keep department SOOPs on brown base plus department highlight, and keep profile badges transparent with highlight-coloured text. See `references/soop-profile-visual-identity.md` for the SOOP skin, badge, icon, department-colour, and Runner-briefing rules.
 
-Org/delegation doctrine: when working on SOOP departments, org documentation, repo cleanup, or prompt packs, consult `references/org-department-prompt-pack.md`. It records the `/Users/max/org` hierarchy, department model, SOOP prompt-pack location, recommended delegate profiles, and preservation rules.
+Org/delegation doctrine: when working on SOOP departments, org documentation, repo cleanup, or prompt packs, consult `references/org-department-prompt-pack.md`. It records the `$HOME/org` hierarchy, department model, SOOP prompt-pack location, recommended delegate profiles, and preservation rules.
 
 Profile maintenance doctrine: when SOOP's own profile drifts — missing Kanban skills, curator removed important skills, old persona/skin branding remains, or profile defaults need verification — consult `references/profile-skill-and-identity-maintenance.md` before acting. Main `soop` is the generic SOOP operations supervisor, not a fictional-character profile and not the Dr Tim household router; household-specific routing belongs in a separate SOOP-style profile.
 
@@ -37,13 +37,13 @@ Use when:
 
 ## Core commands
 
-All commands run from the SOOP workspace: `/Users/max/Documents/Code/soop`
+All commands run from the SOOP workspace: `$HOME/Documents/Code/soop`
 
 ### Status and health
 
 ```sh
 # Full system health check (11 BOOPs)
-BOOP_ROOT=/Users/max/Documents/Code/soop /Users/max/Documents/Code/soop/boop_health
+BOOP_ROOT=$HOME/Documents/Code/soop $HOME/Documents/Code/soop/boop_health
 
 # Packet folder counts and state
 ./soop/soop status
@@ -205,8 +205,8 @@ SOOP is an orchestrator profile and should retain `kanban-orchestrator` and `kan
 
 Start here:
 
-- `/Users/max/.hermes/profiles/soop/skills/.curator_backups/`
-- `/Users/max/.hermes/profiles/soop/skills/.archive/`
-- `/Users/max/.hermes/profiles/soop/logs/curator/`
+- `$HOME/.hermes/profiles/soop/skills/.curator_backups/`
+- `$HOME/.hermes/profiles/soop/skills/.archive/`
+- `$HOME/.hermes/profiles/soop/logs/curator/`
 
 The concrete restore/audit playbook is in `references/curator-archive-kanban-restore.md`. Use it when a profile that should route Kanban work crashes with `Unknown skill(s): kanban-orchestrator` or when the user says the curator removed a Kanban skill.

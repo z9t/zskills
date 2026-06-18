@@ -24,7 +24,7 @@ compliance issues.
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+`$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 
 ## ⚠️ Mandatory Disclaimer
 
@@ -177,7 +177,7 @@ LSL: [state] — [entitled/not yet] — [pro-rata available?]
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - Fair Work Act 2009 (Cth) Part 2-2 — NES
 - State Long Service Leave Acts (linked via AustLII)
 - Paid Parental Leave Act 2010 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/ppla2010355/

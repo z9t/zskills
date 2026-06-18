@@ -43,8 +43,8 @@ All 4 stages executed end-to-end for the first time:
 4. Density-001: compare long-form vs compact vs compact+example variants
 
 ## Source artifacts
-- `/Users/max/.hermes/eval/raw/baseline-output.txt`
-- `/Users/max/.hermes/eval/raw/treatment-output.txt`
-- `/Users/max/.hermes/eval/results/skill-ab-testing-activation-001.json`
-- `/Users/max/.hermes/eval/results/skill-ab-testing-activation-001-knall.json`
-- `/Users/max/.hermes/eval/results/skill-ab-testing-activation-001-soop.json`
+- `$HOME/.hermes/eval/raw/baseline-output.txt`
+- `$HOME/.hermes/eval/raw/treatment-output.txt`
+- `$HOME/.hermes/eval/results/skill-ab-testing-activation-001.json`
+- `$HOME/.hermes/eval/results/skill-ab-testing-activation-001-knall.json`
+- `$HOME/.hermes/eval/results/skill-ab-testing-activation-001-soop.json`

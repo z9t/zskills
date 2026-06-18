@@ -49,23 +49,23 @@ See `references/knowledge-rotation.md` for the detailed rotation model and resea
 
 ## Org / Department Map Curation
 
-When curating `/Users/max/org`, treat it as a browsable map of projects, profiles, departments, skills, and knowledge bases — not as the place where projects, papers, knowledge-bank originals, source packs, or secrets live.
+When curating `$HOME/org`, treat it as a browsable map of projects, profiles, departments, skills, and knowledge bases — not as the place where projects, papers, knowledge-bank originals, source packs, or secrets live.
 
 Rules:
 
 - Use the folder hierarchy to express organisation hierarchy: `departments/<dept>/profiles/<profile>/`, `skills/`, `knowledge/`, `interfaces/`.
-- Canonical root is lowercase `/Users/max/know/...`, but it is **not a flat bucket**. Keep each artifact in its proper library class:
-  - scientific papers in `/Users/max/know/max_knowall/AI_Research/Papers/`
-  - paper drops in `/Users/max/know/max_knowall/AI_Research/Papers/00_Workflow/Inbox/Hermes_Drops/`
-  - books in `/Users/max/know/Books/`
-  - principles in `/Users/max/know/principles/`
-  - org/profile source banks, overlays, distillations, and NotebookLM seed packs in `/Users/max/know/org/` or `/Users/max/know/org-profile-notebooks/`
-- Do **not** flatten PDFs/books into `/Users/max/know/org` merely because they relate to org/profile work.
-- `/Users/max/org/...` should point or symlink outward to `/Users/max/know/...` for knowledge docs. Before replacing an org copy with a symlink, preserve a backup beside it, e.g. `file.md.pre-know-canonical`.
+- Canonical root is lowercase `$HOME/know/...`, but it is **not a flat bucket**. Keep each artifact in its proper library class:
+  - scientific papers in `$HOME/know/max_knowall/AI_Research/Papers/`
+  - paper drops in `$HOME/know/max_knowall/AI_Research/Papers/00_Workflow/Inbox/Hermes_Drops/`
+  - books in `$HOME/know/Books/`
+  - principles in `$HOME/know/principles/`
+  - org/profile source banks, overlays, distillations, and NotebookLM seed packs in `$HOME/know/org/` or `$HOME/know/org-profile-notebooks/`
+- Do **not** flatten PDFs/books into `$HOME/know/org` merely because they relate to org/profile work.
+- `$HOME/org/...` should point or symlink outward to `$HOME/know/...` for knowledge docs. Before replacing an org copy with a symlink, preserve a backup beside it, e.g. `file.md.pre-know-canonical`.
 - Prefer markdown paths/links to live project/profile locations. Do not symlink `.env` or secret-bearing files into org docs.
 - Seed plans are archaeological hints, not gospel. Merge them with current conversation context, current profile lists, and real repo/profile inspection.
 - Evaluation stays horizontal. Do not bury QA as a tiny sub-bullet inside Dev/Design/Marketing; document local self-checks separately from Eval-owned gates.
-- For SOOP work, point agents to `/Users/max/org/departments/ops/profiles/soop/prompts/soop-master-org-delegation.md` when a routable multi-agent task needs delegation prompts.
+- For SOOP work, point agents to `$HOME/org/departments/ops/profiles/soop/prompts/soop-master-org-delegation.md` when a routable multi-agent task needs delegation prompts.
 
 See `references/know-source-of-truth-and-notebooklm-profile-packs.md` for the symlink/manifest pattern and NotebookLM profile-pack caveats.
 
@@ -74,7 +74,7 @@ See `references/know-source-of-truth-and-notebooklm-profile-packs.md` for the sy
 For each project or technology area, create a directory like:
 
 ```text
-/Users/max/know/projects/knowledge-sources/<slug>/
+$HOME/know/projects/knowledge-sources/<slug>/
   SOURCE_INDEX.md
   CODE_WIKI.md
   CONTEXT_EXCERPTS.md
@@ -122,10 +122,10 @@ Avoid mirroring whole repositories. The notebook seed should be curated, not arc
 
 1. Reconstruct scope from the user prompt and recent/session context.
 2. Check known project roots before inventing a taxonomy:
-   - `/Users/max/Documents/Code/`
-   - `/Users/max/Code/`
-   - `/Users/max/Documents/projects/`
-   - `/Users/max/know/`
+   - `$HOME/Documents/Code/`
+   - `$HOME/Code/`
+   - `$HOME/Documents/projects/`
+   - `$HOME/know/`
 3. Prefer existing `PROJECT_VISION.md`, README, ROADMAP, eval, and planning docs as anchors.
 4. Group by real project systems, not just folders. If a capability spans repos, create a technology notebook.
 5. Keep project notebooks focused. Use technology notebooks for shared stacks and methods.
@@ -144,16 +144,16 @@ nlm source add <notebook-id> --file /path/to/CODE_WIKI.md --title CODE_WIKI
 nlm source add <notebook-id> --file /path/to/CONTEXT_EXCERPTS.md --title CONTEXT_EXCERPTS
 ```
 
-For profile notebooks, keep the seed/source-pack documents central under `/Users/max/know/...`, then attach those canonical files to NotebookLM. Do not treat `/Users/max/org` as the source-of-truth location for uploaded knowledge.
+For profile notebooks, keep the seed/source-pack documents central under `$HOME/know/...`, then attach those canonical files to NotebookLM. Do not treat `$HOME/org` as the source-of-truth location for uploaded knowledge.
 
 Batch-create caveat: avoid comma-separated notebook titles that themselves contain commas. Some NotebookLM batch-create paths split titles on commas, so a title like `Profile: designer — Design Systems, UI, Visual QA` may create unintended notebooks (`UI`, `Visual QA`). Prefer individual creation or sanitize titles to avoid internal commas.
 
-If a notebook is created but source upload fails, report it as created-but-unseeded and try a fallback: add the pack as a text source, use the `nlm` CLI/browser workflow, or leave a clear pending upload log. A zero-source notebook is not complete. For profile notebook batches, seed high-signal notebooks first (department notebooks, `soop`, `builder`, `architect`, `qa-eval`, `know-skill`, `soop-design`, `soop-marketing`, ads/analytics, `macsec`, `swiftui`, `ui-design`) and keep a manifest of IDs/source counts under `/Users/max/know/org-profile-notebooks/`.
+If a notebook is created but source upload fails, report it as created-but-unseeded and try a fallback: add the pack as a text source, use the `nlm` CLI/browser workflow, or leave a clear pending upload log. A zero-source notebook is not complete. For profile notebook batches, seed high-signal notebooks first (department notebooks, `soop`, `builder`, `architect`, `qa-eval`, `know-skill`, `soop-design`, `soop-marketing`, ads/analytics, `macsec`, `swiftui`, `ui-design`) and keep a manifest of IDs/source counts under `$HOME/know/org-profile-notebooks/`.
 
 After upload, save a durable upload log:
 
 ```text
-/Users/max/know/projects/knowledge-sources/notebooklm-upload-results.json
+$HOME/know/projects/knowledge-sources/notebooklm-upload-results.json
 ```
 
 Verify notebook IDs and source counts with `nlm notebook list --json` before reporting success.
@@ -163,7 +163,7 @@ Verify notebook IDs and source counts with `nlm notebook list --json` before rep
 If QMD is available, add or update a collection for the source packs:
 
 ```bash
-qmd collection add /Users/max/know/projects/knowledge-sources knowledge-sources --pattern '**/*.md'
+qmd collection add $HOME/know/projects/knowledge-sources knowledge-sources --pattern '**/*.md'
 qmd collection list
 qmd search "SOOP LLMIA A-Eyes Pidge" -c knowledge-sources -n 10
 ```
@@ -213,7 +213,7 @@ Avoid heavy markdown tables. Use compact bullets.
 - **Do not upload everything first.** Create a curated local source pack before dumping files into NotebookLM.
 - **Do not confuse project folders with projects.** Some projects span multiple repos; some folders are just utilities.
 - **Do not write exhaustive code wiki output for every repo by default.** First pass should be bounded. Generate deep module docs only for priority repos.
-- **Do not overwrite project docs unless asked.** Keep curation artifacts in `/Users/max/know/projects/knowledge-sources/` by default.
+- **Do not overwrite project docs unless asked.** Keep curation artifacts in `$HOME/know/projects/knowledge-sources/` by default.
 - **Do not make a long flat list of one-off skills or notebooks.** Prefer class-level/project-level groupings and technology-level notebooks.
 - **Do not treat curation as adding only.** Pruning/rotation is often the right answer when active context/notebooks get too broad. Preserve originals in the archive/library, but keep active retrieval sets sharp.
 - **Do not overfill notebooks just because capacity exists.** Large/broad notebooks can reduce reference quality; the model may stop citing the right source. Split or rotate instead.
@@ -235,5 +235,5 @@ Before final response:
 
 - `references/soop-llmia-knowledge-curation-2026-05-27.md` — session-specific details from the SOOP/LLMIA knowledge curation pass.
 - `references/know-source-of-truth-and-notebooklm-profile-packs.md` — symlink/manifest pattern and NotebookLM profile-pack caveats.
-- `references/know-artifact-placement-and-profile-notebooks-2026-06-11.md` — corrected `/Users/max/know` artifact placement rule, profile operations map outputs, NotebookLM text-source fallback, and clean notebook naming pattern.
+- `references/know-artifact-placement-and-profile-notebooks-2026-06-11.md` — corrected `$HOME/know` artifact placement rule, profile operations map outputs, NotebookLM text-source fallback, and clean notebook naming pattern.
 - `references/knowledge-gap-audit-and-notebooklm-cleanup-2026-06-11.md` — workflow for auditing papers/books against discussion-derived subjects, using OpenAlex/QMD/filesystem layers, and safely cleaning accidental empty NotebookLM profile notebooks.

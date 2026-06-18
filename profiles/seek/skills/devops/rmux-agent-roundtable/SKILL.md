@@ -141,4 +141,4 @@ Python `http.server` on port `:8090`, bound to `127.0.0.1`. Auto-starts if not a
 
 6. **Port 8090 conflict.** Only one HTTP server per port. Multiple roundtables share the same server. Kill with `pkill -f "python3.*http.server.*8090"`.
 
-7. **`~` resolves to Hermes profile home in agent context.** Always use absolute paths (`/Users/max/...`) in scripts run from within an agent session.
+7. **`~` resolves to Hermes profile home in agent context.** Always use absolute paths (`$HOME/...`) in scripts run from within an agent session.

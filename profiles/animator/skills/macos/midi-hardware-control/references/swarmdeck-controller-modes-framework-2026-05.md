@@ -9,7 +9,7 @@ Max may say `SWAMDEC` when referring to the Swarmy / SwarmDeck controller system
 ## Canonical workspace and artifacts
 
 ```text
-/Users/max/Documents/Code/swarm-suite/
+$HOME/Documents/Code/swarm-suite/
 ```
 
 Current framework artifacts created in-session:
@@ -109,25 +109,25 @@ v127       = too dim/avoid for status
 When updating this class of work, run:
 
 ```sh
-cd /Users/max/Documents/Code/swarm-suite
+cd $HOME/Documents/Code/swarm-suite
 python3 scripts/validate_swarm_deck_config.py configs/swarm-deck.config.json
 python3 scripts/validate_swarmdeck_framework.py
 
-cd /Users/max/Documents/Code/swarm-suite/swarm-deck
+cd $HOME/Documents/Code/swarm-suite/swarm-deck
 npm run check
 ```
 
 For a bounded physical mk2 six-state validation:
 
 ```sh
-cd /Users/max/Documents/Code/swarm-suite/swarm-deck
+cd $HOME/Documents/Code/swarm-suite/swarm-deck
 swift controllers/apc-mini-mk2/scripts/apc_mk2_six_state_v0.swift 'APC mini mk2 Control'
 ```
 
 Then clear the mk2 test lights:
 
 ```sh
-cd /Users/max/Documents/Code/swarm-suite/swarm-deck
+cd $HOME/Documents/Code/swarm-suite/swarm-deck
 npm run apc-mk2:led:control-off
 ```
 

@@ -171,7 +171,7 @@ periods must be verified by a solicitor. Missed deadlines are fatal.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
+- `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md`
 - Limitation Acts by state
 - Court rules and costs scales
 - *Hazeldene's Chicken Farm v VWA* [2005] VSCA 298

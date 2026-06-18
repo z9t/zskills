@@ -1,6 +1,6 @@
 # APC mini mk2 palette discovery + day-to-day launcher pattern
 
-Session context: Max mapped an Akai APC mini mk2 for `swarmy` / `swarm-deck` at `/Users/max/Documents/Code/swarm-suite/swarm-deck/`.
+Session context: Max mapped an Akai APC mini mk2 for `swarmy` / `swarm-deck` at `$HOME/Documents/Code/swarm-suite/swarm-deck/`.
 
 ## Verified CoreMIDI identity
 

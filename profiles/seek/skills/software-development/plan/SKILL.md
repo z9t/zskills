@@ -71,7 +71,7 @@ If not, create a sensible timestamped filename yourself under `.hermes/plans/`.
   compiled project with a live running instance, back up affected files to
   `/tmp`. Never assume `git checkout` can recover uncommitted work, and never
   assume the running binary matches git HEAD. See
-  `/Users/max/know/principles/backup-before-change.md`. One 30-second `cp -r`
+  `$HOME/know/principles/backup-before-change.md`. One 30-second `cp -r`
   would have prevented hours of DNSDish rework.
 
 - **Check existing databases before designing new structures.** Before designing

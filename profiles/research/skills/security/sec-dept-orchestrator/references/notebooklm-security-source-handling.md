@@ -6,8 +6,8 @@ Rules:
 
 1. List notebook contents before changing them when the user is trying to understand what happened.
 2. If the user says "hardware signatures from known devices" or "from the downloaded reverse engineering material", mine the existing Security KB sources/manifests/raw extracts first:
-   - `/Users/max/know/org/departments/security/knowledge-bases/sec-re/`
-   - `/Users/max/know/org/departments/security/knowledge-bases/sec-firmware/`
+   - `$HOME/know/org/departments/security/knowledge-bases/sec-re/`
+   - `$HOME/know/org/departments/security/knowledge-bases/sec-firmware/`
    - related `raw/scrapedo-revisit/` extracts, `sources/source-manifest.csv`, and import plans.
 3. Do not collect this user's live machine hardware signatures unless explicitly asked for this user's devices.
 4. Do not redact NotebookLM sources unless explicitly asked. Normal is full source text. If a redacted/summary view is useful, make it an extra derivative clearly marked as such, never a replacement.

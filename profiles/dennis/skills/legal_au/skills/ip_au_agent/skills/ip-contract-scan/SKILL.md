@@ -222,4 +222,4 @@ Brief an IP solicitor before signing.
 ## Reference
 
 - Copyright Act 1968 (Cth) — s35(6) (employee works), s196 (assignment), Part IX (moral rights)
-- `/Users/max/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`
+- `$HOME/Code/vibelaw/au/reference/INTELLECTUAL_PROPERTY.md`

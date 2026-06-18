@@ -119,7 +119,7 @@ The inbox directories are populated by `pidge send --to <agent>`. Each agent rea
 ### Send a handoff (producer)
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge send \
+PIDGE_ROOT=$HOME/.pidge pidge send \
   --from <sender-name> \
   --to <receiver-name> \
   --kind handoff \
@@ -148,10 +148,10 @@ Then: `pidge send --payload payload.json`
 
 ```bash
 # List inbox
-PIDGE_ROOT=/Users/max/.pidge pidge list --for <my-name> --json
+PIDGE_ROOT=$HOME/.pidge pidge list --for <my-name> --json
 
 # Claim and receive the newest message
-PIDGE_ROOT=/Users/max/.pidge pidge receive <msg_id>
+PIDGE_ROOT=$HOME/.pidge pidge receive <msg_id>
 ```
 
 `pidge receive` claims the message (sets state to `claimed`), decodes the payload, and prints a human-readable summary. The payload JSON is at `~/.pidge/messages/<msg_id>/payload.json` and attachments at `~/.pidge/messages/<msg_id>/artifacts/`.
@@ -159,7 +159,7 @@ PIDGE_ROOT=/Users/max/.pidge pidge receive <msg_id>
 ### Complete a message
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge complete <msg_id>
+PIDGE_ROOT=$HOME/.pidge pidge complete <msg_id>
 ```
 
 Sets state to `complete`. The consumer should do this after sending the handoff to the next agent.
@@ -169,7 +169,7 @@ Sets state to `complete`. The consumer should do this after sending the handoff 
 Reviews flow alongside handoffs — same direction as the relay, not backward:
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge send \
+PIDGE_ROOT=$HOME/.pidge pidge send \
   --from <receiver> \
   --to <sender> \
   --kind review \
@@ -249,7 +249,7 @@ When the relay produces SwiftUI code that can't be compiled (no Xcode project, n
 
 The prototype is a communication tool, not a pixel-perfect match. It shows the spatial layout and component relationships that the text code can't convey visually.
 
-Reference: `auth-dish-round3-prototype.html` in this session's pipeline directory at `/Users/max/Documents/Code/auth-dish-pipeline/`.
+Reference: `auth-dish-round3-prototype.html` in this session's pipeline directory at `$HOME/Documents/Code/auth-dish-pipeline/`.
 
 ## On-Demand Asset Generation
 
@@ -261,11 +261,11 @@ Use the `emoji-menubar-icon` skill to render any single-character emoji as an NS
 
 ### Material Symbols SVGs
 
-Available from `/Users/max/Documents/projects/Design/fonts/Material_Symbols_Outlined,Material_Symbols_Rounded,Material_Symbols_Sharp.zip` (236MB). Three weight variants: Outlined, Rounded, Sharp. Extract specific icons on demand.
+Available from `$HOME/Documents/projects/Design/fonts/Material_Symbols_Outlined,Material_Symbols_Rounded,Material_Symbols_Sharp.zip` (236MB). Three weight variants: Outlined, Rounded, Sharp. Extract specific icons on demand.
 
 ### Noto Emoji B&W
 
-Available at `/Users/max/Documents/projects/Design/fonts/Danfo,Fraunces,Handjet,Linefont,Noto_Emoji,etc/Noto_Emoji/NotoEmoji-VariableFont_wght.ttf`. Monochrome emoji glyphs for menu bar icons and status indicators.
+Available at `$HOME/Documents/projects/Design/fonts/Danfo,Fraunces,Handjet,Linefont,Noto_Emoji,etc/Noto_Emoji/NotoEmoji-VariableFont_wght.ttf`. Monochrome emoji glyphs for menu bar icons and status indicators.
 
 ### Workflow
 
@@ -276,7 +276,7 @@ Available at `/Users/max/Documents/projects/Design/fonts/Danfo,Fraunces,Handjet,
 
 No human gate required — the system handles generation.
 
-**Definitive provider logo source:** Lobe Icons at `/Users/max/Documents/projects/Design/assets/lobe-icons/packages/static-svg/icons/` — 850 SVGs covering every AI provider in three variants: plain (template-mode for light/dark auto-adaptation), `-color` (full color display), and `-text` (with provider name). Prefer `-color` variants for popover display, plain variants for menu bar template use. This supersedes older ai_logos directories.
+**Definitive provider logo source:** Lobe Icons at `$HOME/Documents/projects/Design/assets/lobe-icons/packages/static-svg/icons/` — 850 SVGs covering every AI provider in three variants: plain (template-mode for light/dark auto-adaptation), `-color` (full color display), and `-text` (with provider name). Prefer `-color` variants for popover display, plain variants for menu bar template use. This supersedes older ai_logos directories.
 
 ### Billing model progress bar direction
 
@@ -309,7 +309,7 @@ Seed billing model conventions in the initial brief. Late corrections (e.g., "fi
 
 2. **Gateway not running.** Cron jobs created under profile A that dispatch under profile B won't fire if profile A's gateway is down. Run `hermes gateway status` to verify all participating gateways.
 
-3. **Hermes terminal sandbox resolves ~ to profile home.** When running `pidge` commands from inside a Hermes agent session, `~/.pidge` resolves to `~/.hermes/profiles/<name>/home/.pidge`, not the system-wide `~/.pidge`. Always set `PIDGE_ROOT=/Users/max/.pidge` explicitly.
+3. **Hermes terminal sandbox resolves ~ to profile home.** When running `pidge` commands from inside a Hermes agent session, `~/.pidge` resolves to `~/.hermes/profiles/<name>/home/.pidge`, not the system-wide `~/.pidge`. Always set `PIDGE_ROOT=$HOME/.pidge` explicitly.
 
 4. **No inbox auto-creation on first send.** `pidge send --to new-agent` only creates the message directory. The inbox directory at `~/.pidge/inbox/new-agent/` must exist beforehand, or the message won't appear in the recipient's list. Create inboxes explicitly.
 

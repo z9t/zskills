@@ -5,16 +5,16 @@
 The user asked to push updated skills to the md server, then provided several source paths from a Hermes `seek` profile:
 
 ```text
-/Users/max/.hermes/profiles/seek/skills/domain
-/Users/max/.hermes/profiles/seek/skills/devops
-/Users/max/.hermes/profiles/seek/skills/avoiding-bot-detection
-/Users/max/.hermes/profiles/seek/skills/browser-tabs
-/Users/max/.hermes/profiles/seek/skills/full-page-screenshots
-/Users/max/.hermes/profiles/seek/skills/scraping-javascript-sites
-/Users/max/.hermes/profiles/seek/skills/software-development/subagent-driven-development
-/Users/max/.hermes/profiles/seek/skills/software-development/systematic-debugging
-/Users/max/.hermes/profiles/seek/skills/software-development/test-driven-development
-/Users/max/.hermes/profiles/seek/skills/tiered-site-scraping
+$HOME/.hermes/profiles/seek/skills/domain
+$HOME/.hermes/profiles/seek/skills/devops
+$HOME/.hermes/profiles/seek/skills/avoiding-bot-detection
+$HOME/.hermes/profiles/seek/skills/browser-tabs
+$HOME/.hermes/profiles/seek/skills/full-page-screenshots
+$HOME/.hermes/profiles/seek/skills/scraping-javascript-sites
+$HOME/.hermes/profiles/seek/skills/software-development/subagent-driven-development
+$HOME/.hermes/profiles/seek/skills/software-development/systematic-debugging
+$HOME/.hermes/profiles/seek/skills/software-development/test-driven-development
+$HOME/.hermes/profiles/seek/skills/tiered-site-scraping
 ```
 
 ## What Worked
@@ -27,7 +27,7 @@ The user asked to push updated skills to the md server, then provided several so
 6. Deploy via:
 
 ```sh
-cd /Users/max/Code/skillmd
+cd $HOME/Code/skillmd
 bin/skillmd-health --quiet
 bin/skillmd-bp --quiet --write-queue
 bash scripts/deploy.sh --restart

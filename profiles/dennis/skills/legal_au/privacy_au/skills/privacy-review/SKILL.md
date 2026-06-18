@@ -27,7 +27,7 @@ data breach response plans, and consumer-unfriendly privacy policies.
 
 Before reviewing, read:
 
-1. `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md` →
+1. `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md` →
    Privacy Act 1988 section, APP summary, NDB scheme, OAIC
 2. The practice profile at `~/.claude/plugins/config/legal_au/privacy/CLAUDE.md`
    → `## Privacy posture`, `## Data handling`, `## Breach response`
@@ -241,7 +241,7 @@ Quick reference for adapting international privacy documents:
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 - Privacy Act 1988 (Cth): https://www.legislation.gov.au/C2004A03712
 - OAIC: https://www.oaic.gov.au
 - NDB scheme: https://www.oaic.gov.au/privacy/notifiable-data-breaches

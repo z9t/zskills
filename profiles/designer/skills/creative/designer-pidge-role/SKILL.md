@@ -17,20 +17,20 @@ Use this skill when the active Hermes profile is `designer` and a Pidge handoff 
 
 1. **Inbox check**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for designer --json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for designer --json
    ```
    Identify newest `state: "new"` message.
 
 2. **Claim**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive <msg_id> --by designer
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive <msg_id> --by designer
    ```
    **Pitfall**: The CLI requires the `--by designer` flag. Omitting it produces "required arguments" error. Always include `--by designer`.
 
 3. **Inspect payload & files**
-   - Read decoded `payload.json` from `/Users/max/.pidge/messages/<msg_id>/decoded/`
+   - Read decoded `payload.json` from `$HOME/.pidge/messages/<msg_id>/decoded/`
    - Follow referenced files (implementation paths, animation notes, design briefs)
-   - Check `/Users/max/Documents/Code/auth-dish-pipeline/` for existing assets and context
+   - Check `$HOME/Documents/Code/auth-dish-pipeline/` for existing assets and context
 
 4. **Understand context**
    - If from `soop`: This is a seed task — design the initial wireframe
@@ -42,7 +42,7 @@ Use this skill when the active Hermes profile is `designer` and a Pidge handoff 
    - Design for 320×520pt compact popover (MenuBarExtra pattern)
    - Include: header, search, credential rows, detail view, footer tabs
    - Annotate with dimensions, colors, animation specs
-   - Save to `/Users/max/Documents/Code/auth-dish-pipeline/wireframe-roundN-<feature>.excalidraw`
+   - Save to `$HOME/Documents/Code/auth-dish-pipeline/wireframe-roundN-<feature>.excalidraw`
 
 6. **Write design decisions document**
    - Component library with exact dimensions
@@ -51,23 +51,23 @@ Use this skill when the active Hermes profile is `designer` and a Pidge handoff 
    - Animation system (spring constants, timing, reduceMotion compliance)
    - Asset specifications (Lobe Icons paths, fallback strategies)
    - Accessibility notes
-   - Save to `/Users/max/Documents/Code/auth-dish-pipeline/design-decisions-roundN.md`
+   - Save to `$HOME/Documents/Code/auth-dish-pipeline/design-decisions-roundN.md`
 
 7. **Create payload JSON**
    - Include wireframe path, design decisions path
    - Reference animator polish or soop brief that informed design
    - List key design elements, billing visualization rules, animation specs
    - Note next steps and open questions
-   - Save to `/Users/max/Documents/Code/auth-dish-pipeline/payload-roundN.json`
+   - Save to `$HOME/Documents/Code/auth-dish-pipeline/payload-roundN.json`
 
 8. **Handoff to swiftui**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send --from designer --to swiftui --kind handoff --summary "Round N <feature> wireframe: <key elements>" --payload /path/to/payload-roundN.json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send --from designer --to swiftui --kind handoff --summary "Round N <feature> wireframe: <key elements>" --payload /path/to/payload-roundN.json
    ```
 
 9. **Complete the source message**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete <msg_id> --by designer --summary "Processed <round>, created Excalidraw wireframe and design decisions, handed off to swiftui"
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete <msg_id> --by designer --summary "Processed <round>, created Excalidraw wireframe and design decisions, handed off to swiftui"
    ```
 
 ## Key Design Principles (auth-dish specific)
@@ -94,7 +94,7 @@ Use this skill when the active Hermes profile is `designer` and a Pidge handoff 
 - Note press feedback (scale 0.98) and drill-in transitions
 
 ### Asset Integration
-- Provider logos from Lobe Icons: `/Users/max/Documents/projects/Design/assets/lobe-icons/packages/static-svg/icons/`
+- Provider logos from Lobe Icons: `$HOME/Documents/projects/Design/assets/lobe-icons/packages/static-svg/icons/`
 - Prefer `-color` variants for popover, plain for template mode
 - Monogram fallback with provider-specific gradients
 
@@ -107,7 +107,7 @@ Use this skill when the active Hermes profile is `designer` and a Pidge handoff 
 
 ## Pitfalls
 - Pidge `receive` without `--by designer` fails
-- Forgetting to check `/Users/max/Documents/Code/auth-dish-pipeline/` for existing context
+- Forgetting to check `$HOME/Documents/Code/auth-dish-pipeline/` for existing context
 - Not including animation specs in design decisions (swiftui needs these for animator)
 - Missing reduceMotion compliance notes
 - Not specifying exact dimensions (leads to implementation drift)
@@ -115,6 +115,6 @@ Use this skill when the active Hermes profile is `designer` and a Pidge handoff 
 ## References
 - `references/round18-designer-learnings.md` — concrete workflow from Round 18 (Keys page), handling animator polish, creating comprehensive design decisions, billing visualization specs
 - Load `excalidraw` skill for JSON element format and color palette
-- Provider assets at `/Users/max/Documents/projects/Design/assets/lobe-icons/`
+- Provider assets at `$HOME/Documents/projects/Design/assets/lobe-icons/`
 
 This skill consolidates the designer half of the auth-dish Pidge loop. Update it with new component patterns, billing visualization rules, or workflow refinements.

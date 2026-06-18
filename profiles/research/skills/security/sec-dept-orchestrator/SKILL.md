@@ -120,7 +120,7 @@ See `references/red-blue-security-department-modes.md` for the later correction:
 
 See `references/red-blue-active-engagement-refinement.md` for the user-corrected doctrine: Security improves through active Red-vs-Blue battles and after-action skill refinement.
 
-Use `templates/red-blue-battle-report.md` when creating the Eval-owned battle report for a serious engagement. The org copy lives at `/Users/max/org/departments/security/templates/red-blue-battle-report-template.md`, but the skill template is the portable source for future agents.
+Use `templates/red-blue-battle-report.md` when creating the Eval-owned battle report for a serious engagement. The org copy lives at `$HOME/org/departments/security/templates/red-blue-battle-report-template.md`, but the skill template is the portable source for future agents.
 
 Use `references/security-knowledge-base-prompt-packs.md` when Max asks for per-profile Security knowledge-base/NotebookLM prompt packs covering sci papers, talks, books, forums, Red/Blue docs, SOUL drafts, and skill loadout suggestions.
 

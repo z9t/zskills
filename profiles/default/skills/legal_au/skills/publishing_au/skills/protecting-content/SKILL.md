@@ -239,4 +239,4 @@ is using your business name, logo, or product name:
 - Australian Copyright Council: https://www.copyright.org.au
 - IP Australia: https://www.ipaustralia.gov.au
 - Arts Law Centre of Australia: https://www.artslaw.com.au (free/cheap advice for creators)
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

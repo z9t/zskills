@@ -215,7 +215,7 @@ under Australian vilification law:
 
 - Racial Discrimination Act 1975 (Cth), ss18C, 18D: http://www.austlii.edu.au/au/legis/cth/consol_act/rda1975202/
 - Australian Human Rights Commission: https://humanrights.gov.au
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 - State anti-discrimination / vilification legislation for your state
 
 ## Key Cases (AustLII)

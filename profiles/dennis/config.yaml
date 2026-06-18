@@ -448,9 +448,7 @@ approvals:
 command_allowlist: []
 quick_commands: {}
 hooks:
-  transform_llm_output:
-  - command: python3 /Users/max/Code/vibelaw/scripts/idiot-check-hook.py
-    timeout: 10
+  transform_llm_output: []
 hooks_auto_accept: false
 personalities: {}
 security:

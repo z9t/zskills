@@ -11,10 +11,10 @@ https://www.awwwards.com/websites/{category}/?page=3
 ```
 
 ## Full Category List
-At `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/technologies-list-awwards.txt` (103 categories). Only tech-defining categories should be scraped (skip design tools like photoshop, infrastructure like nginx, generic like html5).
+At `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/technologies-list-awwards.txt` (103 categories). Only tech-defining categories should be scraped (skip design tools like photoshop, infrastructure like nginx, generic like html5).
 
 ## Scraper Script
-At `/Users/max/Documents/Code/Minimal Gallery Parser/scrape_awwards_categories.py`
+At `$HOME/Documents/Code/Minimal Gallery Parser/scrape_awwards_categories.py`
 
 Key design:
 - **Firecrawl cloud only** — no direct IP hits
@@ -34,7 +34,7 @@ Per-category file (`{cat}_new.json`):
 ```
 
 ## Combined Labeled Dataset
-At `/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled.json`:
+At `$HOME/Documents/Code/Minimal Gallery Parser/awwards_labeled.json`:
 ```json
 {
   "total": 4938,
@@ -46,7 +46,7 @@ At `/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled.json`:
 ```
 
 ## Per-Tech Clean Files
-At `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/{tech}_clean.json`:
+At `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/{tech}_clean.json`:
 ```json
 {
   "tech": "GSAP",
@@ -59,7 +59,7 @@ At `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/{tech}_c
 Run whiffler/rizzfizz against known-tech sites to verify detection accuracy:
 ```bash
 # Test whiffler against a known three-js site
-node /Users/max/Documents/Code/whiffler/src/cli/whiffler.js --json https://known-threejs-site.com
+node $HOME/Documents/Code/whiffler/src/cli/whiffler.js --json https://known-threejs-site.com
 # Check if whiffler reports "Three.js" in the technologies list
 ```
 

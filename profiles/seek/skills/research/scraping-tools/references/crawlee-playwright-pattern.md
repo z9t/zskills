@@ -1,11 +1,11 @@
 # Crawlee v1.6 + Playwright Scraping Pattern (200ok project)
 
-The 200ok project (`/Users/max/Documents/Code/200ok/`) has crawlee 1.6.3 installed with Playwright support. This is the preferred foundation for JS-heavy site scraping.
+The 200ok project (`$HOME/Documents/Code/200ok/`) has crawlee 1.6.3 installed with Playwright support. This is the preferred foundation for JS-heavy site scraping.
 
 ## Installation
 
 ```bash
-cd /Users/max/Documents/Code/200ok
+cd $HOME/Documents/Code/200ok
 uv sync --extra browser  # installs crawlee + playwright
 ```
 
@@ -71,7 +71,7 @@ await c.run([initial_request])
 ssh -D 1080 -N -C z9t-hub
 
 # Terminal 2: Run the scraper
-cd /Users/max/Documents/Code/200ok
+cd $HOME/Documents/Code/200ok
 ALL_PROXY=socks5://127.0.0.1:1080 uv run --extra browser python3 -c "
 import asyncio
 from ok200.awwwards import run_all

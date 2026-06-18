@@ -37,7 +37,7 @@ animator  →  produces polish      →  designer inbox  (loop restarts)
 
 1. Each role needs a Hermes profile with a SOUL.md defining their identity and pipeline protocol
 2. Each profile's gateway must be running: `hermes -p <profile> gateway start`
-3. Pidge must be installed and accessible: `PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge`
+3. Pidge must be installed and accessible: `PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge`
 4. Each profile needs appropriate skills assigned (excalidraw for designer, macos-menu-bar-app-dev for swiftui/animator)
 5. Agent cards at `~/.hermes/agent_cards/<profile>.json` for each role
 
@@ -72,8 +72,8 @@ The same applies for attached notes files sent as separate payloads.
 ### 1. Create Pidge agent inboxes
 
 ```bash
-mkdir -p /Users/max/.pidge/agents/{designer,swiftui,animator}
-mkdir -p /Users/max/.pidge/inbox/{designer,swiftui,animator}
+mkdir -p $HOME/.pidge/agents/{designer,swiftui,animator}
+mkdir -p $HOME/.pidge/inbox/{designer,swiftui,animator}
 ```
 
 Inboxes are auto-created on first send, but creating them explicitly is cleaner.
@@ -127,7 +127,7 @@ The cron scheduler dispatches jobs from the gateway of the profile that created 
 Create a seed JSON payload and send it to the designer's inbox:
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send \
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send \
   --from soop --to designer --kind handoff \
   --summary "Seed: design brief" \
   --payload /path/to/seed-payload.json
@@ -158,7 +158,7 @@ Gateways can stay running while jobs are paused.
 Send a new Pidge message to the designer's inbox with updated requirements:
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send \
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send \
   --from soop --to designer --kind design-brief \
   --summary "New requirement: ..." \
   --payload /path/to/new-brief.json
@@ -175,7 +175,7 @@ Since the pipeline produces code but no compiled app, render HTML prototypes for
 1. **Pidge payload must be JSON.** Plain text files fail with "invalid JSON" errors. Always wrap text content in a JSON envelope before sending.
 2. **Gateways must be running.** Cron jobs won't dispatch if the corresponding profile's gateway isn't running. Use `hermes gateway status` to verify.
 3. **The creating profile's gateway dispatches the jobs.** Even when `profile: designer` is set on the job, the seek (creating) profile's gateway does the dispatching.
-4. **Hermes sandbox resolves `~` to profile home.** Always use absolute paths (`/Users/max/...`) in terminal commands run by agents under different profiles.
+4. **Hermes sandbox resolves `~` to profile home.** Always use absolute paths (`$HOME/...`) in terminal commands run by agents under different profiles.
 5. **Old stale messages accumulate in inboxes.** The cron prompt should specify "newest message" to avoid getting stuck on old unprocessed ones.
 6. **`computer_use` capture requires vision-supporting model.** DeepSeek and some other models don't support image input — use HTML prototypes or browser-based rendering for visual output instead.
 7. **Multiple `pidge send` calls from the same agent can produce duplicate messages.** The agent may send the implementation then re-send it as part of a reply thread. The receiving agent should pick the newest.

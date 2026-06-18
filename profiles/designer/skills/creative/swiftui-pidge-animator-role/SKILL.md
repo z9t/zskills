@@ -17,20 +17,20 @@ Use this skill when the active Hermes profile is `animator` and a Pidge handoff 
 
 1. **Inbox check**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for animator --json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for animator --json
    ```
    Identify newest `state: \"new\"` (or \"claimed\") message.
 
 2. **Claim**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive <msg_id> --by animator
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive <msg_id> --by animator
    ```
    **Pitfall**: The CLI requires the `--by animator` flag (or equivalent role). Omitting it produces \"required arguments\" error. Always include `--by <role>`.
 
-   **New pattern from Round 18**: After `receive`, read both the decoded `payload.json` *and* the referenced implementation file in `/Users/max/Documents/Code/auth-dish-pipeline/`. The payload now reliably includes `animation_hooks`, `needs_animation`, `implemented`, `changes`, and `verification` sections — use these to prioritize work (e.g. tune refresh spin to avoid snap on completion, add matchedGeometryEffect for ProviderLogoView between list and detail where suggested, polish EmptyKeysView with explicit appear-scale state from 0.85).
+   **New pattern from Round 18**: After `receive`, read both the decoded `payload.json` *and* the referenced implementation file in `$HOME/Documents/Code/auth-dish-pipeline/`. The payload now reliably includes `animation_hooks`, `needs_animation`, `implemented`, `changes`, and `verification` sections — use these to prioritize work (e.g. tune refresh spin to avoid snap on completion, add matchedGeometryEffect for ProviderLogoView between list and detail where suggested, polish EmptyKeysView with explicit appear-scale state from 0.85).
 
 3. **Inspect payload & files**
-   - Read decoded payload.json and implementation-roundN.swift (or -polished variant or -integrated.swift) from the message directory or the referenced code_path in `/Users/max/Documents/Code/auth-dish-pipeline/`.
+   - Read decoded payload.json and implementation-roundN.swift (or -polished variant or -integrated.swift) from the message directory or the referenced code_path in `$HOME/Documents/Code/auth-dish-pipeline/`.
    - Note existing `KeysMotion` enum, transitions, stable `id`s, reduced-motion guards, and the new `animation_hooks` / `needs_animation` arrays.
 
 4. **Polish with native motion** (subtle, purposeful, no unnecessary movement)
@@ -43,7 +43,7 @@ Use this skill when the active Hermes profile is `animator` and a Pidge handoff 
    - Always wrap custom animations with `@Environment(\\.accessibilityReduceMotion)` and fallback to `.opacity` or `.default`.
    - Prefer `.spring` / `.interactiveSpring`; update `KeysMotion` enum with refined values (see references). Round 18 example: `logoMatch = Animation.spring(response: 0.28, dampingFraction: 0.85)`.
 
-5. **Output artifacts** to `/Users/max/Documents/Code/auth-dish-pipeline/`:
+5. **Output artifacts** to `$HOME/Documents/Code/auth-dish-pipeline/`:
    - `implementation-roundN-polished.swift` (full updated code with enhancements).
    - `animation-notes-roundN.md` explaining additions, springs used, UX impact, and review points.
 

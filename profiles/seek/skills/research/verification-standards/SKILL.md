@@ -101,8 +101,8 @@ Hermes sandboxes profile execution to `~/.hermes/profiles/<name>/home/`. This me
 When the user says something works and your check shows it doesn't:
 
 1. **Assume the environment is the difference.** You're running in a sandbox with a different HOME, PATH, and credential store.
-2. **Check the sandbox HOME** (`echo ~`) vs the user's real HOME (`/Users/max/`). If they differ, credential files won't be found.
-3. **Copy credentials.** `cp -r /Users/max/.notebooklm-mcp-cli ~/` or similar — the files exist in real home, just not visible in the sandbox.
+2. **Check the sandbox HOME** (`echo ~`) vs the user's real HOME (`$HOME/`). If they differ, credential files won't be found.
+3. **Copy credentials.** `cp -r $HOME/.notebooklm-mcp-cli ~/` or similar — the files exist in real home, just not visible in the sandbox.
 4. **Only after confirming the credential copy still fails, conclude there's an actual issue.**
 
 The user's lived experience with their own setup is higher authority than any API response or documentation you can find. If they say "it should work" and your check says otherwise, **you missed something in your environment**, not in theirs. Nine times out of ten, the fix is copying creds into the sandbox or running the check from a non-sandboxed context.

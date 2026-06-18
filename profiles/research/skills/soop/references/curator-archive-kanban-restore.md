@@ -19,7 +19,7 @@ Do not do a broad filesystem expedition first. Look in the profile's curator arc
 For SOOP:
 
 ```sh
-PROFILE=/Users/max/.hermes/profiles/soop
+PROFILE=$HOME/.hermes/profiles/soop
 SKILLS="$PROFILE/skills"
 
 find "$SKILLS/.curator_backups" -maxdepth 3 -print
@@ -76,7 +76,7 @@ For all profiles:
 python3 - <<'PY'
 import subprocess, os
 from pathlib import Path
-profiles=sorted(p.name for p in Path('/Users/max/.hermes/profiles').iterdir() if p.is_dir())
+profiles=sorted(p.name for p in Path('$HOME/.hermes/profiles').iterdir() if p.is_dir())
 missing=[]; errors=[]
 for name in profiles:
     env=os.environ.copy(); env['HERMES_PROFILE']=name

@@ -278,7 +278,7 @@ z9t-hub owns its own `~/.ssh/config` at `/home/z9t-hub/.ssh/config` with additio
   the wrapper goes to `~/.local/bin/` which may not be in PATH. Use the
   full venv path until PATH is configured.
 - **SSH key sandboxing.** When running from Hermes, `~/.ssh/` resolves to
-  the profile sandbox. Use absolute paths: `/Users/max/.ssh/id_ed25519`.
+  the profile sandbox. Use absolute paths: `$HOME/.ssh/id_ed25519`.
 - **Off-network: `ssh z` fails silently.** `ssh z` uses Tailscale Magic DNS (`z9t-hub`) which can flap — DNS resolves one minute, fails the next. When away from home LAN, prefer `ssh zi` (direct Tailscale IP). If `z` starts failing but `zi` works, Magic DNS is flapping. Fix: update `~/.ssh/config` Host Z entry to use the IP directly: `HostName 100.123.250.84`.
 - **Tailscale works fine without Mullvad.** The Tailscale path is only flaky
   when Mullvad VPN is active and overrides routes. Without Mullvad, Tailscale

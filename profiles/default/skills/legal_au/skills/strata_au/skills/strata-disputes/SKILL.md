@@ -26,8 +26,8 @@ The agent-facing `strata-scan-au` does the scanning/protocol version.
 ## Load the Reference
 
 Before giving advice:
-1. Read the reference: `/Users/max/Code/vibelaw/au/reference/STRATA_TITLE.md` — general strata law
-2. Read the VCAT-specific reference: `/Users/max/Code/vibelaw/au/reference/VCAT_STRATA.md` — Victorian precedents, 5-tier system, causes of action
+1. Read the reference: `$HOME/Code/vibelaw/au/reference/STRATA_TITLE.md` — general strata law
+2. Read the VCAT-specific reference: `$HOME/Code/vibelaw/au/reference/VCAT_STRATA.md` — Victorian precedents, 5-tier system, causes of action
 3. Identify the user's state — legislation and tribunal differ
 
 ## ⚠️ Mandatory Disclaimer
@@ -305,9 +305,9 @@ get a solicitor who specialises in strata law.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/STRATA_TITLE.md` — full strata reference
-- `/Users/max/Code/vibelaw/au/reference/VCAT_STRATA.md` — Victorian precedents, 5-tier system, causes of action, litigation framework
-- `/Users/max/Code/vibelaw/au/reference/PERSONAL_INJURY_NEGLIGENCE.md` — for injury on common property
+- `$HOME/Code/vibelaw/au/reference/STRATA_TITLE.md` — full strata reference
+- `$HOME/Code/vibelaw/au/reference/VCAT_STRATA.md` — Victorian precedents, 5-tier system, causes of action, litigation framework
+- `$HOME/Code/vibelaw/au/reference/PERSONAL_INJURY_NEGLIGENCE.md` — for injury on common property
 - NSW Strata Schemes Management Act 2015: https://www.austlii.edu.au/au/legis/nsw/consol_act/ssma2015242/
 - VIC Owners Corporations Act 2006: https://www.austlii.edu.au/au/legis/vic/consol_act/oca2006296/
 - NSW Fair Trading — strata: https://www.fairtrading.nsw.gov.au/housing-and-property/strata

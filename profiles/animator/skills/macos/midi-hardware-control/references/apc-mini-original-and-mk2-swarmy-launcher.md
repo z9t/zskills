@@ -127,7 +127,7 @@ Prefer static charts or small labelled candidate sets over rapid sweeps when dis
 Existing bridge path:
 
 ```text
-/Users/max/Documents/Code/swarm-suite/swarm-deck/apc-mini-bridge/scripts/swarmdeck_iterm_apc.swift
+$HOME/Documents/Code/swarm-suite/swarm-deck/apc-mini-bridge/scripts/swarmdeck_iterm_apc.swift
 ```
 
 Original APC MINI lane buttons:

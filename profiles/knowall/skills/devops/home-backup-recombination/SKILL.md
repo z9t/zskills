@@ -76,9 +76,9 @@ Run multiple large extractions in parallel as separate background processes.
 
 For each Users X dir with real content, rsync it into the restored tree:
 ```bash
-rsync -av "/path/to/TAR_ARCHIVES/Users 6/z9t/bin/" "/path/to/restored/Users/max/bin/"
-rsync -av "/path/to/TAR_ARCHIVES/Users 11/z9t/.claude/" "/path/to/restored/Users/max/.claude/"
-rsync -av "/path/to/TAR_ARCHIVES/Users 14/z9t/.hermes/" "/path/to/restored/Users/max/.hermes/"
+rsync -av "/path/to/TAR_ARCHIVES/Users 6/z9t/bin/" "/path/to/restored$HOME/bin/"
+rsync -av "/path/to/TAR_ARCHIVES/Users 11/z9t/.claude/" "/path/to/restored$HOME/.claude/"
+rsync -av "/path/to/TAR_ARCHIVES/Users 14/z9t/.hermes/" "/path/to/restored$HOME/.hermes/"
 ```
 
 Use rsync (not cp) because:
@@ -89,8 +89,8 @@ Use rsync (not cp) because:
 ### 5. Verify
 
 ```bash
-du -sh /path/to/restored/Users/max/* | sort -h
-ls /path/to/restored/Users/max/
+du -sh /path/to/restored$HOME/* | sort -h
+ls /path/to/restored$HOME/
 ```
 
 Expected restored tree should have: `bin/`, `Documents/`, `ssh/`, `.agent-bus/`, `.agents/`, `.claude/`, `.config/`, `.hermes/`, `.local/`, dotfiles (`.bash_profile`, `.gitconfig`, `.zprofile`, `.zshrc`).
@@ -104,4 +104,4 @@ Expected restored tree should have: `bin/`, `Documents/`, `ssh/`, `.agent-bus/`,
 
 ## When the user says "recombine" with no further instruction
 
-This skill assumes: merge all pieces into `/Volumes/AA/m2/restored/Users/max/`. If the user wants a different output location or a different strategy (e.g., just inspect or re-pack without extracting), ask before proceeding.
+This skill assumes: merge all pieces into `/Volumes/AA/m2/restored$HOME/`. If the user wants a different output location or a different strategy (e.g., just inspect or re-pack without extracting), ask before proceeding.

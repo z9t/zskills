@@ -438,7 +438,7 @@ communication to affected workers) can have legal implications.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - Fair Work Act 2009 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009112/
   - ss134-151: Modern Awards
   - ss535-536: record-keeping and payslips

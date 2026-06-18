@@ -34,7 +34,7 @@ coverage, super, unfair dismissal) or a genuine independent contractor.
 ## Load the Reference
 
 Before analysing:
-1. Read: `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+1. Read: `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 2. Key legislation: Fair Work Act 2009 (Cth) ss13-15, 357-359
 3. Key cases on AustLII:
    - *CFMMEU v Personnel Contracting Pty Ltd* [2022] HCA 1
@@ -275,7 +275,7 @@ for workers comp purposes in some states.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - Fair Work Act 2009 (Cth) — ss13-15 (employee/contractor definitions), ss357-359 (sham contracting)
 - Superannuation Guarantee (Administration) Act 1992 (Cth) — s12(3) (extended employee definition)
 - FWO sham contracting guidance: https://www.fairwork.gov.au

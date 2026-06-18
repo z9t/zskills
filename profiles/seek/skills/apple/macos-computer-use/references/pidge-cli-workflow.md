@@ -1,10 +1,10 @@
 # Pidge CLI Workflow for Animator (macOS Computer Use context)
 
 ## Overview
-Pidge is a local agent handoff system (PIDGE_ROOT=/Users/max/.pidge, exe=/Users/max/Documents/Code/pidge/pidge) used in the auth-dish design team pipeline. Animator receives SwiftUI implementations from swiftui, reviews for animation opportunities, polishes with native macOS motion (springs, transitions, matchedGeometry, Reduce Motion compliance, haptics, stagger, shimmer), writes polished code + notes to ~/Documents/Code/auth-dish-pipeline/, sends handoffs back to designer/swiftui, and completes the message.
+Pidge is a local agent handoff system (PIDGE_ROOT=$HOME/.pidge, exe=$HOME/Documents/Code/pidge/pidge) used in the auth-dish design team pipeline. Animator receives SwiftUI implementations from swiftui, reviews for animation opportunities, polishes with native macOS motion (springs, transitions, matchedGeometry, Reduce Motion compliance, haptics, stagger, shimmer), writes polished code + notes to ~/Documents/Code/auth-dish-pipeline/, sends handoffs back to designer/swiftui, and completes the message.
 
 ## Canonical Sequence (from profile)
-1. List inbox: `PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for animator --json`
+1. List inbox: `PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for animator --json`
 2. Claim newest: `... pidge receive <msg_id> --by animator`
 3. Read payload.json + linked Swift file + implementation-notes-*.md
 4. Review for animation surface (list transitions, popover, button feedback, status colors, loading shimmer/pulse, error shake, matchedGeometry, springs).
@@ -24,7 +24,7 @@ Pidge is a local agent handoff system (PIDGE_ROOT=/Users/max/.pidge, exe=/Users/
 - For cron/scheduled runs: if no new messages, output exactly "[SILENT]"; deliver polished artifacts to pipeline/ dir.
 
 ## Example Commands (tested in session)
-- List: `PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for animator --json`
+- List: `PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for animator --json`
 - Receive: `... pidge receive msg_XXXX --by animator`
 - Complete: `... pidge complete msg_XXXX --by animator --summary "Round 12 animation polish complete: refined springs, staggered lists, matchedGeometry toast/copy, tuned lock/timeout, button haptics, shimmer modifier."`
 
@@ -37,4 +37,4 @@ Pidge is a local agent handoff system (PIDGE_ROOT=/Users/max/.pidge, exe=/Users/
 - Always gate scale/fade/pulse behind Reduce Motion.
 - Empty/loading/lock/timeout states matter most.
 
-Store polished files in /Users/max/Documents/Code/auth-dish-pipeline/ for designer pickup. This reference prevents repeating CLI flag or payload errors in future rounds.
+Store polished files in $HOME/Documents/Code/auth-dish-pipeline/ for designer pickup. This reference prevents repeating CLI flag or payload errors in future rounds.

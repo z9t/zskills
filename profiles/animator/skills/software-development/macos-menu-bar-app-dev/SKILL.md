@@ -156,8 +156,8 @@ use the plaintext backend by default.
 Store on the login keychain explicitly, then set it as the default keychain:
 ```bash
 security add-generic-password -a "ACCOUNT" -s "SERVICE" -w "TOKEN" \
-  -A -U /Users/max/Library/Keychains/login.keychain-db
-security default-keychain -s /Users/max/Library/Keychains/login.keychain-db
+  -A -U $HOME/Library/Keychains/login.keychain-db
+security default-keychain -s $HOME/Library/Keychains/login.keychain-db
 ```
 This works from the terminal but the keyring library will still ignore the
 login keychain (known issue keyring#623). Option #2 (plaintext backend) is

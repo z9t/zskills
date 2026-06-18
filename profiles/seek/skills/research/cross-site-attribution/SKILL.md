@@ -96,5 +96,5 @@ Clerk:         /publishableKey['"]\s*:\s*['"](pk_(?:live|test)_[a-zA-Z0-9]{24,})
 
 ## Reference
 
-Full indicators list: `/Users/max/Documents/Code/whiffler/TECH-INDICATORS.md` (400+ indicators, 23 categories)
-Whiffler implementation: `/Users/max/Documents/Code/whiffler/`
+Full indicators list: `$HOME/Documents/Code/whiffler/TECH-INDICATORS.md` (400+ indicators, 23 categories)
+Whiffler implementation: `$HOME/Documents/Code/whiffler/`

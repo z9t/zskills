@@ -86,7 +86,7 @@ For large archives, use tracked background processes with `notify_on_complete=Tr
 For extracted `Users X` fragments:
 
 ```bash
-rsync -av "/path/to/TAR_ARCHIVES/Users 14/z9t/.hermes/" "/path/to/restored/Users/max/.hermes/"
+rsync -av "/path/to/TAR_ARCHIVES/Users 14/z9t/.hermes/" "/path/to/restored$HOME/.hermes/"
 ```
 
 Use `rsync`, not `cp`, so work is restartable and permissions/metadata are preserved.

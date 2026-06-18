@@ -32,11 +32,11 @@ Then extract external site URLs from the markdown output. Site URLs appear as `[
 
 ## Known output path
 
-`/Users/max/Documents/Code/Minimal Gallery Parser/landbook_urls.json`
+`$HOME/Documents/Code/Minimal Gallery Parser/landbook_urls.json`
 
 ## Filtered version
 
-`/Users/max/Documents/Code/Minimal Gallery Parser/landbook_filtered.json` — 78 URLs (3 removed as awwwards-known)
+`$HOME/Documents/Code/Minimal Gallery Parser/landbook_filtered.json` — 78 URLs (3 removed as awwwards-known)
 
 ## Pitfalls
 

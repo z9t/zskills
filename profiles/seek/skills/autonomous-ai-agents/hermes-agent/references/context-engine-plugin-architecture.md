@@ -120,7 +120,7 @@ summarization, and memory-recall tools.
 
 ## Reference
 
-- Full ABC: `/Users/max/.hermes/hermes-agent/agent/context_engine.py` (211 lines)
-- Built-in compressor: `/Users/max/.hermes/hermes-agent/agent/context_compressor.py` (1748 lines)
-- Plugin discovery: `/Users/max/.hermes/hermes-agent/plugins/context_engine/__init__.py` (219 lines)
+- Full ABC: `$HOME/.hermes/hermes-agent/agent/context_engine.py` (211 lines)
+- Built-in compressor: `$HOME/.hermes/hermes-agent/agent/context_compressor.py` (1748 lines)
+- Plugin discovery: `$HOME/.hermes/hermes-agent/plugins/context_engine/__init__.py` (219 lines)
 - Docs: https://hermes-agent.nousresearch.com/docs/developer-guide/context-engine-plugin

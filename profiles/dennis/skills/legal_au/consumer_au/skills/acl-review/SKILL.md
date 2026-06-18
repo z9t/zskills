@@ -27,7 +27,7 @@ replacement, or compensation — and give you the practical path to get it.
 ## Load the Reference
 
 Before giving advice:
-1. Read the reference: `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md`
+1. Read the reference: `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md`
 2. The canonical reference for specific sections, cases, and tribunal processes
 
 ## ⚠️ Mandatory Disclaimer
@@ -231,8 +231,8 @@ The business must: [specific remedy — refund, repair, replacement, compensatio
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — full ACL reference
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — overview, regulators
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — full ACL reference
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — overview, regulators
 - Competition and Consumer Act 2010 (Cth) Schedule 2: https://www.austlii.edu.au/au/legis/cth/consol_act/caca2010265/
 - ACCC: https://www.accc.gov.au
 - State Fair Trading agencies: https://consumer.gov.au

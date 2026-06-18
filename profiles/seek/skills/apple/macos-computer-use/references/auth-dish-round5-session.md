@@ -5,7 +5,7 @@
 **Key learning**: For Pidge handoff loops (list/receive/send/complete), always prefer `terminal` tool with absolute paths and explicit `--by animator` flags. `computer_use` is for native GUI only.
 
 ## CLI Patterns That Worked
-- `PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for animator --json`
+- `PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for animator --json`
 - `pidge receive --by animator <msg_id>` (critical; missing --by fails)
 - `pidge send --from animator --to designer --kind handoff --summary "Round 5 polished: ..." --payload /path/to/polished-round5.swift`
 - `pidge complete --by animator --summary "..." <msg_id>`
@@ -21,8 +21,8 @@
 - All wrapped in `respectingReduceMotion()` + native popover.animates
 
 ## Output Files Produced
-- `/Users/max/Documents/Code/auth-dish-pipeline/polished-round5.swift` (full updated implementation)
-- `/Users/max/Documents/Code/auth-dish-pipeline/animation-notes-round5.md` (notes + swiftui review)
+- `$HOME/Documents/Code/auth-dish-pipeline/polished-round5.swift` (full updated implementation)
+- `$HOME/Documents/Code/auth-dish-pipeline/animation-notes-round5.md` (notes + swiftui review)
 
 ## Pitfall Avoided
 Pidge CLI errors on missing flags were diagnosed via `terminal` output inspection + retry. No GUI driving of Terminal.app was needed. This pattern prevents stale element indices and typing blocks.

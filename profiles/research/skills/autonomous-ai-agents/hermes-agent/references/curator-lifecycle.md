@@ -3,11 +3,11 @@
 Hermes Curator is the background lifecycle system for agent-created skills. It is profile-scoped: in a named profile it operates under `~/.hermes/profiles/<profile>/skills/`; in default it operates under `~/.hermes/skills/`.
 
 Primary sources:
-- Docs: `/Users/max/.hermes/hermes-agent/website/docs/user-guide/features/curator.md`
-- Implementation: `/Users/max/.hermes/hermes-agent/agent/curator.py`
-- CLI: `/Users/max/.hermes/hermes-agent/hermes_cli/curator.py`
+- Docs: `$HOME/.hermes/hermes-agent/website/docs/user-guide/features/curator.md`
+- Implementation: `$HOME/.hermes/hermes-agent/agent/curator.py`
+- CLI: `$HOME/.hermes/hermes-agent/hermes_cli/curator.py`
 - Origin/design issue: https://github.com/NousResearch/hermes-agent/issues/7816
-- Local seek run evaluated 2026-05-26: `/Users/max/.hermes/profiles/seek/logs/curator/20260525-163733/`
+- Local seek run evaluated 2026-05-26: `$HOME/.hermes/profiles/seek/logs/curator/20260525-163733/`
 
 ## What it does
 
@@ -35,7 +35,7 @@ hermes curator list-archived
 For another profile, set `HERMES_HOME` or run from that profile context:
 
 ```bash
-HERMES_HOME=/Users/max/.hermes/profiles/seek hermes curator status
+HERMES_HOME=$HOME/.hermes/profiles/seek hermes curator status
 ```
 
 ## Known gaps and hazards

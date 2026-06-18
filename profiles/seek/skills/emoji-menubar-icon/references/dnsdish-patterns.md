@@ -57,7 +57,7 @@ private func startPulseTimer() {
 ## Token Storage — File Fallback
 
 When keychain is blocked (sandbox, entitlements missing), fall back to a file.
-See `/Users/max/Documents/Code/DNSdish/Sources/DNSDishCore/Services/TokenStore.swift`.
+See `$HOME/Documents/Code/DNSdish/Sources/DNSDishCore/Services/TokenStore.swift`.
 
 Key pattern: try keychain first, silently fall back to file:
 

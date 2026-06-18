@@ -53,7 +53,7 @@ cert in one step, but it's interactive. Drive it with `printf`:
 
 ```bash
 printf "My Cert Name\nr\n2048\ny\ns\n2\ny\nMy Cert Name\n\n\n\n\n\ny\ny\n" | \
-  certtool c k=/Users/max/Library/Keychains/login.keychain-db x=a
+  certtool c k=$HOME/Library/Keychains/login.keychain-db x=a
 ```
 
 Prompt sequence: label, algorithm (r), key size (2048), confirm (y),
@@ -97,7 +97,7 @@ openssl pkcs12 -export -in /tmp/my-cert.crt -inkey /tmp/my-cert.key \
 
 # 4. Import — the -x flag is ESSENTIAL on macOS 26
 security import /tmp/my-cert.p12 \
-  -k /Users/max/Library/Keychains/login.keychain-db \
+  -k $HOME/Library/Keychains/login.keychain-db \
   -P somepass \
   -T /usr/bin/codesign \
   -T /usr/bin/security \
@@ -105,7 +105,7 @@ security import /tmp/my-cert.p12 \
 
 # 5. Verify (with explicit keychain path)
 security find-identity -v -p codesigning \
-  /Users/max/Library/Keychains/login.keychain-db
+  $HOME/Library/Keychains/login.keychain-db
 ```
 
 The `-x` flag on `security import` is critical — without it, the private

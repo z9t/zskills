@@ -51,7 +51,7 @@ In profile's `config.yaml`:
 ```yaml
 mcp:
   nlm-abbot:
-    command: /Users/max/.hermes/scripts/nlm-abbot
+    command: $HOME/.hermes/scripts/nlm-abbot
     env:
       ABBOT_PROFILE: cass
       INJECTION_RATE: "0.15"

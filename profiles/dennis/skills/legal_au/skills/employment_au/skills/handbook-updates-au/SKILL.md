@@ -23,7 +23,7 @@ This skill tracks what changes and when, and provides an annual update checklist
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+`$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 
 ## ⚠️ Disclaimer
 
@@ -156,7 +156,7 @@ any time through variation applications.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - FWC Annual Wage Review: https://www.fwc.gov.au
 - FWO Pay and Conditions Tool: https://calculate.fairwork.gov.au
 - ATO Super Guarantee: https://www.ato.gov.au

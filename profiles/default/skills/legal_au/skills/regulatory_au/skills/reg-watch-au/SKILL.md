@@ -21,7 +21,7 @@ priorities.
 
 ## Load the Reference
 
-`/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+`$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 
 ## ⚠️ Disclaimer
 
@@ -194,7 +194,7 @@ priorities.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 - ACCC: https://www.accc.gov.au
 - ASIC: https://asic.gov.au
 - OAIC: https://www.oaic.gov.au

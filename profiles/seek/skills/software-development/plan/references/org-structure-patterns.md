@@ -1,6 +1,6 @@
 # Org Structure Design Patterns
 
-Patterns for designing knowledge organization trees like `/Users/max/org/`.
+Patterns for designing knowledge organization trees like `$HOME/org/`.
 
 ## Layered Inheritance (Delta-Only)
 

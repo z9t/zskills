@@ -250,7 +250,7 @@ not that they're wrong. Apologise, accept the correction, and adjust.
 - Never assume git HEAD matches the running binary
 - Never assume `git checkout` is reversible for uncommitted work
 - Delete the backup after verification passes
-See /Users/max/know/principles/backup-before-change.md
+See $HOME/know/principles/backup-before-change.md
 
 **Action:**
 

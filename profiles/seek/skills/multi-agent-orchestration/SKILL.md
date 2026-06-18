@@ -85,8 +85,8 @@ Each profile needs an agent card at `~/.hermes/agent_cards/<name>.json`:
 ### 4. Set up Pidge inboxes
 
 ```bash
-# Pidge is at /Users/max/Documents/Code/pidge/pidge or ~/.local/bin/pidge
-PIDGE_ROOT=/Users/max/.pidge
+# Pidge is at $HOME/Documents/Code/pidge/pidge or ~/.local/bin/pidge
+PIDGE_ROOT=$HOME/.pidge
 
 # Create agent inbox directories
 mkdir -p $PIDGE_ROOT/agents/<name> $PIDGE_ROOT/inbox/<name>
@@ -111,7 +111,7 @@ The first handoff uses Pidge send with a JSON payload:
 
 ```bash
 # Payload must be valid JSON
-PIDGE_ROOT=/Users/max/.pidge pidge send \
+PIDGE_ROOT=$HOME/.pidge pidge send \
   --from <initiator> \
   --to <first-agent> \
   --kind handoff \
@@ -179,7 +179,7 @@ After all three agents complete, the cycle restarts with the first agent receivi
 
 ## Pitfalls
 
-1. **PIDGE_ROOT sandbox issue.** Hermes terminal sandbox resolves `~` to the profile home. Always set `PIDGE_ROOT=/Users/max/.pidge` explicitly when running pidge from inside a cron job or agent session.
+1. **PIDGE_ROOT sandbox issue.** Hermes terminal sandbox resolves `~` to the profile home. Always set `PIDGE_ROOT=$HOME/.pidge` explicitly when running pidge from inside a cron job or agent session.
 2. **Payload must be JSON.** Text files fail silently. Always wrap in a JSON envelope.
 3. **Gateways must be running on both ends.** The creating profile's gateway dispatches cron jobs. The target profile's gateway must be running for its agent to execute. Check with `hermes gateway status`.
 4. **Cron jobs live in the creator's state.db.** A cron job registered from the seek profile is dispatched by seek's gateway, even if `profile: designer` is set. Each gateway dispatches jobs in its own state.db.

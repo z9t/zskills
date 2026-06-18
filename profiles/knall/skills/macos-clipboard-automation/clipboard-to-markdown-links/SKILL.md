@@ -28,7 +28,7 @@ Create `~/scripts/clip2md.py` with the Python pasteboard reader (uses osascript 
 1. Create a new Typinator snippet
 2. Set abbreviation (e.g. `;md`)
 3. Change snippet type from "Text" to **"Execute Shell Script"** (NOT "Text")
-4. Paste: `/Users/max/scripts/clip2md.sh`
+4. Paste: `$HOME/scripts/clip2md.sh`
 5. Save
 
 Workflow: copy rich text with links → type `;md` → paste with Cmd+V

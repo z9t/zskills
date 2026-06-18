@@ -18,7 +18,7 @@ Use this skill whenever an eval run needs to transfer documents, evidence packet
 
 Your Pidge agent name is `agent-eval`.
 
-Default store: `/Users/max/.pidge`.
+Default store: `$HOME/.pidge`.
 
 Do not use `agentbus` for new handoffs. `agentbus` is legacy compatibility only. Use `pidge` directly.
 

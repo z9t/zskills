@@ -3,8 +3,8 @@
 
 Token lookup order:
   1. SCRAPEDO_ACCESS_TOKEN in current environment
-  2. /Users/max/.hermes/profiles/research/.env
-  3. /Users/max/.hermes/.env
+  2. $HOME/.hermes/profiles/research/.env
+  3. $HOME/.hermes/.env
 
 Commands:
   search  "query"                 Google SERP JSON via /plugin/google/search
@@ -28,8 +28,8 @@ from collections import deque
 from pathlib import Path
 
 ENV_PATHS = [
-    Path('/Users/max/.hermes/profiles/research/.env'),
-    Path('/Users/max/.hermes/.env'),
+    Path('$HOME/.hermes/profiles/research/.env'),
+    Path('$HOME/.hermes/.env'),
 ]
 
 

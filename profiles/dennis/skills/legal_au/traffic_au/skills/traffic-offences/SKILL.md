@@ -188,4 +188,4 @@ Based on how the system actually operates:
   - TAS: Monetary Penalties Enforcement Service
   - ACT: Access Canberra
   - NT: NT Fines Recovery Unit
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

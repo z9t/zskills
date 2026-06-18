@@ -27,7 +27,7 @@ whistleblower protections, and legal professional privilege.
 ## Load the Reference
 
 Before investigating:
-1. Read: `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+1. Read: `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 2. Check: Fair Work Act 2009 — unfair dismissal (s387), general protections (ss340-351), stop-bullying (s789FD)
 3. Check: WHS Regulations 2023 — psychosocial hazards (Regs 55A-55D)
 4. Check: Corporations Act 2001 — whistleblower protections (Part 9.4AAA)
@@ -282,7 +282,7 @@ prosecutions. Brief an employment solicitor.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - Fair Work Act 2009 (Cth) — s387 (unfair dismissal), ss340-351 (general protections), s789FD (stop-bullying)
 - WHS Regulations 2023 — Regs 55A-55D (psychosocial hazards)
 - Corporations Act 2001 (Cth) — Part 9.4AAA (whistleblower protections)

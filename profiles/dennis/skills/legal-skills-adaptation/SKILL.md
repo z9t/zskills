@@ -162,7 +162,7 @@ For a new jurisdiction, produce:
 ## Example: Australian Adaptation
 
 The canonical example of this methodology in action is at:
-`/Users/max/Code/skillmd/library/legal_au/`
+`$HOME/Code/skillmd/library/legal_au/`
 
 Reference doc: `AUSTRALIAN_LEGAL_REFERENCE.md`
 Produced 24 skills across 7 practice areas (commercial, privacy, product,
@@ -189,7 +189,7 @@ Structure:
   (binding vs persuasive)
 
 The canonical example is `copyright-tech-au` and `copyright-tech-scan-au` at
-`/Users/max/Code/skillmd/library/legal_au/publishing_au/skills/copyright-tech/`
+`$HOME/Code/skillmd/library/legal_au/publishing_au/skills/copyright-tech/`
 and its agent mirror. Covers: software copyright, API protection (Oracle v
 Google in both jurisdictions), open source licensing under AU law, AI-generated
 code status, platform liability, and the fair dealing/fair use divide.

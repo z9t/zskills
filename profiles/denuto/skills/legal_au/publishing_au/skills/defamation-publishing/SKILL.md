@@ -202,7 +202,7 @@ get one:
 - Defamation Act 2005 (NSW) — model for uniform laws in all states
 - Defamation Amendment Act 2021 (NSW) — serious harm, public interest, single publication
 - Defamation Amendment Act 2024 — digital platform defence (s31A)
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 
 ## Key Cases (AustLII)
 

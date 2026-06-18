@@ -75,7 +75,7 @@ tailscale up --reset --auth-key=tskey-auth-NEWKEY
 ## Diagnosing connectivity issues
 
 1. For fleet machines, first confirm canonical target data if there is any ambiguity or the user's hint mentions fleet: `gh repo clone z9t/fleet /tmp/fleet -- --depth 1` and read `CANONICAL_FLEET.md`.
-2. Run the fleet status probe when available: `python3 /Users/max/.claude/skills/agent-status/scripts/check_agent_status.py --machines z9t-hub`. This checks A2A and SSH and writes/reads `/Users/max/.config/z9t/fleet-status.json`.
+2. Run the fleet status probe when available: `python3 $HOME/.claude/skills/agent-status/scripts/check_agent_status.py --machines z9t-hub`. This checks A2A and SSH and writes/reads `$HOME/.config/z9t/fleet-status.json`.
 3. Run `tailscale status` — if logged out with "context canceled", CLI is likely conflicting with the GUI system extension.
 4. On macOS with GUI, the Network Extension runs separately from Homebrew's tailscaled and intercepts TUN traffic.
 5. Workaround: `tailscale up --reset --auth-key=<key>` — system extension handles the connection.

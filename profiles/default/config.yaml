@@ -545,8 +545,8 @@ kanban:
   failure_limit: 2
   worker_log_rotate_bytes: 2097152
   worker_log_backup_count: 1
-  orchestrator_profile: 'soop'
-  default_assignee: 'builder'
+  orchestrator_profile: soop
+  default_assignee: builder
   max_in_progress_per_profile: null
   auto_decompose: true
   auto_decompose_per_tick: 3
@@ -616,7 +616,7 @@ secrets:
   bitwarden:
     enabled: true
     access_token_env: BWS_ACCESS_TOKEN
-    project_id: 'SEEK'
+    project_id: SEEK
     cache_ttl_seconds: 300
     override_existing: true
     auto_install: true
@@ -736,7 +736,8 @@ session_reset:
   idle_minutes: 2880
   mode: both
 smart_model_routing:
-  cheap_model: {MiniMax-M2.7}
+  cheap_model:
+    MiniMax-M2.7: null
   enabled: true
   max_simple_chars: 160
   max_simple_words: 28

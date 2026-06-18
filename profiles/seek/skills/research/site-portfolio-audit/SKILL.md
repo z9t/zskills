@@ -33,16 +33,16 @@ For each site, run these tools in order:
 
 ```sh
 # Whiffler — passive tech detection
-node /Users/max/Documents/Code/whiffler/src/cli/whiffler.js --json --timeout 20000 <url>
+node $HOME/Documents/Code/whiffler/src/cli/whiffler.js --json --timeout 20000 <url>
 
 # RizzFizz — consumes whiffler-scan.json or runs direct
-cd /Users/max/Documents/Code/rizzfizz && node bin/cli.js tech-scan --input <whiffler-output> --out <output>
-cd /Users/max/Documents/Code/rizzfizz && node bin/cli.js tech-scan --url <url> --out <output>
+cd $HOME/Documents/Code/rizzfizz && node bin/cli.js tech-scan --input <whiffler-output> --out <output>
+cd $HOME/Documents/Code/rizzfizz && node bin/cli.js tech-scan --url <url> --out <output>
 
 # Domain Intel — DNS/WHOIS/SSL/headers via Hermes installed skill
-python3 /Users/max/.hermes/skills/research/domain-intel/scripts/domain_intel.py dns <domain> 2>/dev/null
-python3 /Users/max/.hermes/skills/research/domain-intel/scripts/domain_intel.py ssl <domain> 2>/dev/null
-python3 /Users/max/.hermes/skills/research/domain-intel/scripts/domain_intel.py bulk <domain> --checks whois,dns,ssl 2>/dev/null
+python3 $HOME/.hermes/skills/research/domain-intel/scripts/domain_intel.py dns <domain> 2>/dev/null
+python3 $HOME/.hermes/skills/research/domain-intel/scripts/domain_intel.py ssl <domain> 2>/dev/null
+python3 $HOME/.hermes/skills/research/domain-intel/scripts/domain_intel.py bulk <domain> --checks whois,dns,ssl 2>/dev/null
 
 # Designlang — full design language extraction (colors, fonts, spacing, components, a11y)
 npx designlang <url> --out <output-dir> --wait 5000 --screenshots --dark
@@ -58,8 +58,8 @@ curl -sL --max-time 20 -H 'User-Agent: Mozilla/5.0 ...' <url>
 
 To validate tool detection accuracy, use ground-truth datasets where the tech stack is known:
 
-- `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/` — per-tech text files
-- `/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled.json` — combined labeled dataset (4,938 sites across 7 tech categories)
+- `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/` — per-tech text files
+- `$HOME/Documents/Code/Minimal Gallery Parser/awwards_labeled.json` — combined labeled dataset (4,938 sites across 7 tech categories)
 
 Each entry has a `tech` field (e.g. "GSAP", "threejs", "elementor"). Run whiffler on these and compare detected techs against the known labels to measure false positives/negatives.
 
@@ -69,8 +69,8 @@ Each entry has a `tech` field (e.g. "GSAP", "threejs", "elementor"). Run whiffle
 
 Pre-scraped gallery URL lists for design inspiration site testing:
 
-- `/Users/max/Documents/Code/Minimal Gallery Parser/gallery_filtered.json` — 226 non-awwwards URLs from minimal.gallery
-- `/Users/max/Documents/Code/Minimal Gallery Parser/landbook_filtered.json` — 78 non-awwwards URLs from land-book.com
+- `$HOME/Documents/Code/Minimal Gallery Parser/gallery_filtered.json` — 226 non-awwwards URLs from minimal.gallery
+- `$HOME/Documents/Code/Minimal Gallery Parser/landbook_filtered.json` — 78 non-awwwards URLs from land-book.com
 
 ## Screenshot capture
 
@@ -138,7 +138,7 @@ Check what files it already wrote, then re-delegate only the missing ones:
 
 ```sh
 # After a timeout, check what exists vs what's missing
-ls /Users/max/Documents/redkey-audit/eval/per-site/
+ls $HOME/Documents/redkey-audit/eval/per-site/
 
 # Re-delegate ONLY the missing sites (not the whole batch)
 delegate_task(tasks=[{
@@ -155,7 +155,7 @@ re-delegating so you don't redo work that already completed.
 
 When the audit reveals whiffler detection gaps (which it will — whiffler's
 signature DB is from 2021), refer to the 400-indicator modern detection table at
-`/Users/max/Documents/Code/whiffler/TECH-INDICATORS.md`. This is the expansion
+`$HOME/Documents/Code/whiffler/TECH-INDICATORS.md`. This is the expansion
 target list for whiffler and doubles as a checklist of what the current pipeline
 can't see. Key additions in v2: analytics ID extraction (§16), tracking pixels
 (§17), fingerprinting detection (§18), GDPR compliance (§19), cookies &
@@ -170,4 +170,4 @@ supercookies (§20), privacy-preserving alternatives (§21), anti-tracking heade
 - **RizzFizz tech-scan is a passthrough**: It reformats whiffler JSON but adds zero analytical value. If summaries are empty across all sites, the intelligence engine was never built. Don't rely on it for insights.
 - **404 deployments**: Vercel returns `DEPLOYMENT_NOT_FOUND` or `NOT_FOUND` for deleted deployments. Tools detect the 404 but don't surface the Vercel error code. Check HTTP response body for the error message.
 - **`noindex` tags**: Many Vercel preview deployments have `x-robots-tag: noindex`. No tool flags this. It's a critical finding for live business sites — they're invisible to search engines.
-- **Playwright browser install**: If Playwright fails with "Executable doesn't exist", run `HOME=/Users/max playwright install chromium`. The Hermes profile home doesn't have browsers by default.
+- **Playwright browser install**: If Playwright fails with "Executable doesn't exist", run `HOME=$HOME playwright install chromium`. The Hermes profile home doesn't have browsers by default.

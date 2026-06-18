@@ -41,7 +41,7 @@ proceedings in Australia.
 
 Before drafting any demand, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md` — court
+1. `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md` — court
    hierarchy, costs, key cases
 2. The Corporations Act 2001 (Cth) Part 5.4 (ss459A–459T) — statutory
    demands and winding up in insolvency

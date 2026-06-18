@@ -22,7 +22,7 @@ def load_awwwards_domains(awwards_dir):
                 domains.add(re.sub(r'https?://(www\.)?', '', u).rstrip('/').lower())
     return domains
 
-awwards_domains = load_awwwards_domains("/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists")
+awwards_domains = load_awwwards_domains("$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists")
 
 def filter_gallery(urls):
     return [u for u in urls if re.sub(r'https?://(www\.)?', '', u).rstrip('/').lower() not in awwards_domains]

@@ -39,7 +39,7 @@ the strategy, or accept the risk with eyes open.
 ## Load the Reference
 
 Before analysing:
-1. Read: `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+1. Read: `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 2. Key legislation: Fair Work Act 2009 (Cth), especially:
    - Part 3-1 — General Protections (ss334-378)
    - Part 3-2 — Unfair Dismissal (ss379-405)
@@ -475,7 +475,7 @@ If the employee lodges a claim, the FWC process is:
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - Fair Work Act 2009 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009112/
 - Part 3-1 — General Protections (ss334-378)
 - Part 3-2 — Unfair Dismissal (ss379-405)

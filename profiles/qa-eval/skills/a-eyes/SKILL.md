@@ -140,6 +140,6 @@ When handing evidence to another agent, prefer:
 
 ## Legacy Name Notes
 
-Old animation-capture notes may refer to a previous prototype. For current work, say `a-eyes` and use `$A_EYES_REPO`. Do not use `/Users/max/...`, `http://127.0.0.1:8766/`, `/trigger`, `handoff.md`, or `out/latest` unless the user explicitly asks for the archived prototype. On this Mac, port `8766` may belong to another service.
+Old animation-capture notes may refer to a previous prototype. For current work, say `a-eyes` and use `$A_EYES_REPO`. Do not use `$HOME/...`, `http://127.0.0.1:8766/`, `/trigger`, `handoff.md`, or `out/latest` unless the user explicitly asks for the archived prototype. On this Mac, port `8766` may belong to another service.
 
 For Cloudflare Browser Run / Browser Rendering sessions, use the separate `browser-run-pidge` skill. This skill is for the current local `a-eyes` capture service and its CLIs.

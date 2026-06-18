@@ -52,7 +52,7 @@ When APIs are down and OWID paths 404, these are the canonical compilations:
 - `robot_density_korea.csv` — robots per 10k workers 1993-2023 (IFR, JAFRAS)
 
 ## Output Location
-Write all CSVs to `/Users/max/Downloads/` with clean headers: Year, numeric value, source.
+Write all CSVs to `$HOME/Downloads/` with clean headers: Year, numeric value, source.
 
 ## Most Graphable (dramatic hockey sticks)
 1. Genome sequencing: $95M → $250 (22 years, order-of-magnitude per decade)

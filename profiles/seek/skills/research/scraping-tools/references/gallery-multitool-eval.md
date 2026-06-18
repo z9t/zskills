@@ -52,6 +52,6 @@ If whiffler misses GSAP on the known GSAP sites, detection is broken.
 
 ## Test URL sources
 
-- `/Users/max/Documents/Code/Minimal Gallery Parser/gallery_filtered.json` — 226 URLs from minimal.gallery (non-awwwards)
-- `/Users/max/Documents/Code/Minimal Gallery Parser/landbook_filtered.json` — 78 URLs from land-book.com (non-awwwards)
-- `/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled.json` — 4,938 labeled sites for ground truth
+- `$HOME/Documents/Code/Minimal Gallery Parser/gallery_filtered.json` — 226 URLs from minimal.gallery (non-awwwards)
+- `$HOME/Documents/Code/Minimal Gallery Parser/landbook_filtered.json` — 78 URLs from land-book.com (non-awwwards)
+- `$HOME/Documents/Code/Minimal Gallery Parser/awwards_labeled.json` — 4,938 labeled sites for ground truth

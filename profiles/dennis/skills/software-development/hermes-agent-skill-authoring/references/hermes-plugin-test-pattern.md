@@ -21,7 +21,7 @@ import sys
 import types
 from pathlib import Path
 
-PLUGIN_DIR = Path("/Users/max/.hermes/plugins/my-plugin")
+PLUGIN_DIR = Path("$HOME/.hermes/plugins/my-plugin")
 
 def _load_checks():
     """Load checks.py — NO relative imports, safe to load standalone."""
@@ -83,7 +83,7 @@ venv/bin/python -m pytest tests/plugins/test_my_plugin.py -v
 ## Common Traps
 
 1. **`Path.home()` in tests resolves to sandbox home** — use absolute paths:
-   `Path("/Users/max/.hermes/plugins/my-plugin")` not `Path.home() / ".hermes" / "plugins" / ...`
+   `Path("$HOME/.hermes/plugins/my-plugin")` not `Path.home() / ".hermes" / "plugins" / ...`
 
 2. **Test data must have enough signals** — if a context detector requires
    2+ matches, test text must contain at least 2 signals. Adjust test text

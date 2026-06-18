@@ -23,8 +23,8 @@ Australian-specific legal skills.
 
 The canonical Australian legal reference lives in the VibeLaw repo (GitHub: `github.com/z9t/vibelaw`).
 
-- **VibeLaw repo:** `/Users/max/Code/vibelaw/` — skills, reference corpus, Dennis profile, install scripts, Docker support
-- **Reference corpus:** `/Users/max/Code/vibelaw/au/reference/` — 13 structured files:
+- **VibeLaw repo:** `$HOME/Code/vibelaw/` — skills, reference corpus, Dennis profile, install scripts, Docker support
+- **Reference corpus:** `$HOME/Code/vibelaw/au/reference/` — 13 structured files:
   - `AUSTRALIAN_LEGAL_REFERENCE.md` — system overview, regulators, AU/US differences, vernacular
   - `BUSINESS_COMMERCIAL.md` — Corporations Act, ACL, contracts, unconscionable conduct
   - `CONSUMER_LAW.md` — ACL — consumer guarantees, s18, remedies, ACCC enforcement
@@ -39,9 +39,9 @@ The canonical Australian legal reference lives in the VibeLaw repo (GitHub: `git
   - `COURT_HIERARCHY.md` — Federal + state courts, citation abbreviations
   - `LEGAL_RESEARCH_GUIDE.md` — Research methodology, free resources, LawCite
 - **Dennis profile:** Separate distribution at `github.com/z9t/dennis` — install via `hermes profile install`
-- **SkillMD mirror:** `/Users/max/Code/skillmd/library/legal_au/` — synced via `sync.sh`
-- **Original US library:** `/Users/max/Code/skillmd/library/legal/` — 151 skills for further adaptation
-- **Gap-filling plan:** `/Users/max/Code/vibelaw/docs/GAP_PLAN.md` — priority build order, per-area PLAN.md files with AU context and skill lists
+- **SkillMD mirror:** `$HOME/Code/skillmd/library/legal_au/` — synced via `sync.sh`
+- **Original US library:** `$HOME/Code/skillmd/library/legal/` — 151 skills for further adaptation
+- **Gap-filling plan:** `$HOME/Code/vibelaw/docs/GAP_PLAN.md` — priority build order, per-area PLAN.md files with AU context and skill lists
 
 ## Adaptation Workflow
 

@@ -40,7 +40,7 @@ Complete 17-round autonomous design relay from the 2026-05-25 session. Three pro
 
 ### Provider logos: Lobe Icons
 
-`/Users/max/Documents/projects/Design/assets/lobe-icons/packages/static-svg/icons/` — 850 SVGs, every AI provider. Three variants: plain (template-mode, light/dark), `-color` (full color), `-text` (with name). Supersedes older ai_logos directory.
+`$HOME/Documents/projects/Design/assets/lobe-icons/packages/static-svg/icons/` — 850 SVGs, every AI provider. Three variants: plain (template-mode, light/dark), `-color` (full color), `-text` (with name). Supersedes older ai_logos directory.
 
 ### Late constraints need a round to absorb
 

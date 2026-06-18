@@ -3,7 +3,7 @@
 import sqlite3, sys, datetime
 from pathlib import Path
 
-db_path = Path("/Users/max/.hermes/profiles/seek/state.db")
+db_path = Path("$HOME/.hermes/profiles/seek/state.db")
 query = " ".join(sys.argv[1:]) if len(sys.argv) > 1 else ""
 
 conn = sqlite3.connect(str(db_path))

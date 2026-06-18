@@ -10,12 +10,12 @@ A Pidge inbox message for `swiftui` contains a designer Excalidraw wireframe or 
 
 1. Check inbox:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for swiftui --json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for swiftui --json
    ```
 2. If no `state: new` work exists, report no work or `[SILENT]` if the scheduled job explicitly requests silence.
 3. Claim/read the newest relevant message. Current Pidge requires `--by`:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive <msg_id> --by swiftui
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive <msg_id> --by swiftui
    ```
 4. Parse payload paths and any Excalidraw wireframe. Extract dimensions, text labels, footer buttons, states, animation specs, accessibility requirements, and file paths.
 5. Implement native macOS SwiftUI:
@@ -25,23 +25,23 @@ A Pidge inbox message for `swiftui` contains a designer Excalidraw wireframe or 
    - SF Symbols unless design mandates bundled assets.
    - `Button` for clickable rows; avoid bare `onTapGesture` for accessibility.
    - Reduce Motion gates for shimmer, pulses, row transitions, progress bars, and popover entry.
-6. Write files under `/Users/max/Documents/Code/auth-dish-pipeline/`:
+6. Write files under `$HOME/Documents/Code/auth-dish-pipeline/`:
    - `implementation-roundN.swift`
    - `implementation-notes-roundN.md`
    - `animator-handoff-roundN.json`
    - `designer-review-roundN.json`
 7. Verify Swift syntax/typechecking when possible:
    ```bash
-   xcrun swiftc -parse-as-library -typecheck /Users/max/Documents/Code/auth-dish-pipeline/implementation-roundN.swift
+   xcrun swiftc -parse-as-library -typecheck $HOME/Documents/Code/auth-dish-pipeline/implementation-roundN.swift
    ```
 8. Send outputs:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send --from swiftui --to animator --kind handoff --summary "Round N implementation: <what changed>" --payload /path/to/animator-handoff-roundN.json
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send --from swiftui --to designer --kind review --summary "Review of designer Round N: <feedback>" --payload /path/to/designer-review-roundN.json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send --from swiftui --to animator --kind handoff --summary "Round N implementation: <what changed>" --payload /path/to/animator-handoff-roundN.json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send --from swiftui --to designer --kind review --summary "Review of designer Round N: <feedback>" --payload /path/to/designer-review-roundN.json
    ```
 9. Complete claimed messages. Current Pidge requires `--by` and `--summary`:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete <msg_id> --by swiftui --summary "<completion summary>" --payload /path/to/relevant-output.json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete <msg_id> --by swiftui --summary "<completion summary>" --payload /path/to/relevant-output.json
    ```
 
 ## Payload contents

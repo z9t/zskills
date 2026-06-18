@@ -30,7 +30,7 @@ under APP 8.
 
 Before reviewing, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md` →
+1. `$HOME/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md` →
    Privacy Act 1988, APP 8 (cross-border disclosure), APP 11 (security),
    NDB scheme, OAIC guidance
 2. The practice profile at `~/.claude/plugins/config/legal_au/privacy/CLAUDE.md`
@@ -476,5 +476,5 @@ before signing.
 - NDB scheme — Part IIIC, Privacy Act 1988
 - OAIC Guide to securing personal information: https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guide-to-securing-personal-information
 - OAIC APP guidelines (Chapter 8 — APP 8): https://www.oaic.gov.au/privacy/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information
-- `/Users/max/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md`
+- `$HOME/Code/vibelaw/au/reference/INTERNET_DIGITAL_PRIVACY.md`
 - `~/.claude/plugins/config/legal_au/privacy/CLAUDE.md` (practice profile)

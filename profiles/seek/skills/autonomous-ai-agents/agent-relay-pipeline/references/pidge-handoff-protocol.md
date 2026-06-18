@@ -33,7 +33,7 @@ For small payloads (under ~1KB), Pidge supports inline embedding. The JSON is st
 
 ```bash
 # Pidge detects inline-able payloads automatically
-PIDGE_ROOT=/Users/max/.pidge pidge send \
+PIDGE_ROOT=$HOME/.pidge pidge send \
   --from swiftui \
   --to designer \
   --kind review \
@@ -70,13 +70,13 @@ pidge send \
 ### Complete command
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge send \
+PIDGE_ROOT=$HOME/.pidge pidge send \
   --from animator \
   --to designer \
   --kind handoff \
   --summary "Round N polished" \
-  --payload /Users/max/Documents/Code/auth-dish-pipeline/polished-payload.json \
-  --attach /Users/max/Documents/Code/auth-dish-pipeline/animation-notes-round-1.txt
+  --payload $HOME/Documents/Code/auth-dish-pipeline/polished-payload.json \
+  --attach $HOME/Documents/Code/auth-dish-pipeline/animation-notes-round-1.txt
 ```
 
 ## Receiving and Claiming
@@ -84,7 +84,7 @@ PIDGE_ROOT=/Users/max/.pidge pidge send \
 ### Check inbox
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge list --for designer --json
+PIDGE_ROOT=$HOME/.pidge pidge list --for designer --json
 ```
 
 Returns JSON array of messages with `state` field: `"new"`, `"claimed"`, `"complete"`.
@@ -92,7 +92,7 @@ Returns JSON array of messages with `state` field: `"new"`, `"claimed"`, `"compl
 ### Claim and decode
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge receive <msg_id>
+PIDGE_ROOT=$HOME/.pidge pidge receive <msg_id>
 ```
 
 This claims the message (sets state to `claimed`) and prints a human-readable summary. The raw payload is at `~/.pidge/messages/<msg_id>/payload.json`.
@@ -100,7 +100,7 @@ This claims the message (sets state to `claimed`) and prints a human-readable su
 ### Marking complete
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge complete <msg_id>
+PIDGE_ROOT=$HOME/.pidge pidge complete <msg_id>
 ```
 
 Sets state to `complete`. The consumer should do this after forwarding work to the next agent in the chain.
@@ -134,7 +134,7 @@ Reviews don't need completing — they're one-way. The producer reads them from 
 Messages with `in_reply_to` set form a thread. Use `pidge reply <msg_id>` to reply and automatically link:
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge reply <original_msg_id> \
+PIDGE_ROOT=$HOME/.pidge pidge reply <original_msg_id> \
   --from swiftui \
   --to designer \
   --kind review \
@@ -148,37 +148,37 @@ Beyond send/receive/complete, Pidge offers several commands useful in relay pipe
 
 ### Check installation health
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge doctor
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge doctor
 ```
 Reports version, executable path, root layout, message counts, inboxes, and safety settings.
 
 ### Estimate token savings
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge bench <msg_id>
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge bench <msg_id>
 ```
 Measures the token cost difference between the structured Pidge payload and the equivalent unstructured text. Useful for scoring dictionary compression (see DESIGN-TOURNAMENT-PROTOCOL.md).
 
 ### Search message history
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge search --text "wireframe round 2"
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge search --text "wireframe round 2"
 ```
 Searches all message summaries for matching text. Supports agent-scoped search with `--from` and `--to` filters.
 
 ### View message thread
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge thread <msg_id>
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge thread <msg_id>
 ```
 Shows all messages linked by `in_reply_to`, forming a conversation history across the relay rounds.
 
 ### Generate startup instructions
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge prompt --for designer
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge prompt --for designer
 ```
 Prints a startup prompt telling the agent how to use Pidge — which inbox to check, how to send, how to complete. Useful as the first instruction given to a newly-created agent profile.
 
 ### Write startup instructions to a profile
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge init-agent --for designer --to soop
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge init-agent --for designer --to soop
 ```
 Writes a prompt file into the agent's profile directory with startup instructions.
 
@@ -189,7 +189,7 @@ When running `pidge` commands from inside a Hermes agent session (terminal tool)
 **Always set PIDGE_ROOT explicitly:**
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for designer --json
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for designer --json
 ```
 
-The pidge executable path depends on installation. Check with `which pidge` or find at `/Users/max/Documents/Code/pidge/pidge` or `/Users/max/.local/bin/pidge`.
+The pidge executable path depends on installation. Check with `which pidge` or find at `$HOME/Documents/Code/pidge/pidge` or `$HOME/.local/bin/pidge`.

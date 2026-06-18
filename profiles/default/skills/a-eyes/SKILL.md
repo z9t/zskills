@@ -1,6 +1,6 @@
 ---
 name: a-eyes
-description: Use when working with the current a-eyes visual feedback API in /Users/max/Documents/Code/a-eyes, including visual/video evidence, motion observations, full-page captures, workbench proof bundles, AMB packets, keyframe strips, and compare runs.
+description: Use when working with the current a-eyes visual feedback API in $HOME/Documents/Code/a-eyes, including visual/video evidence, motion observations, full-page captures, workbench proof bundles, AMB packets, keyframe strips, and compare runs.
 ---
 
 # a-eyes
@@ -10,7 +10,7 @@ description: Use when working with the current a-eyes visual feedback API in /Us
 Current repo:
 
 ```sh
-/Users/max/Documents/Code/a-eyes
+$HOME/Documents/Code/a-eyes
 ```
 
 Default service: `http://127.0.0.1:8790`.

@@ -11,7 +11,7 @@ Kanban-facing descriptions are sourced from each profile's `profile.yaml` `descr
 1. List on-disk profiles and Kanban assignees:
    - `hermes profile list`
    - `hermes kanban --board <board> assignees`
-2. Parse `/Users/max/.hermes/profiles/*/profile.yaml` for:
+2. Parse `$HOME/.hermes/profiles/*/profile.yaml` for:
    - file exists
    - YAML parses
    - `description` exists and is non-empty

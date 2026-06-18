@@ -14,15 +14,15 @@ bundle id: com.vidvox.VDMX6
 VDMX support root:
 
 ```text
-/Users/max/Library/Application Support/VDMX
+$HOME/Library/Application Support/VDMX
 ```
 
 Relevant APC templates:
 
 ```text
-/Users/max/Library/Application Support/VDMX/VDMX6 templates/APC Mini Basic
-/Users/max/Library/Application Support/VDMX/VDMX6 templates/APC Mini Quad
-/Users/max/Library/Application Support/VDMX/VDMX6 templates/APC20 Example
+$HOME/Library/Application Support/VDMX/VDMX6 templates/APC Mini Basic
+$HOME/Library/Application Support/VDMX/VDMX6 templates/APC Mini Quad
+$HOME/Library/Application Support/VDMX/VDMX6 templates/APC20 Example
 ```
 
 ## Safe handling

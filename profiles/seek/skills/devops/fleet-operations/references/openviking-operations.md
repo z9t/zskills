@@ -106,7 +106,7 @@ for endpoint in ["https://api.minimax.io/v1/embeddings"]:
 **Cause:** Wrong/stale MiniMax API key in ov.conf.
 
 **Fix:**
-1. Get the working MiniMax key from Hermes `.env`: `grep '^MINIMAX_API_KEY=' /Users/max/.hermes/.env`
+1. Get the working MiniMax key from Hermes `.env`: `grep '^MINIMAX_API_KEY=' $HOME/.hermes/.env`
 2. Write locally → SCP → restart
 3. Verify: check logs for `rate limit exceeded` instead of `login fail`
 

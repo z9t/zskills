@@ -349,8 +349,7 @@ prefill_messages_file: ''
 goals:
   max_turns: 20
 skills:
-  external_dirs:
-  - /Users/max/Code/vibelaw/au/skills
+  external_dirs: []
   template_vars: true
   inline_shell: false
   inline_shell_timeout: 10
@@ -424,12 +423,8 @@ approvals:
 command_allowlist: []
 quick_commands: {}
 hooks:
-  transform_llm_output:
-  - command: /Users/max/.hermes/agent-hooks/idiot-check
-    timeout: 10
-  on_session_end:
-  - command: /Users/max/Code/vibelaw/scripts/session-close-hook
-    timeout: 30
+  transform_llm_output: []
+  on_session_end: []
 hooks_auto_accept: false
 personalities: {}
 security:

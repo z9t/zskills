@@ -17,7 +17,7 @@ write files to `~` will land in the container, invisible to the host.
 DB_PATH = Path.home() / ".hermes" / "scripts" / "data.json"
 
 # RIGHT — explicit host path
-DB_PATH = Path("/Users/max/.hermes/scripts/data.json")
+DB_PATH = Path("$HOME/.hermes/scripts/data.json")
 ```
 
 If you must be portable, resolve from the profile's `.env` file directly
@@ -25,8 +25,8 @@ at known host paths:
 
 ```python
 for env_path in [
-    Path("/Users/max/.hermes/.env"),
-    Path("/Users/max/.hermes/profiles/seek/.env"),
+    Path("$HOME/.hermes/.env"),
+    Path("$HOME/.hermes/profiles/seek/.env"),
 ]:
     if env_path.exists():
         ...
@@ -49,8 +49,8 @@ def resolve_key(env_var):
 
     # 2. Try .env files at known host paths
     for env_path in [
-        Path("/Users/max/.hermes/.env"),
-        Path("/Users/max/.hermes/profiles/seek/.env"),
+        Path("$HOME/.hermes/.env"),
+        Path("$HOME/.hermes/profiles/seek/.env"),
     ]:
         try:
             if env_path.exists():
@@ -95,7 +95,7 @@ Scripts destined for cron should:
 Example cron job prompt:
 
 ```
-Run `python3 /Users/max/.hermes/scripts/check_balances.py` and report the
+Run `python3 $HOME/.hermes/scripts/check_balances.py` and report the
 results. If any provider has low balance (<10%), highlight it prominently.
 If all balances are healthy, just give a brief summary.
 ```

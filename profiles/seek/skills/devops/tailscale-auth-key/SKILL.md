@@ -127,7 +127,7 @@ tskey-auth-kxQdiLX62d11CNTRL-LmSxs7UCsY5UCo387CTdY5i84eTz8NvM
 
 SSH once on Tailscale:
 ```bash
-ssh-add /Users/max/.ssh/minidad_id_ed25519
+ssh-add $HOME/.ssh/minidad_id_ed25519
 ssh timoshaughnessy@<tailscale-ip>
 ```
 

@@ -271,7 +271,7 @@ compliance review. Regulator penalties can be severe.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — Key Regulators table
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — Key Regulators table
 - ACCC: https://www.accc.gov.au
 - ASIC: https://asic.gov.au
 - OAIC: https://www.oaic.gov.au

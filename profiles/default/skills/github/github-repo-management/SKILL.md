@@ -275,7 +275,7 @@ git remote -v
 Then audit hardcoded references before applying broad replacements. On Max's machine, use the reusable SkillMD script rather than hand-grepping:
 
 ```bash
-/Users/max/Code/skillmd/library/scripts/repo-rename-audit/repo-rename-audit.py \
+$HOME/Code/skillmd/library/scripts/repo-rename-audit/repo-rename-audit.py \
   /path/to/repo \
   --old old-name \
   --new new-name \

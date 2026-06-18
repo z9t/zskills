@@ -75,7 +75,7 @@ The creating profile's gateway must also be running for cron dispatch.
 Send first message to the designer's inbox:
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge send \
+PIDGE_ROOT=$HOME/.pidge pidge send \
   --from soop \
   --to designer \
   --kind handoff \

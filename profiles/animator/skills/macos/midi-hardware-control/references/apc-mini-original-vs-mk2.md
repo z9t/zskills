@@ -21,8 +21,8 @@ Do not use APC mini mk2 RGB protocol for this controller unless the hardware nam
 Local VDMX template files:
 
 ```text
-/Users/max/Library/Application Support/VDMX/VDMX6 templates/APC Mini Basic
-/Users/max/Library/Application Support/VDMX/VDMX6 templates/APC Mini Quad
+$HOME/Library/Application Support/VDMX/VDMX6 templates/APC Mini Basic
+$HOME/Library/Application Support/VDMX/VDMX6 templates/APC Mini Quad
 ```
 
 These are XML plists containing embedded binary plists (`layerSnapData`, `pluginSnapData`). Use Python `plistlib` to extract/decode them.
@@ -138,7 +138,7 @@ The original APC MINI is not clean full RGB like mk2. The same velocity renders 
 from pathlib import Path
 import plistlib
 
-src = Path('/Users/max/Library/Application Support/VDMX/VDMX6 templates/APC Mini Basic')
+src = Path('$HOME/Library/Application Support/VDMX/VDMX6 templates/APC Mini Basic')
 root = plistlib.load(open(src, 'rb'))
 plugin = plistlib.loads(root['pluginSnapData'])
 objects = plugin['$objects']
@@ -352,7 +352,7 @@ Menu-bar popover should show device status, current bank/mode, target/session li
 Project scaffold updated here:
 
 ```text
-/Users/max/Documents/Code/a-eyes_mk2/a-eyes-workstreams/08-agent-output-console/prototype/apc-mini-bridge/
+$HOME/Documents/Code/a-eyes_mk2/a-eyes-workstreams/08-agent-output-console/prototype/apc-mini-bridge/
 ```
 
 Key files:
@@ -385,7 +385,7 @@ For Agent Eyes specifically, do not bury APC/controller code inside Agent Eyes l
 In this session the copy-first standalone seed was created at:
 
 ```text
-/Users/max/Documents/Code/SwarmDeck/
+$HOME/Documents/Code/SwarmDeck/
 ```
 
 Important seed structure:
@@ -403,7 +403,7 @@ examples/                     sample feeds/state
 Verification commands used:
 
 ```sh
-cd /Users/max/Documents/Code/SwarmDeck
+cd $HOME/Documents/Code/SwarmDeck
 npm run check
 npm run apc:dry-run
 ```

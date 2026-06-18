@@ -60,6 +60,6 @@ function setup() {
 ## Session Context
 
 Created for: domain-wall viz of 450k .com.au domains.
-Data: `/Users/max/Desktop/viewdns-com-au-domainlist.450k.1.txt`
-Output sketch: `/Users/max/domain-wall.html`
-Pre-processed data: `/Users/max/domains-data.js`
+Data: `$HOME/Desktop/viewdns-com-au-domainlist.450k.1.txt`
+Output sketch: `$HOME/domain-wall.html`
+Pre-processed data: `$HOME/domains-data.js`

@@ -292,7 +292,7 @@ touching `.env`, sessions, or memories.
     silently. Check `git status`. If uncommitted changes exist and project is
     under 100 MB with >10 GB free, back up to `/tmp` before reverting.
     Never assume `git HEAD` matches the running binary.
-    See `/Users/max/know/principles/backup-before-change.md`.
+    See `$HOME/know/principles/backup-before-change.md`.
 
 23. **Swift/SPM resource bundling trap.** `swift build` puts resource files
     in `<ModuleName>.bundle` inside `.build/<arch>/release/`. When deploying

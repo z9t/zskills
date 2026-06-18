@@ -4,7 +4,7 @@ Retry pattern: networkidle (30s) → load (60s) for heavy-JS sites."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-OUT_DIR = Path("/Users/max/Documents/redkey-audit/clients")
+OUT_DIR = Path("$HOME/Documents/redkey-audit/clients")
 
 # === EDIT THIS DICT ===
 CLIENTS = {

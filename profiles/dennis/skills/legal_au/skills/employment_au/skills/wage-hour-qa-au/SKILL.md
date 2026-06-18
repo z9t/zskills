@@ -51,7 +51,7 @@ the Fair Work Act 2009 (Cth) and the Modern Award system. It covers:
 ## Load the Reference
 
 Before analysing:
-1. Read: `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+1. Read: `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 2. Key legislation: Fair Work Act 2009 (Cth) ss61-63 (NES), ss134-151 (Modern Awards),
    ss535-536 (record-keeping and payslips), s550 (accessorial liability)
 3. FWO Pay and Conditions Tool (PACT): https://calculate.fairwork.gov.au
@@ -548,7 +548,7 @@ any admissions or self-reporting to the FWO. The FWO Pay and Conditions Tool
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - Fair Work Act 2009 (Cth) — ss61-63 (NES), ss134-151 (Modern Awards),
   ss535-536 (record-keeping/payslips), s544 (6-year limitation), s550
   (accessorial liability), s557 (course of conduct)

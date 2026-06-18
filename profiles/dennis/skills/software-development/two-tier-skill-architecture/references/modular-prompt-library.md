@@ -80,5 +80,5 @@ provides pre-built combinations for the most common profiles.
 
 ## Canonical Location
 
-`/Users/max/Code/skillmd/prompts/` — the prompt library lives alongside the
+`$HOME/Code/skillmd/prompts/` — the prompt library lives alongside the
 skills library. Backups at `/Volumes/T5/skills-prompts-backup-20260519/`.

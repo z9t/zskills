@@ -193,4 +193,4 @@ Based on all the above:
 
 - Human-facing: `traffic-offences-au`
 - State revenue/fines bodies (see human skill for links)
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

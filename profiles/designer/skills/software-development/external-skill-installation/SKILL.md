@@ -92,7 +92,7 @@ For the user's designer profile, confirm the output includes:
 Then verify the actual file exists:
 
 ```bash
-test -f /Users/max/.hermes/profiles/designer/skills/<skill-name>/SKILL.md
+test -f $HOME/.hermes/profiles/designer/skills/<skill-name>/SKILL.md
 ```
 
 See `references/skills-sh-interop.md` for a compact worked example.

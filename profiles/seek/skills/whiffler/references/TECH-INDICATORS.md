@@ -1,5 +1,5 @@
 # Modern Web Technology Detection Indicators — Quick Reference
-# Source: /Users/max/Documents/Code/whiffler/TECH-INDICATORS.md (full catalog)
+# Source: $HOME/Documents/Code/whiffler/TECH-INDICATORS.md (full catalog)
 
 ## Detection Channels
 H = HTTP Response Header | C = Cookie | G = HTML meta generator | S = Script src URL

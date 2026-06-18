@@ -29,11 +29,11 @@ Use this skill when a prompt says to communicate via Pidge, refers to a local ag
 The Pidge CLI requires explicit actor flags on receive and complete. If a prompt shows older shorthand, use the current forms instead:
 
 ```sh
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for swiftui --json
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive --by swiftui <msg_id>
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send --from swiftui --to animator --kind handoff --summary "Round N implementation: ..." --payload /path/to/payload.json
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send --from swiftui --to designer --kind review --summary "Review of designer Round N: ..." --payload /path/to/review.json
-PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete --by swiftui --summary "..." <msg_id>
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for swiftui --json
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive --by swiftui <msg_id>
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send --from swiftui --to animator --kind handoff --summary "Round N implementation: ..." --payload /path/to/payload.json
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send --from swiftui --to designer --kind review --summary "Review of designer Round N: ..." --payload /path/to/review.json
+PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete --by swiftui --summary "..." <msg_id>
 ```
 
 Adapt `--for`, `--by`, `--from`, and `--to` to the current agent names from the prompt.

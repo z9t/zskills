@@ -39,9 +39,9 @@ Authority [1982] HCA 24).
 
 Before triaging anything, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act,
+1. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act,
    ACL, contract law, PPSR, key cases
-2. `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics,
+2. `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL specifics,
    guarantees, unfair terms, enforcement
 3. The practice profile at `~/.claude/plugins/config/legal_au/commercial/CLAUDE.md`
    → `## Playbook` → `SaaS/MSA triage positions`
@@ -415,9 +415,9 @@ Use the GREEN / YELLOW / RED format above. Always include:
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act, ACL overview, contract law
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL detail, consumer guarantees, unfair terms, enforcement
-- `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — legal system, regulators, terminology
+- `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act, ACL overview, contract law
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL detail, consumer guarantees, unfair terms, enforcement
+- `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` — legal system, regulators, terminology
 - Competition and Consumer Act 2010 (Cth) Schedule 2 (ACL): https://www.austlii.edu.au/au/legis/cth/consol_act/caca2010265/sch2.html
 - Privacy Act 1988 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/pa1988108/
 - Corporations Act 2001 (Cth) s127 (execution): https://www.austlii.edu.au/au/legis/cth/consol_act/ca2001172/s127.html

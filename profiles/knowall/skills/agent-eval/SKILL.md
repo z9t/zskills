@@ -92,13 +92,13 @@ Default mode:
 
 Read these before a canonical `report`, and consult them for format questions in `brief` mode:
 
-- Eval format: `/Users/max/Documents/docs/eval/AGENT_EVAL_FORMAT.md`
-- Reviewer prompt wrapper: `/Users/max/Documents/docs/eval/prompts/evaluate-agent-session.md`
+- Eval format: `$HOME/Documents/docs/eval/AGENT_EVAL_FORMAT.md`
+- Reviewer prompt wrapper: `$HOME/Documents/docs/eval/prompts/evaluate-agent-session.md`
 
 Primary local eval root on this Mac:
 
 ```text
-/Users/max/Documents/docs/eval
+$HOME/Documents/docs/eval
 ```
 
 Legacy/hub equivalents may exist at `/home/z9t-hub/docs/evals` or `/Volumes/Z9T-HUB._smb._tcp.local/docs/evals`. Prefer the local Mac root when present. If the named eval format file is missing, stop and report the missing eval root.
@@ -180,7 +180,7 @@ Output sections:
 Save to:
 
 ```text
-/Users/max/Documents/docs/eval/<agent-or-system>/<YYYY-MM-DD>-<task-slug>-evalbrief.md
+$HOME/Documents/docs/eval/<agent-or-system>/<YYYY-MM-DD>-<task-slug>-evalbrief.md
 ```
 
 Use legacy/hub equivalents only if the local Mac root is unavailable:
@@ -201,12 +201,12 @@ Use this for `/evalreport` or explicit `report`.
 Required procedure:
 
 1. Identify platform and target session. If ambiguous, use one short clarifying question.
-2. Read `/Users/max/Documents/docs/eval/AGENT_EVAL_FORMAT.md`.
-3. Read `/Users/max/Documents/docs/eval/prompts/evaluate-agent-session.md` when creating an external reviewer prompt.
+2. Read `$HOME/Documents/docs/eval/AGENT_EVAL_FORMAT.md`.
+3. Read `$HOME/Documents/docs/eval/prompts/evaluate-agent-session.md` when creating an external reviewer prompt.
 4. Create reviewer prompt:
 
 ```text
-/Users/max/Documents/docs/eval/prompts/<YYYY-MM-DD>-<task-slug>-eval-prompt.md
+$HOME/Documents/docs/eval/prompts/<YYYY-MM-DD>-<task-slug>-eval-prompt.md
 ```
 
 5. Route to a fresh off-family reviewer when available:
@@ -220,20 +220,20 @@ If the reviewer is unavailable, stop and report the blocker. Do not silently use
 6. Write reports:
 
 ```text
-/Users/max/Documents/docs/eval/<agent-or-system>/<YYYY-MM-DD>-<task-slug>-eval.md
-/Users/max/Documents/docs/eval/<agent-or-system>/<YYYY-MM-DD>-<task-slug>-eval.json
+$HOME/Documents/docs/eval/<agent-or-system>/<YYYY-MM-DD>-<task-slug>-eval.md
+$HOME/Documents/docs/eval/<agent-or-system>/<YYYY-MM-DD>-<task-slug>-eval.json
 ```
 
 7. Validate JSON:
 
 ```bash
-jq . /Users/max/Documents/docs/eval/<agent-or-system>/<YYYY-MM-DD>-<task-slug>-eval.json
+jq . $HOME/Documents/docs/eval/<agent-or-system>/<YYYY-MM-DD>-<task-slug>-eval.json
 ```
 
 8. Back up raw parent/offending and reviewer transcripts:
 
 ```text
-/Users/max/Documents/docs/eval/<agent-or-system>/artifacts/<YYYY-MM-DD>-<task-slug>/thread-backup/
+$HOME/Documents/docs/eval/<agent-or-system>/artifacts/<YYYY-MM-DD>-<task-slug>/thread-backup/
 ```
 
 Write `MANIFEST.md` with source path, backup filename, line count, byte size when useful, and SHA-256.

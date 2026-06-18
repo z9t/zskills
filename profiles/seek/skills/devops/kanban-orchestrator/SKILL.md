@@ -441,7 +441,7 @@ hermes cron create \
   created_at FROM tasks WHERE status = 'blocked'`.
 - **Profile HOME isolation breaks path resolution** — when the cron runs under
   any Hermes profile, `os.path.expanduser("~")` resolves to the profile's
-  isolated HOME (e.g. `/Users/max/.hermes/profiles/seek/home/`), not the real
+  isolated HOME (e.g. `$HOME/.hermes/profiles/seek/home/`), not the real
   user HOME. This causes the script to:
   1. Find a profile-local `kanban.db` (if it exists) instead of the board-scoped
      database
@@ -452,21 +452,21 @@ hermes cron create \
   syntax is unreliable in the terminal tool for Python subprocess env
   propagation:
   ```bash
-  export HOME=/Users/max && export HERMES_KANBAN_DB=/Users/max/.hermes/kanban.db && python3 path/to/kanban-blockage-check.py
+  export HOME=$HOME && export HERMES_KANBAN_DB=$HOME/.hermes/kanban.db && python3 path/to/kanban-blockage-check.py
   ```
   Both vars are required — `HOME` fixes `expanduser("~")` for the log path, and
   `HERMES_KANBAN_DB` short-circuits `get_db_path()` to the board-scoped database.
   **Verify propagation** before trusting the script output — if it still returns
   `NO_KANBAN_DB` despite the DB existing on disk, run a direct inline check:
   ```bash
-  export HOME=/Users/max && export HERMES_KANBAN_DB=/Users/max/.hermes/kanban.db && python3 -c "
+  export HOME=$HOME && export HERMES_KANBAN_DB=$HOME/.hermes/kanban.db && python3 -c "
   import os; db = os.environ.get('HERMES_KANBAN_DB')
   print(f'env={db!r} exists={os.path.exists(db) if db else False}')"
   ```
   If the env var is set and the file exists but the script still fails, query
   the DB directly to confirm the `tasks` table schema matches expectations:
   ```bash
-  export HOME=/Users/max && export HERMES_KANBAN_DB=/Users/max/.hermes/kanban.db && python3 -c "
+  export HOME=$HOME && export HERMES_KANBAN_DB=$HOME/.hermes/kanban.db && python3 -c "
   import os, sqlite3
   conn = sqlite3.connect(os.environ['HERMES_KANBAN_DB'])
   conn.row_factory = sqlite3.Row

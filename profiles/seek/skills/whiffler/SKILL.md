@@ -112,7 +112,7 @@ To verify whiffler detection accuracy, use known-tech sites from awwwards catego
 
 All awwwards tech lists combined into one cross-referenced dataset:
 
-`/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled_master.json`
+`$HOME/Documents/Code/Minimal Gallery Parser/awwards_labeled_master.json`
 
 Contains:
 - **4,666 total labeled domains** across 7 tech categories (GSAP, anime-js, elementor, motion, rellax.js, threejs, tween-js)
@@ -120,7 +120,7 @@ Contains:
 - Per-domain: `domain`, `techs` (array of known techs), `tech_count`
 - Sorted by tech_count descending (multi-tech first)
 
-Also per-category files: `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/` (`*-clean.json`)
+Also per-category files: `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/` (`*-clean.json`)
 
 ### Multi-Tech Cross-Reference Technique
 

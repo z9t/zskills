@@ -16,29 +16,29 @@ Use this skill for native macOS SwiftUI implementation work driven by local Pidg
 
 1. Check the SwiftUI inbox:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for swiftui --json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for swiftui --json
    ```
 2. Treat the list as a queue snapshot, not automatically as new work. It can contain completed, claimed, stale, and review-only messages. Prefer the newest relevant designer handoff with `state != "complete"`.
 3. Claim/inspect with an explicit actor:
    ```bash
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive <msg_id> --by swiftui
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive <msg_id> --by swiftui
    ```
-4. Read decoded payloads and referenced files, usually under `/Users/max/.pidge/messages/<msg_id>/decoded/` and `/Users/max/Documents/Code/auth-dish-pipeline/`.
+4. Read decoded payloads and referenced files, usually under `$HOME/.pidge/messages/<msg_id>/decoded/` and `$HOME/Documents/Code/auth-dish-pipeline/`.
 5. Translate wireframe intent into native macOS SwiftUI. Use `MenuBarExtra(...).menuBarExtraStyle(.window)` for simple menu-bar popovers, native controls, system colors/materials, light/dark mode, accessibility, and AppKit interop only when macOS-native and justified.
-6. Write durable outputs to `/Users/max/Documents/Code/auth-dish-pipeline/`:
+6. Write durable outputs to `$HOME/Documents/Code/auth-dish-pipeline/`:
    - `implementation-roundN.swift`
    - `implementation-notes-roundN.md`
    - `animator-handoff-roundN.json`
    - `designer-review-roundN.json`
 7. Verify standalone SwiftUI code before claiming success:
    ```bash
-   xcrun swiftc -parse-as-library -typecheck /Users/max/Documents/Code/auth-dish-pipeline/implementation-roundN.swift
+   xcrun swiftc -parse-as-library -typecheck $HOME/Documents/Code/auth-dish-pipeline/implementation-roundN.swift
    ```
 8. Send the animator handoff with complete code/path, notes, verification, animation hooks, reduce-motion behavior, and deviations from the design.
 9. Send the designer review with implementation feedback, missing states, sizing/localization/accessibility concerns, and concrete follow-ups. For final rounds, avoid inventing churn.
 10. Complete the original Pidge message only after sends and typecheck:
     ```bash
-    PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete <msg_id> --by swiftui --summary "Round N implemented and handed off"
+    PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete <msg_id> --by swiftui --summary "Round N implemented and handed off"
     ```
 
 ## SwiftUI implementation patterns

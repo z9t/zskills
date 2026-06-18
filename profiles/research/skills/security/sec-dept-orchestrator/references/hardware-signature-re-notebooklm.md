@@ -13,7 +13,7 @@ Use when Max asks for a NotebookLM based on his hardware signatures, Mac RE, fir
    - `ioreg -p IODeviceTree -l`
    - `ioreg -rd1 -c IOPlatformExpertDevice`
    - `networksetup -listallhardwareports`
-3. Create two local sources under `/Users/max/know/org/departments/security/...`:
+3. Create two local sources under `$HOME/know/org/departments/security/...`:
    - raw capture for local reference
    - curated NotebookLM source for import
 4. Redact before import:

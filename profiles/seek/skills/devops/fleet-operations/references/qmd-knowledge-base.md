@@ -91,10 +91,10 @@ When the knowledge base lives on a remote machine, use rsync + a Hermes cron job
 # Manual sync (exclude large data dirs)
 rsync -avz --delete \
   --exclude='hdd_data_mine' --exclude='__pycache__' \
-  z9t-hub:~/know/ /Users/max/.local/share/z9t-know/
+  z9t-hub:~/know/ $HOME/.local/share/z9t-know/
 
 # Add as qmd collection
-qmd collection add /Users/max/.local/share/z9t-know --name z9t-know
+qmd collection add $HOME/.local/share/z9t-know --name z9t-know
 
 # Re-embed
 qmd embed
@@ -105,7 +105,7 @@ qmd embed
 ```yaml
 schedule: every 2 hours
 prompt: |
-  SSH to z9t-hub, rsync ~/know/ to /Users/max/.local/share/z9t-know/
+  SSH to z9t-hub, rsync ~/know/ to $HOME/.local/share/z9t-know/
   (exclude hdd_data_mine), then run qmd collection add and qmd embed.
 toolsets: [terminal, file]
 ```

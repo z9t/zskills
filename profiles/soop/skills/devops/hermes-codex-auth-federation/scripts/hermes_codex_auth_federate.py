@@ -22,7 +22,7 @@ def real_user_home() -> Path:
     parts = home.parts
     if ".hermes" in parts:
         idx = parts.index(".hermes")
-        # /Users/max/.hermes/profiles/runner/home -> /Users/max
+        # $HOME/.hermes/profiles/runner/home -> $HOME
         if idx >= 1:
             return Path(*parts[:idx])
     return home

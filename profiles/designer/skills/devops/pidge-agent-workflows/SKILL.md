@@ -10,32 +10,32 @@ metadata:
 
 # Pidge Agent Workflows
 
-Use this skill when a task mentions Pidge, `PIDGE_ROOT=/Users/max/.pidge`, `/Users/max/Documents/Code/pidge/pidge`, local agent handoffs, specialist handoff queues, or roles such as designer → swiftui → animator.
+Use this skill when a task mentions Pidge, `PIDGE_ROOT=$HOME/.pidge`, `$HOME/Documents/Code/pidge/pidge`, local agent handoffs, specialist handoff queues, or roles such as designer → swiftui → animator.
 
 ## Core workflow
 
 1. **List the inbox as JSON for the job role.**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge list --for <agent> --json
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge list --for <agent> --json
    ```
 2. **Select only actionable work.** Pidge `list` can include historical messages whose `state` is already `complete`. Pick the newest `state: "new"` message unless the job narrows sender/kind. If there is no new or job-relevant message, report no work and stop.
 3. **Claim/read with an explicit actor.**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge receive <msg_id> --by <agent>
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge receive <msg_id> --by <agent>
    ```
    Pitfall: some job prompts omit `--by`, but the current CLI requires it.
-4. **Inspect decoded payloads and referenced files.** After receive, Pidge prints decoded paths under `/Users/max/.pidge/messages/<msg_id>/decoded/` when applicable.
+4. **Inspect decoded payloads and referenced files.** After receive, Pidge prints decoded paths under `$HOME/.pidge/messages/<msg_id>/decoded/` when applicable.
 5. **Write durable artifacts before sending.** Use absolute paths under the relevant project/pipeline directory. Payloads should include code paths, notes paths, verification command/result, and any short downstream instructions.
 6. **Send required replies with absolute payload paths.**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge send \
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge send \
      --from <agent> --to <recipient> --kind <kind> \
      --summary "Short specific summary" \
      --payload /absolute/path/to/payload.json
    ```
 7. **Complete the source message with actor and summary.**
    ```sh
-   PIDGE_ROOT=/Users/max/.pidge /Users/max/Documents/Code/pidge/pidge complete <msg_id> \
+   PIDGE_ROOT=$HOME/.pidge $HOME/Documents/Code/pidge/pidge complete <msg_id> \
      --by <agent> \
      --summary "What was completed" \
      --payload /absolute/path/to/completion-or-handoff.json

@@ -55,7 +55,7 @@ security add-generic-password \
     -s "SERVICE_NAME" \
     -w "token-value" \
     -A -U \
-    /Users/max/Library/Keychains/login.keychain-db
+    $HOME/Library/Keychains/login.keychain-db
 ```
 
 ### Retrieving a token
@@ -74,7 +74,7 @@ security list-keychains
 Fix by setting login keychain as default:
 
 ```bash
-security default-keychain -s /Users/max/Library/Keychains/login.keychain-db
+security default-keychain -s $HOME/Library/Keychains/login.keychain-db
 security list-keychains -d user -s login.keychain
 ```
 

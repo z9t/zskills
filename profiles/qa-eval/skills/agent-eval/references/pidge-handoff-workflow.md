@@ -5,7 +5,7 @@ Use Pidge when agent-eval work needs to transfer reports, prompts, evidence inde
 ## Canonical identity
 
 - Pidge agent name for the evaluator profile: `agent-eval`
-- Default store: `/Users/max/.pidge`
+- Default store: `$HOME/.pidge`
 - Prefer `pidge` directly. Treat `agentbus` as legacy compatibility only.
 
 ## Start-of-run check

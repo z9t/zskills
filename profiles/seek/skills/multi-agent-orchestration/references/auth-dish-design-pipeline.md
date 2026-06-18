@@ -20,7 +20,7 @@ Created at `~/.hermes/agent_cards/`:
 ## Pipeline directory
 
 ```
-/Users/max/Documents/Code/auth-dish-pipeline/
+$HOME/Documents/Code/auth-dish-pipeline/
 ├── for-designer/       # Pidge messages go here (also global seed state)
 ├── for-swiftui/        # Wireframe handoffs
 ├── for-animator/       # SwiftUI implementation handoffs

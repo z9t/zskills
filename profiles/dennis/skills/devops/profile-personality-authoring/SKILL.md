@@ -185,7 +185,7 @@ thing that matches the idea" rather than pure visual production.
 
 ## Deliverable
 
-A SOUL.md file written to `/Users/max/.hermes/profiles/<profile-name>/SOUL.md`.
+A SOUL.md file written to `$HOME/.hermes/profiles/<profile-name>/SOUL.md`.
 The existing file (if any) is replaced — SOUL.md is the agent's identity, not
 an append-only log.
 

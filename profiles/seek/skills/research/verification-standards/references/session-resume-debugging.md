@@ -18,7 +18,7 @@ DO:
 
 The Hermes sandbox runs in a completely different environment:
 
-- Different `$HOME` — `~/.hermes/profiles/seek/home/` vs `/Users/max/`
+- Different `$HOME` — `~/.hermes/profiles/seek/home/` vs `$HOME/`
 - Different `state.db` — the sandbox may use a different DB file
 - Different `$PATH` — binaries may not be found
 - Different `.env` — credentials may not be accessible

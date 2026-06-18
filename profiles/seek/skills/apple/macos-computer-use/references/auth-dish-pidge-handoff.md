@@ -5,9 +5,9 @@ This file captures the exact sequence and lessons from the Round 9 handoff sessi
 ## Context
 - Profile: animator (runs as cron)
 - Task: Receive SwiftUI implementation from swiftui agent, review for animation opportunities (list transitions, popover, button feedback, status colors, loading shimmer, error shake, springs, matchedGeometry, prefersReducedMotion), polish code + write animation notes, send handoffs back to designer/swiftui, complete message.
-- Output dir: /Users/max/Documents/Code/auth-dish-pipeline/
-- Pidge root: /Users/max/.pidge
-- Binary: /Users/max/Documents/Code/pidge/pidge
+- Output dir: $HOME/Documents/Code/auth-dish-pipeline/
+- Pidge root: $HOME/.pidge
+- Binary: $HOME/Documents/Code/pidge/pidge
 
 ## Canonical Sequence (must execute fully)
 

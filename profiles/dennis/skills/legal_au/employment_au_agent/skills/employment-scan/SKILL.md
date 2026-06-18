@@ -375,9 +375,9 @@ can audit employment records and seek penalties for non-compliance.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
-- `/Users/max/Code/vibelaw/au/skills/employment_au/skills/worker-classification/SKILL.md` — contractor vs employee analysis
-- `/Users/max/Code/vibelaw/au/skills/employment_au/skills/hiring-review-au/SKILL.md` — full hiring compliance review
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/skills/employment_au/skills/worker-classification/SKILL.md` — contractor vs employee analysis
+- `$HOME/Code/vibelaw/au/skills/employment_au/skills/hiring-review-au/SKILL.md` — full hiring compliance review
 - Fair Work Act 2009 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009112/
 - Superannuation Guarantee (Administration) Act 1992: https://www.austlii.edu.au/au/legis/cth/consol_act/sgaa1992389/
 - Modern Slavery Act 2018 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/msa2018217/

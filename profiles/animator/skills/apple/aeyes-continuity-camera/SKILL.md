@@ -29,7 +29,7 @@ Do not use this as evidence that iPad camera hardware capture works. The script 
 ## Project Location
 
 ```sh
-cd /Users/max/Documents/Code/a-eyes_mk2/a-eyes
+cd $HOME/Documents/Code/a-eyes_mk2/a-eyes
 ```
 
 ## Check Cameras First
@@ -56,7 +56,7 @@ ipad_hardware_route: pushcut-shortcut-or-webcam-bridge
 ## Capture Command
 
 ```sh
-cd /Users/max/Documents/Code/a-eyes_mk2/a-eyes
+cd $HOME/Documents/Code/a-eyes_mk2/a-eyes
 
 node scripts/a-eyes-continuity-camera-capture.mjs \
   --json \
@@ -116,14 +116,14 @@ PY
 Device listing succeeded:
 
 ```sh
-cd /Users/max/Documents/Code/a-eyes_mk2/a-eyes
+cd $HOME/Documents/Code/a-eyes_mk2/a-eyes
 node scripts/a-eyes-continuity-camera-capture.mjs --list-devices --json
 ```
 
 Capture succeeded:
 
 ```sh
-cd /Users/max/Documents/Code/a-eyes_mk2/a-eyes
+cd $HOME/Documents/Code/a-eyes_mk2/a-eyes
 run_dir="../a-eyes-runs/continuity-camera-$(date -u +%Y%m%d-%H%M%S)"
 node scripts/a-eyes-continuity-camera-capture.mjs \
   --json \
@@ -134,13 +134,13 @@ node scripts/a-eyes-continuity-camera-capture.mjs \
 Verified fresh output from 2026-05-31:
 
 ```text
-/Users/max/Documents/Code/a-eyes_mk2/a-eyes-runs/continuity-camera-20260531-034923/captures/phone.jpg
+$HOME/Documents/Code/a-eyes_mk2/a-eyes-runs/continuity-camera-20260531-034923/captures/phone.jpg
 ```
 
 Verified prior QA output:
 
 ```text
-/Users/max/Documents/Code/a-eyes_mk2/a-eyes-runs/qa-continuity-camera-20260531-125417/captures/phone.jpg
+$HOME/Documents/Code/a-eyes_mk2/a-eyes-runs/qa-continuity-camera-20260531-125417/captures/phone.jpg
 ```
 
 Both are real JPEG captures. The fresh run produced a 1920x1080 JPEG and a manifest.
@@ -185,7 +185,7 @@ For hardware LED validation, a single still image can verify that the controller
 When Max says `a-eyes mk2`, or asks about moving content, animations, keyframes, long exposure, composition timing, flashing LEDs, or animated UI proof, do **not** rely only on the Continuity Camera still workflow. Use the a-eyes Mk2/Mk3 preview runner where possible:
 
 ```sh
-cd /Users/max/Documents/Code/a-eyes_mk2/a-eyes
+cd $HOME/Documents/Code/a-eyes_mk2/a-eyes
 A_EYES_BROWSER_CHANNEL=chrome node scripts/aeyes-preview.mjs <file-or-url> \
   --run-id <safe-run-id> \
   --duration-ms 2200 \
@@ -200,10 +200,10 @@ Successful validation from 2026-05-31:
 
 ```text
 Target:
-/Users/max/Documents/Code/a-eyes_mk2/sketches/ipad-game-state-ladder/01-arcade-ladder/index.html
+$HOME/Documents/Code/a-eyes_mk2/sketches/ipad-game-state-ladder/01-arcade-ladder/index.html
 
 Run:
-/Users/max/Documents/Code/a-eyes_mk2/a-eyes-runs/mk3-preview/swarmdeck-animation-capability-smoke
+$HOME/Documents/Code/a-eyes_mk2/a-eyes-runs/mk3-preview/swarmdeck-animation-capability-smoke
 
 Output:
 keyframe_count: 2

@@ -16,7 +16,7 @@ Resolution strategies (handled by soop):
 
 IMPORTANT: When invoked from a cron job, always set these env vars to avoid
 profile HOME isolation:
-  HOME=/Users/max HERMES_KANBAN_DB=/Users/max/.hermes/kanban.db
+  HOME=$HOME HERMES_KANBAN_DB=$HOME/.hermes/kanban.db
 """
 
 import json
@@ -45,8 +45,8 @@ def get_db_path() -> str:
     # 3. Profile-specific fallbacks (when HOME is overridden by profile)
     paths = [
         os.path.expanduser("~/.hermes/kanban.db"),
-        "/Users/max/.hermes/kanban/boards/soop/kanban.db",
-        "/Users/max/.hermes/kanban.db",
+        "$HOME/.hermes/kanban/boards/soop/kanban.db",
+        "$HOME/.hermes/kanban.db",
     ]
     for p in paths:
         if os.path.exists(p):

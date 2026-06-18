@@ -24,10 +24,10 @@ hermes gateway status
 
 ## Pidge Root Sandbox
 
-Hermes terminal resolves `~` to the profile home (`~/.hermes/profiles/<name>/home/`), not the macOS user home. The system Pidge root is at `/Users/max/.pidge`. Always pass `PIDGE_ROOT` explicitly:
+Hermes terminal resolves `~` to the profile home (`~/.hermes/profiles/<name>/home/`), not the macOS user home. The system Pidge root is at `$HOME/.pidge`. Always pass `PIDGE_ROOT` explicitly:
 
 ```bash
-PIDGE_ROOT=/Users/max/.pidge pidge list --for agent --json
+PIDGE_ROOT=$HOME/.pidge pidge list --for agent --json
 ```
 
 Not:

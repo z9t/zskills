@@ -26,7 +26,7 @@ would flag — before launch, not after an enforcement notice.
 
 Before reviewing, read:
 
-1. `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md` →
+1. `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md` →
    Competition and Consumer Act 2010, ACL, Privacy Act, Spam Act, eSafety
 2. The practice profile at `~/.claude/plugins/config/legal_au/product/CLAUDE.md`
    → `## Risk appetite`, `## Consumer-facing posture`, `## Marketing tolerance`
@@ -244,7 +244,7 @@ and internet law. Brief your solicitor before launch.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 - Competition and Consumer Act 2010 (Cth), Schedule 2 (ACL)
 - Privacy Act 1988 (Cth)
 - Spam Act 2003 (Cth)

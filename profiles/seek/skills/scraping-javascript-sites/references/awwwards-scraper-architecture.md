@@ -71,7 +71,7 @@ Live DB on z9t-hub: `~/know/fleet/data/site_eval.db`
 
 ```bash
 # Local (with Mullvad on)
-cd /Users/max/Documents/Code/200ok
+cd $HOME/Documents/Code/200ok
 uv run --extra browser python3 -c "
 import asyncio
 from ok200.awwwards import run_all

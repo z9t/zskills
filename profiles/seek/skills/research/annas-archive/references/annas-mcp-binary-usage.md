@@ -9,7 +9,7 @@
 Config lives at `~/.hermes/skills/annas-archive/.env`:
 ```
 ANNAS_SECRET_KEY=9JDUT7...
-ANNAS_DOWNLOAD_PATH=/Users/max/Know/Books
+ANNAS_DOWNLOAD_PATH=$HOME/Know/Books
 ANNAS_BASE_URL=annas-archive.gl
 ```
 

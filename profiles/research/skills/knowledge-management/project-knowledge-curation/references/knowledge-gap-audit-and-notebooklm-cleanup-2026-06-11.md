@@ -7,14 +7,14 @@ Use this reference when curating Max's scientific-paper/book library against act
 Check all three layers before claiming a gap:
 
 1. Filesystem inventory
-   - Papers: `/Users/max/know/max_knowall/AI_Research/Papers/`
-   - Paper drops: `/Users/max/know/max_knowall/AI_Research/Papers/00_Workflow/Inbox/Hermes_Drops/`
-   - Books: `/Users/max/know/Books/` and `/Users/max/Know/Books/`
+   - Papers: `$HOME/know/max_knowall/AI_Research/Papers/`
+   - Paper drops: `$HOME/know/max_knowall/AI_Research/Papers/00_Workflow/Inbox/Hermes_Drops/`
+   - Books: `$HOME/know/Books/` and `$HOME/Know/Books/`
 2. QMD / semantic index
    - Query `org-subject-notebooks`, `org`, `z9t-know`, and any configured paper/source collections.
    - On this Mac, prefer `qmd query ... --no-gpu --no-rerank` for stable retrieval.
 3. NotebookLM/source-pack layer
-   - Inspect subject notebooks and local packs under `/Users/max/know/org-subject-notebooks/`.
+   - Inspect subject notebooks and local packs under `$HOME/know/org-subject-notebooks/`.
 4. Session/discussion mining
    - Treat mined session files as clues, not authoritative source matter. Verify against project docs and library holdings.
 5. External discovery
@@ -24,8 +24,8 @@ Check all three layers before claiming a gap:
 
 Create both:
 
-- `/Users/max/know/org/knowledge-gap-audit-YYYYMMDD.md` — human-readable conclusions and candidate fills.
-- `/Users/max/know/org/knowledge-gap-audit-YYYYMMDD.json` — machine-readable counts, paths, keyword hits, examples.
+- `$HOME/know/org/knowledge-gap-audit-YYYYMMDD.md` — human-readable conclusions and candidate fills.
+- `$HOME/know/org/knowledge-gap-audit-YYYYMMDD.json` — machine-readable counts, paths, keyword hits, examples.
 
 Recommended sections:
 
@@ -42,7 +42,7 @@ Recommended sections:
 If a batch operation creates many empty notebooks by mistake:
 
 1. List notebooks and identify only the intended deletion class.
-2. Save a manifest before deletion, e.g. `/Users/max/know/org-profile-notebooks/deleted-empty-profile-notebooks-manifest-YYYYMMDD.json`.
+2. Save a manifest before deletion, e.g. `$HOME/know/org-profile-notebooks/deleted-empty-profile-notebooks-manifest-YYYYMMDD.json`.
 3. Delete only notebooks matching all filters, e.g. title starts with `Profile -` or `Profile:` AND `source_count == 0`.
 4. Never delete non-empty notebooks or ambiguous empty notebooks without explicit user approval.
 5. Verify final count and that the targeted class is gone.

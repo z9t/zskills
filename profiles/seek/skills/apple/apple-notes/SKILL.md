@@ -221,7 +221,7 @@ remindctl add Seek "Title" "Body" --due "2026-05-24 22:47"
 z9t-hub profiles can add reminders to this Mac via passwordless SSH:
 
 1. Script at `~/.local/bin/add-reminder` on z9t-hub SSHes to `max@10.0.0.28`
-2. Runs `/Users/max/.hermes/scripts/add-reminder.py` on this Mac
+2. Runs `$HOME/.hermes/scripts/add-reminder.py` on this Mac
 3. Due date auto-set to 5 minutes from creation (pops up on screen)
 
 ```bash

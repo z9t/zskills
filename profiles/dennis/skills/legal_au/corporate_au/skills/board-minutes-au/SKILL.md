@@ -45,7 +45,7 @@ requirements under Chapter 2E (related party transactions) and s195
 
 Before drafting or reviewing minutes, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act
+1. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act
    overview, director's duties, key cases
 2. The practice profile at `~/.claude/plugins/config/legal_au/corporate/CLAUDE.md`
    → `## Playbook` → `Board minutes positions`

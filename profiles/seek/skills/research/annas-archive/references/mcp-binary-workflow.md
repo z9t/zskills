@@ -9,7 +9,7 @@ The binary requires a `.env` file in its **own directory** (not the profile's .e
 ```
 ~/.hermes/skills/annas-archive/.env:
   ANNAS_SECRET_KEY=***
-  ANNAS_DOWNLOAD_PATH=/Users/max/Know/Books
+  ANNAS_DOWNLOAD_PATH=$HOME/Know/Books
   ANNAS_BASE_URL=annas-archive.gl
 ```
 

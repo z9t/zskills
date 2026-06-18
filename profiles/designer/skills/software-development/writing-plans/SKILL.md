@@ -171,7 +171,7 @@ read_file("src/app.py")
 Decide:
 - Architecture pattern
 - File organization
-- Dependencies needed: Prefer local projects (e.g., /Users/max/Documents/Code/whiffler for tech scans like WordPress detection) before external libs like Wappalyzer; port code using read_file/search_files on the local repo to adapt functions.
+- Dependencies needed: Prefer local projects (e.g., $HOME/Documents/Code/whiffler for tech scans like WordPress detection) before external libs like Wappalyzer; port code using read_file/search_files on the local repo to adapt functions.
 - Testing strategy
 
 ### Step 4: Write Tasks

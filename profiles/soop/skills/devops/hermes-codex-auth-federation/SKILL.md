@@ -49,8 +49,8 @@ Run from the skill directory or pass the full script path.
 After Max validates `soop` on the local Mac:
 
 ```bash
-/Users/max/.hermes/hermes-agent/venv/bin/python scripts/hermes_codex_auth_federate.py --source-profile soop
-/Users/max/.hermes/hermes-agent/venv/bin/python scripts/hermes_codex_auth_federate.py --source-profile soop --apply
+$HOME/.hermes/hermes-agent/venv/bin/python scripts/hermes_codex_auth_federate.py --source-profile soop
+$HOME/.hermes/hermes-agent/venv/bin/python scripts/hermes_codex_auth_federate.py --source-profile soop --apply
 ```
 
 This updates every local profile that already has or uses Codex. Use `--profiles name1 name2` only when deliberately limiting scope.
@@ -60,8 +60,8 @@ This updates every local profile that already has or uses Codex. Use `--profiles
 After Max validates one source profile on each machine, run one local command to update both machines. This does not copy tokens between machines; it federates local profiles from local `soop` and Z profiles from Z `zsoop`.
 
 ```bash
-/Users/max/.hermes/hermes-agent/venv/bin/python scripts/hermes_codex_auth_federate.py --source-profile soop --also-z --z-source-profile zsoop
-/Users/max/.hermes/hermes-agent/venv/bin/python scripts/hermes_codex_auth_federate.py --source-profile soop --also-z --z-source-profile zsoop --apply
+$HOME/.hermes/hermes-agent/venv/bin/python scripts/hermes_codex_auth_federate.py --source-profile soop --also-z --z-source-profile zsoop
+$HOME/.hermes/hermes-agent/venv/bin/python scripts/hermes_codex_auth_federate.py --source-profile soop --also-z --z-source-profile zsoop --apply
 ```
 
 If Z has not yet validated `zsoop` but another Z profile is validated, use that as `--z-source-profile` temporarily, e.g. `noel-knowall`.

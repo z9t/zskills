@@ -38,7 +38,7 @@ methods for companies. State stamp duty may apply to certain executed documents.
 
 Before drafting or reviewing a circulating resolution, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act
+1. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — Corps Act
    overview, execution, PPSA
 2. The practice profile at `~/.claude/plugins/config/legal_au/corporate/CLAUDE.md`
    → `## Playbook` → `Circulating resolutions positions`

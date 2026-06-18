@@ -36,7 +36,7 @@ they were filed, what they're about, and whether they're open or closed.
 
 ## Primary Tool: comcourts-search
 
-The generic utility at `/Users/max/Documents/Code/utilities/scripts/comcourts-search`
+The generic utility at `$HOME/Documents/Code/utilities/scripts/comcourts-search`
 queries the Commonwealth Courts Portal and returns structured JSON.
 
 ### Basic Searches
@@ -181,5 +181,5 @@ Report this honestly — don't fabricate a judgment summary.
 
 - Commonwealth Courts Portal: https://www.comcourts.gov.au/public/esearch
 - AustLII (judgments): https://www.austlii.edu.au
-- Utility: `/Users/max/Documents/Code/utilities/scripts/comcourts-search`
-- Helper doc: `/Users/max/Documents/Code/utilities/docs/comcourts-search-helper.md`
+- Utility: `$HOME/Documents/Code/utilities/scripts/comcourts-search`
+- Helper doc: `$HOME/Documents/Code/utilities/docs/comcourts-search-helper.md`

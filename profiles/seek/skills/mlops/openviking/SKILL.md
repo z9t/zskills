@@ -91,7 +91,7 @@ The Codex OpenViking memory plugin auto-captures and recalls conversation contex
 Key footguns:
 - Root API key requires `X-OpenViking-Account` + `X-OpenViking-User` headers
 - `ovcli.conf` at `~/.openviking/ovcli.conf` must have `url`, `api_key`, `account`, `user`, `agent_id` fields
-- Within Hermes, `homedir()` resolves to profile home — use absolute path or `HOME=/Users/max`
+- Within Hermes, `homedir()` resolves to profile home — use absolute path or `HOME=$HOME`
 
 ## API key types and header requirements
 

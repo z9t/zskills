@@ -24,7 +24,7 @@
 ### 4. FTS5 session search returns nothing
 **Symptom:** `session_search` tool or FTS5 queries return 0 results even when content exists.
 **Root cause:** The search tool reads from the sandbox's state.db path, not the real one. FTS5 index is intact — the tool is pointing at the wrong DB.
-**Fix:** Direct FTS5 queries via SQLite on the real DB path work: `sqlite3 /Users/max/.hermes/state.db "SELECT ... FROM messages_fts WHERE messages_fts MATCH 'keyword';"`
+**Fix:** Direct FTS5 queries via SQLite on the real DB path work: `sqlite3 $HOME/.hermes/state.db "SELECT ... FROM messages_fts WHERE messages_fts MATCH 'keyword';"`
 
 ### 5. Kanban worker sessions polluting `sessions list`
 **Symptom:** `hermes sessions list` is flooded with "work kanban task t_*" entries.
@@ -37,9 +37,9 @@ When sessions fragment across profile DBs, query all of them:
 ```python
 import sqlite3, os, datetime
 dbs = [
-    "/Users/max/.hermes/state.db",
-    "/Users/max/.hermes/profiles/seek/state.db",
-    "/Users/max/.hermes/profiles/builder/state.db",
+    "$HOME/.hermes/state.db",
+    "$HOME/.hermes/profiles/seek/state.db",
+    "$HOME/.hermes/profiles/builder/state.db",
     # ... all profiles
 ]
 query = "whiffler"  # your search term

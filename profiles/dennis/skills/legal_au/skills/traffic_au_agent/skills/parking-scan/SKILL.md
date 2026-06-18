@@ -175,4 +175,4 @@ If it's a real council/government fine:
 
 - Human-facing: `parking-fines-au`
 - Paciocco v ANZ [2016] HCA 28 (penalty doctrine): https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2016/28.html
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

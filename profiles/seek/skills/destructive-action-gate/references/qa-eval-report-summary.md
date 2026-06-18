@@ -1,6 +1,6 @@
 # Builder Profile Deletion — QA-Eval Report
 
-Full report: `/Users/max/.hermes/eval-reports/deletion-incident-20260530.md`
+Full report: `$HOME/.hermes/eval-reports/deletion-incident-20260530.md`
 
 ## Summary
 

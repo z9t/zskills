@@ -42,9 +42,9 @@ authority, not UK authority, unless the latter has been adopted in Australia.
 
 Before using this study guide, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
+1. `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
    legal system overview, court abbreviations, terminology
-2. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — contract
+2. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — contract
    law, ACL, key cases in commercial context
 3. The AGLC4 (Australian Guide to Legal Citation, 4th edition):
    https://law.unimelb.edu.au/mulr/aglc

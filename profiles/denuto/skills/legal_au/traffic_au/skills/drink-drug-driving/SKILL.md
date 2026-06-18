@@ -224,4 +224,4 @@ remains the law.
   - VIC: VicRoads
   - QLD: Department of Transport and Main Roads
   - etc.
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

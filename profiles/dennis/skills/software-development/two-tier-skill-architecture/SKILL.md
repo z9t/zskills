@@ -151,7 +151,7 @@ communicates "this is an operational scanner, not reference material."
 - **Modular prompt library:** See `references/modular-prompt-library.md` for the pattern of
   composing prompts from base + task + domain snippets rather than monolithic
   hard-coded prompts. Distilled from 650+ prompts. Canonical library at
-  `/Users/max/Code/skillmd/prompts/` with composed profiles in `composed/`.
+  `$HOME/Code/skillmd/prompts/` with composed profiles in `composed/`.
 - **Profile configuration:** See `references/profile-configuration.md` for the SOUL vs memory
   separation pattern — philosophy/personality in SOUL, project locations in shared memory.
 

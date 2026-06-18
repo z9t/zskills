@@ -2,10 +2,10 @@
 """Regenerate all profile skins, iTerm configs, and SOUL.md from the master profile map."""
 import json, os, shutil
 
-PROFILE_MAP = "/Users/max/.hermes/profiles/seek/skills/hermes-profile-skinning/profile-theming-system/references/profile-map.json"
-SKINS_DIR = "/Users/max/.hermes/skins"
-ITERM_DIR = "/Users/max/Library/Application Support/iTerm2/DynamicProfiles"
-PROFILES_DIR = "/Users/max/.hermes/profiles"
+PROFILE_MAP = "$HOME/.hermes/profiles/seek/skills/hermes-profile-skinning/profile-theming-system/references/profile-map.json"
+SKINS_DIR = "$HOME/.hermes/skins"
+ITERM_DIR = "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+PROFILES_DIR = "$HOME/.hermes/profiles"
 
 SPINNER_VERBS = {
     "Sherlock Holmes": ["deducing", "observing", "analyzing", "noticing", "connecting", "elementary"],

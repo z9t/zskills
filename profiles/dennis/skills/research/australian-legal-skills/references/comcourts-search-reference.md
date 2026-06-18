@@ -2,7 +2,7 @@
 
 ## Utility
 
-`/Users/max/Code/vibelaw/scripts/comcourts-search`
+`$HOME/Code/vibelaw/scripts/comcourts-search`
 
 Searches the Commonwealth Courts Portal (comcourts.gov.au) for federal court
 filing records. Returns structured JSON. No API key required.

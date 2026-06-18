@@ -217,7 +217,7 @@ Under the 2021 reforms, the plaintiff must show "serious harm" to reputation.
 
 - Human-facing skill: `defamation-publishing-au`
 - Defamation Act 2005 (NSW) — model for uniform laws
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 
 ## Key Cases (AustLII)
 

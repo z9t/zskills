@@ -30,9 +30,9 @@ for** detailed product feature risk assessment.
 
 Before reviewing, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL provisions, key cases,
+1. `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md` — ACL provisions, key cases,
    enforcement framework, ACCC priorities
-2. `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — competition law,
+2. `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md` — competition law,
    contract principles, key case law
 
 ## The Triage Framework
@@ -217,8 +217,8 @@ Brief your solicitor for matters involving significant risk.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/CONSUMER_LAW.md`
-- `/Users/max/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md`
+- `$HOME/Code/vibelaw/au/reference/CONSUMER_LAW.md`
+- `$HOME/Code/vibelaw/au/reference/BUSINESS_COMMERCIAL.md`
 - Competition and Consumer Act 2010 (Cth), Schedule 2 (ACL)
 - ACCC enforcement priorities: https://www.accc.gov.au
 - *ACCC v TPG Internet* [2013] HCA 54: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/54.html

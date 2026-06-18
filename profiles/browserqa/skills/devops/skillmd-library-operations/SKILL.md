@@ -25,7 +25,7 @@ Use when:
 
 - The user says “push the skills to the md server”, “sync these skills to SkillMD”, or provides paths under `~/.hermes/profiles/<profile>/skills/` for publication.
 - A SkillMD skill exists locally but does not show up in the server catalogue.
-- You need to update `/Users/max/Code/skillmd/library/skills/` and deploy it to z9t-hub.
+- You need to update `$HOME/Code/skillmd/library/skills/` and deploy it to z9t-hub.
 - You need to preserve supporting files such as `references/`, `templates/`, or `scripts/` along with `SKILL.md`.
 
 Do not use for:
@@ -39,13 +39,13 @@ Do not use for:
 Local SkillMD repo:
 
 ```text
-/Users/max/Code/skillmd
+$HOME/Code/skillmd
 ```
 
 Local SkillMD library:
 
 ```text
-/Users/max/Code/skillmd/library/skills/<skill-name>/
+$HOME/Code/skillmd/library/skills/<skill-name>/
 ```
 
 Remote md server library on z9t-hub:
@@ -57,7 +57,7 @@ Remote md server library on z9t-hub:
 Deployment script:
 
 ```text
-/Users/max/Code/skillmd/scripts/deploy.sh
+$HOME/Code/skillmd/scripts/deploy.sh
 ```
 
 ## Important Contract: `manifest.yaml` Is Required
@@ -115,7 +115,7 @@ files:
 
 ## Validation and Deploy Commands
 
-From `/Users/max/Code/skillmd`:
+From `$HOME/Code/skillmd`:
 
 ```sh
 bin/skillmd-health --quiet

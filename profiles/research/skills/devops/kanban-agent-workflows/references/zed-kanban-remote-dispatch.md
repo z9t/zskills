@@ -28,7 +28,7 @@ Example:
 
 ```sh
 ssh Z 'mkdir -p /home/z9t-hub/know/AI_Research/Benchmarks/Terminal-Bench'
-rsync -av /Users/max/know/.../artifact.md Z:/home/z9t-hub/know/AI_Research/Benchmarks/Terminal-Bench/
+rsync -av $HOME/know/.../artifact.md Z:/home/z9t-hub/know/AI_Research/Benchmarks/Terminal-Bench/
 ```
 
 3. Create the Kanban card on Zed, not locally:

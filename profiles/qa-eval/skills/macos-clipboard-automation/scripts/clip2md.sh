@@ -7,4 +7,4 @@
 #   clip2md.sh        # silent — clipboard is updated in-place
 #   clip2md.sh --stdout  # pipe to another tool instead
 
-/Users/max/scripts/clip2md.py "$@" 2>/dev/null
+$HOME/scripts/clip2md.py "$@" 2>/dev/null

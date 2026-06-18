@@ -40,7 +40,7 @@ foundational.
 
 Before preparing any brief or pleading, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md` — court
+1. `$HOME/Code/vibelaw/au/reference/LITIGATION_DISPUTES.md` — court
    hierarchy, costs, limitation periods, pleadings, key cases
 2. The applicable court rules:
    - Federal Court Rules 2011 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_reg/fcr2011218/

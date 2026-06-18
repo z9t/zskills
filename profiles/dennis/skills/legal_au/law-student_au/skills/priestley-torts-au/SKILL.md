@@ -47,9 +47,9 @@ replaced common law claims for workplace injuries).
 
 Before using this study guide, read:
 
-1. `/Users/max/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
+1. `$HOME/Code/vibelaw/au/reference/AUSTRALIAN_LEGAL_REFERENCE.md` —
    legal system overview, court abbreviations, terminology
-2. `/Users/max/Code/vibelaw/au/reference/COURT_HIERARCHY.md` — to understand
+2. `$HOME/Code/vibelaw/au/reference/COURT_HIERARCHY.md` — to understand
    appellate pathways and which decisions are binding
 3. The relevant state *Civil Liability Act*:
    - NSW: *Civil Liability Act 2002* (NSW):

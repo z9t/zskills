@@ -16,7 +16,7 @@ If the user switched profiles (e.g., from `seek` to `builder`), the session list
 
 ## Session Search Tool
 
-Built `hermes-session-search` at `/Users/max/.local/bin/hermes-session-search` — a Python script that searches across ALL profile state.dbs simultaneously and reports which profile each match was found in. Supports FTS5 queries.
+Built `hermes-session-search` at `$HOME/.local/bin/hermes-session-search` — a Python script that searches across ALL profile state.dbs simultaneously and reports which profile each match was found in. Supports FTS5 queries.
 
 ## Pattern
 

@@ -37,7 +37,7 @@ Many CLI tools (nlm, gcloud, mmx) store OAuth tokens and cookies under `~/.confi
 **Fix:** Copy credentials from real home to sandbox home:
 
 ```bash
-cp -r /Users/max/.notebooklm-mcp-cli/ ~/.notebooklm-mcp-cli/
+cp -r $HOME/.notebooklm-mcp-cli/ ~/.notebooklm-mcp-cli/
 ```
 
 Then verify: `nlm login --check` should show the authenticated account.

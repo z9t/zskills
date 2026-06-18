@@ -10,10 +10,10 @@ Produce an ecosystem map, not a flat directory listing. Group projects into role
 
 Scan the named roots only. Common roots in Max's setup include:
 
-- `/Users/max/Documents/Code`
-- `/Users/max/Documents/projects`
-- `/Users/max/Documents/Code/utilities`
-- `/Users/max/know/max_knowall/AI_Research/Papers`
+- `$HOME/Documents/Code`
+- `$HOME/Documents/projects`
+- `$HOME/Documents/Code/utilities`
+- `$HOME/know/max_knowall/AI_Research/Papers`
 
 Treat these as project-shaped signals:
 

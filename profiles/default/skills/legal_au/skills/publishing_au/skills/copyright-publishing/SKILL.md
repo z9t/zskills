@@ -169,7 +169,7 @@ Quick reference — the full version is in `protecting-content-au`:
 - Copyright Act 1968 (Cth): http://www.austlii.edu.au/au/legis/cth/consol_act/ca1968133/
 - Australian Copyright Council: https://www.copyright.org.au
 - APRA/AMCOS (music licensing): https://www.apraamcos.com.au
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
 
 ## Key Cases (AustLII)
 

@@ -6,7 +6,7 @@ When a site appears on multiple awwwards technology lists (e.g., both the GSAP l
 
 ## Dataset
 
-**7 tech lists** in `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/`:
+**7 tech lists** in `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/`:
 - GSAP (4,104 domains), anime-js (78), elementor (226), motion (161), rellax-js (17), threejs (127), tween-js (195)
 - Total unique domains: 4,666
 - Multi-tech sites: 222 (appear on 2+ lists)
@@ -50,7 +50,7 @@ Sites bridging GSAP + anime-js:
 - `aebeleinteriors.com` — GSAP + anime-js
 - `aboutluca` — GSAP + anime-js
 
-Full list in `/Users/max/Documents/Code/Minimal Gallery Parser/awwards_labeled_master.json`.
+Full list in `$HOME/Documents/Code/Minimal Gallery Parser/awwards_labeled_master.json`.
 
 ## Caveats
 

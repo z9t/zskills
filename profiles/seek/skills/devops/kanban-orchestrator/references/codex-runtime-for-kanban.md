@@ -63,4 +63,4 @@ can write to the board without `:danger-no-sandbox`.
 ## Reference
 
 Full docs: `website/docs/user-guide/features/codex-app-server-runtime.md`
-Local copy: `/Users/max/know/max_knowall/Hermes reference/hermes-agent/website/docs/user-guide/features/codex-app-server-runtime.md`
+Local copy: `$HOME/know/max_knowall/Hermes reference/hermes-agent/website/docs/user-guide/features/codex-app-server-runtime.md`

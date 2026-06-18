@@ -23,7 +23,7 @@ Prefer video for motion critique, then still bursts as a fallback or secondary p
 For SwarmDeck/APC arrow animations, use:
 
 ```sh
-cd /Users/max/Documents/Code/swarm-suite
+cd $HOME/Documents/Code/swarm-suite
 python3 scripts/aeyes_video_motion_keyframes.py --direction right --style arcade --dwell-ms 130 --fps 12
 ```
 

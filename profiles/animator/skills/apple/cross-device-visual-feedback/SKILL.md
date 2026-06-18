@@ -10,7 +10,7 @@ Use this when Max wants a Hermes/macOS session to request a photo or screenshot 
 ## Preferred architecture
 
 1. Keep the agent side file-based and deterministic.
-   - A Mac receiver saves images to a stable folder such as `/Users/max/Pictures/hermes-ipad-captures/`.
+   - A Mac receiver saves images to a stable folder such as `$HOME/Pictures/hermes-ipad-captures/`.
    - Maintain a `latest.jpg` symlink/copy plus optional `latest.json` sidecar.
    - Hermes analyses the saved local file path with vision tools after the file exists.
 2. Use the iOS device as the camera worker.

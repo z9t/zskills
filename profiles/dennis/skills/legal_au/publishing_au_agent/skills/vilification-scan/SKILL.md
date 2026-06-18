@@ -210,4 +210,4 @@ in doubt, flag 🟠 and recommend review.
 - Racial Discrimination Act 1975 (Cth), ss18C, 18D: http://www.austlii.edu.au/au/legis/cth/consol_act/rda1975202/
 - Eatock v Bolt [2011] FCA 1103: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FCA/2011/1103.html
 - Toben v Jones [2003] FCAFC 137: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FCAFC/2003/137.html
-- `/Users/max/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`
+- `$HOME/Code/vibelaw/reference/AUSTRALIAN_LEGAL_REFERENCE.md`

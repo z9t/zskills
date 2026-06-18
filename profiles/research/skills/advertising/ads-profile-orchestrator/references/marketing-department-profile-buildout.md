@@ -6,8 +6,8 @@ Use this reference when Marketing is being expanded from a broad `marketing`/`so
 
 Do not jump straight from a department README to creating every specialist profile. Marketing profiles touch live spend, attribution claims, ad platform credentials, customer data, SEO/GEO claims, creative systems, and cross-department handoffs. The safe/capable sequence is staged:
 
-1. Verify current local Hermes profiles under `/Users/max/.hermes/profiles`.
-2. Compare actual local profiles with planned department specs under `/Users/max/org/departments/marketing`.
+1. Verify current local Hermes profiles under `$HOME/.hermes/profiles`.
+2. Compare actual local profiles with planned department specs under `$HOME/org/departments/marketing`.
 3. Build an alignment pack before profile creation.
 4. Include review packets for Eval, Marketing, Dev, Design, Knowledge, Security/macsec, and Ops/SOOP.
 5. Only after alignment/review, create or update specialist profiles.
@@ -41,7 +41,7 @@ The alignment pack should include:
 - next-phase profile creation prompt draft
 - safety checklist for profile creation
 
-Place durable outputs in `/Users/max/know/org/departments/marketing/...`, not the root hallway.
+Place durable outputs in `$HOME/know/org/departments/marketing/...`, not the root hallway.
 
 ## Review ownership
 
@@ -60,9 +60,9 @@ Safe card shape:
 
 - assignee: `soop-marketing`
 - no forced skills unless availability is verified
-- workspace: usually `dir:/Users/max`
+- workspace: usually `dir:$HOME`
 - body points to the alignment prompt/context pack
-- deliverable path under `/Users/max/know/org/departments/marketing/profile-alignment/`
+- deliverable path under `$HOME/know/org/departments/marketing/profile-alignment/`
 - explicit non-goals: do not create profiles yet, do not mutate live ad accounts, do not patch live skins, do not copy secrets
 
 ## Pitfalls
@@ -71,4 +71,4 @@ Safe card shape:
 - Creating all specialist profiles before role boundaries and skill loadouts are aligned.
 - Letting Marketing self-approve measurement/claims; Eval remains independent.
 - Adding boilerplate security drag to unrelated Marketing work, while forgetting the genuinely necessary macsec review for credentials, consent, live account mutation, and sensitive targeting.
-- Dumping alignment artifacts into `/Users/max/know` root instead of a categorized Marketing folder.
+- Dumping alignment artifacts into `$HOME/know` root instead of a categorized Marketing folder.

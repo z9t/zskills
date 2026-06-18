@@ -54,11 +54,11 @@ Sci-Hub URL pattern: `https://sci-hub.usualwant.com/{doi}`
 ```python
 import subprocess, os
 
-DEST = "/Users/max/Papers/Inbox/Hermes_Drops"
+DEST = "$HOME/Papers/Inbox/Hermes_Drops"
 os.makedirs(DEST, exist_ok=True)
 
 r = subprocess.run(
-    ["python3", "/Users/max/.hermes/skills/research/sci-papers/scripts/search_sci.py",
+    ["python3", "$HOME/.hermes/skills/research/sci-papers/scripts/search_sci.py",
      "--id", "2310.05736", "--download"],
     capture_output=True, text=True, timeout=90,
     cwd=DEST   # <— this is what actually controls where the file lands
@@ -313,7 +313,7 @@ Some seminal paper IDs are commonly misremembered. Use these verified IDs:
 
 For curated topic libraries (e.g., "AI Agentic Systems"):
 
-**Delivery and placement for Max's `/Users/max/know` library.** Default paper downloads/reports should land in the visible paper inbox: `/Users/max/know/max_knowall/AI_Research/Papers/00_Workflow/Inbox/Hermes_Drops/`. If the user says or voice-spells “K-N-O-W”, “know”, or “no folder” in a knowledge-library context, interpret it as the canonical lowercase `/Users/max/know` root, not a literal `/max/K-N-O-W`, `/Users/max/K-N-O-W`, or `/Users/max/know/K-N-O-W` folder. When asked to put a paper/report “in know”, do not dump files at the root hallway: inspect/think about the library and create/use a relevant subject folder, keeping the PDF, report, and input/abstract artifacts together. Preserve the inbox copy when the task is also a paper drop, but categorize any requested `/Users/max/know` copy into a subject folder such as `/Users/max/know/AI_Research/Agent_Benchmarks/<topic>/`.
+**Delivery and placement for Max's `$HOME/know` library.** Default paper downloads/reports should land in the visible paper inbox: `$HOME/know/max_knowall/AI_Research/Papers/00_Workflow/Inbox/Hermes_Drops/`. If the user says or voice-spells “K-N-O-W”, “know”, or “no folder” in a knowledge-library context, interpret it as the canonical lowercase `$HOME/know` root, not a literal `/max/K-N-O-W`, `$HOME/K-N-O-W`, or `$HOME/know/K-N-O-W` folder. When asked to put a paper/report “in know”, do not dump files at the root hallway: inspect/think about the library and create/use a relevant subject folder, keeping the PDF, report, and input/abstract artifacts together. Preserve the inbox copy when the task is also a paper drop, but categorize any requested `$HOME/know` copy into a subject folder such as `$HOME/know/AI_Research/Agent_Benchmarks/<topic>/`.
 
 1. **Create library file:** `~/Papers/paper-library.json` — JSON dict keyed by arXiv ID
 2. **Fetch metadata:** arxiv API lookup per paper (3.5-4s delay between calls)
@@ -419,5 +419,5 @@ Check `https://epochai.org/research/compute-trends` — GitHub raw URLs change; 
 - `references/exponential-growth-papers.md` — Curated list of ~25 papers and data sources with real quantitative evidence of exponential/hockey-stick growth across computing, genomics, energy, internet traffic, and scientific knowledge production.
 - `references/agentic-ads-research.md` — Quick bank for scientific work on AI/agentic advertising: LLM ad authoring, personalized persuasion, RL bidding/budget pacing, incrementality/attribution, and Google/Meta/LinkedIn/Reddit platform delivery audits.
 - `references/agent-benchmark-eval-research.md` — Paper bank and experimental patterns for agent benchmark/harness evaluation: Terminal-Bench, SWE-agent, tool-use loops, prompt/context sensitivity, model tendency tests, and Droid-style same-model/different-harness claim checks.
-- `references/knowledge-placement.md` — Max-specific placement rules for paper/report drops in `/Users/max/know`, including voice-to-text `K-N-O-W` handling and subject-folder categorization.
+- `references/knowledge-placement.md` — Max-specific placement rules for paper/report drops in `$HOME/know`, including voice-to-text `K-N-O-W` handling and subject-folder categorization.
 - `references/dataset-paths.md` — Verified working download paths for OWID, NHGRI, NREL, and Epoch AI datasets used in growth research.

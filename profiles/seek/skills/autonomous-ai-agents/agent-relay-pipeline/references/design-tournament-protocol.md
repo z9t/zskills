@@ -70,4 +70,4 @@ After N rounds (3–5):
 ## Full protocol
 
 See the canonical spec at:
-`/Users/max/Documents/Code/auth-dish-pipeline/DESIGN-TOURNAMENT-PROTOCOL.md`
+`$HOME/Documents/Code/auth-dish-pipeline/DESIGN-TOURNAMENT-PROTOCOL.md`

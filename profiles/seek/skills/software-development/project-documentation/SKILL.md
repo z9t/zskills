@@ -179,10 +179,10 @@ When asked to identify the active project portfolio, do NOT trust auto-generated
 
 ```bash
 # Find recently modified project dirs (last 14 days)
-find /Users/max/Documents/Code -maxdepth 1 -type d -newer /some/reference/file -exec stat -f "%Sm %N" {} \; | sort
+find $HOME/Documents/Code -maxdepth 1 -type d -newer /some/reference/file -exec stat -f "%Sm %N" {} \; | sort
 
 # List all project dirs with last-modified timestamps
-for d in /Users/max/Documents/Code/*/ /Users/max/code/*/; do
+for d in $HOME/Documents/Code/*/ $HOME/code/*/; do
   [ -d "$d" ] && echo "$(stat -f '%Sm' "$d") $d"
 done | sort -r
 ```

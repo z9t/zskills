@@ -24,7 +24,7 @@ cd ~/.hermes/skills/annas-archive
 **Requires** the `.env` file in the same directory with:
 - `ANNAS_SECRET_KEY` — the API key
 - `ANNAS_BASE_URL` — current domain (annas-archive.gl as of May 2026)
-- `ANNAS_DOWNLOAD_PATH` — where downloads go (e.g. `/Users/max/Know/Books`)
+- `ANNAS_DOWNLOAD_PATH` — where downloads go (e.g. `$HOME/Know/Books`)
 
 **Pitfall:** You MUST `cd` into the skills dir first. The binary reads `.env` from its working directory, not its binary path. The `.env` file must be at `~/.hermes/skills/annas-archive/.env` and contain ANNAS_SECRET_KEY, ANNAS_BASE_URL, and ANNAS_DOWNLOAD_PATH.
 

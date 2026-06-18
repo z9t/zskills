@@ -49,8 +49,8 @@ Use `mode:` (shorthand) not `'"mode":'` (string key) when searching source for J
 
 The workspace helper `a-eyes/scripts/a-eyes-workspace-helper.mjs` was used by:
 - build-harness.mjs (already patched in item 1)
-- aeyes-launch-builders (NOT yet patched — still has /Users/max/)
-- aeyes-iterm-launch-plan (NOT yet patched — still has /Users/max/)
+- aeyes-launch-builders (NOT yet patched — still has $HOME/)
+- aeyes-iterm-launch-plan (NOT yet patched — still has $HOME/)
 
 The pattern works. Each workstream script should import it.
 But note: these launcher scripts were NOT patched in this session (item 4 was builder handoff consolidation, not path patching).
@@ -58,7 +58,7 @@ The `test_builder_harness_imports_workspace_helper` test passes; equivalent test
 
 ## Test file location
 
-tests/ sits at repo root `/Users/max/Documents/Code/a-eyes_mk2/tests/`.
+tests/ sits at repo root `$HOME/Documents/Code/a-eyes_mk2/tests/`.
 Contains: `test_workspace_config.py`, `test_scripts_path_safety.py`, `test_workspace_helper.py`, `test_builder_handoff.py`.
 All 28 tests pass.
 

@@ -1,6 +1,6 @@
 # Awwwards Technology Category List
 
-Full list at: `/Users/max/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/technologies-list-awwards.txt`
+Full list at: `$HOME/Documents/Code/Minimal Gallery Parser/awwards-tech-lists/technologies-list-awwards.txt`
 
 103 categories total. ~70 are tech-only (filter out design tools, generic standards, infrastructure).
 

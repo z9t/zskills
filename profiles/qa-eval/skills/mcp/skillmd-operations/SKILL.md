@@ -15,29 +15,29 @@ Use this when working on Max's SkillMD library or server.
 
 ## Canonical model
 
-- Local repo: `/Users/max/Code/skillmd/`.
-- Local canonical live library: `/Users/max/Code/skillmd/library/skills/<skill-name>/`.
+- Local repo: `$HOME/Code/skillmd/`.
+- Local canonical live library: `$HOME/Code/skillmd/library/skills/<skill-name>/`.
 - Z server root: `/srv/skillmd/`.
 - Z canonical live library: `/srv/skillmd/library/skills/<skill-name>/`.
 - Z grouped eval backup convention: `/home/z9t-hub/eval/skills/`.
-- Local grouped eval backup convention: `/Users/max/Code/library/skillmd/skills/eval/`.
+- Local grouped eval backup convention: `$HOME/Code/library/skillmd/skills/eval/`.
 
 Important: the SkillMD server only loads skills from first-level directories under `library/skills/<name>/manifest.yaml`. Grouped folders such as `skills/eval/<name>/` are backup/catalog bundles unless the server loader is changed. Do not rely on nested grouped folders for live serving.
 
 ## Safe workflow for pushing selected skills
 
 1. Discover whether the SkillMD repo is clean before broad deploys:
-   - `git -C /Users/max/Code/skillmd status --short`
+   - `git -C $HOME/Code/skillmd status --short`
 2. If the repo has unrelated dirty state or full health is blocked by unrelated manifests, do not run a broad `scripts/deploy.sh --restart` unless the user explicitly wants all dirty state pushed.
 3. For selected skill updates, copy/port each skill into flat canonical SkillMD dirs:
-   - `/Users/max/Code/skillmd/library/skills/<name>/`
+   - `$HOME/Code/skillmd/library/skills/<name>/`
    - ensure every copied skill has a valid `manifest.yaml` whose `name` equals the directory name.
 4. Create any requested grouped backup separately, for operator browsing only.
 5. Validate selected manifests locally if full library health is blocked by unrelated state.
 6. Targeted-push selected canonical directories to Z:
-   - `rsync -az --delete /Users/max/Code/skillmd/library/skills/<name>/ Z:/srv/skillmd/library/skills/<name>/`
+   - `rsync -az --delete $HOME/Code/skillmd/library/skills/<name>/ Z:/srv/skillmd/library/skills/<name>/`
 7. Push grouped backup if requested:
-   - `rsync -az --delete /Users/max/Code/library/skillmd/skills/eval/ Z:/home/z9t-hub/eval/skills/`
+   - `rsync -az --delete $HOME/Code/library/skillmd/skills/eval/ Z:/home/z9t-hub/eval/skills/`
 8. Run remote health on Z before restart:
    - `ssh Z 'cd /srv/skillmd && .venv/bin/python -m skillmd_server.cli_health --quiet'`
 9. Restart and verify the service:

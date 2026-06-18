@@ -28,17 +28,17 @@ Normal users, especially older/non-technical users, should not need to understan
 
 Org documentation lives at:
 
-- `/Users/max/org/README.md`
-- `/Users/max/org/shared/ORG_DOCTRINE.md`
-- `/Users/max/org/shared/GLOSSARY.md`
-- `/Users/max/org/shared/INTERFACES.md`
-- `/Users/max/org/departments/README.md`
-- `/Users/max/org/departments/PROFILE_SKILL_MATRIX.md`
+- `$HOME/org/README.md`
+- `$HOME/org/shared/ORG_DOCTRINE.md`
+- `$HOME/org/shared/GLOSSARY.md`
+- `$HOME/org/shared/INTERFACES.md`
+- `$HOME/org/departments/README.md`
+- `$HOME/org/departments/PROFILE_SKILL_MATRIX.md`
 
 SOOP delegation prompts live at:
 
-- `/Users/max/org/departments/ops/profiles/soop/prompts/README.md`
-- Start with: `/Users/max/org/departments/ops/profiles/soop/prompts/soop-master-org-delegation.md`
+- `$HOME/org/departments/ops/profiles/soop/prompts/README.md`
+- Start with: `$HOME/org/departments/ops/profiles/soop/prompts/soop-master-org-delegation.md`
 
 ## Department model
 
@@ -64,7 +64,7 @@ Evaluation is horizontal. QA belongs institutionally under Evaluation, while dep
 
 ## Existing prompt pack
 
-Prompts created under `/Users/max/org/departments/ops/profiles/soop/prompts/`:
+Prompts created under `$HOME/org/departments/ops/profiles/soop/prompts/`:
 
 - `soop-master-org-delegation.md`
 - `builder-soop-repo-cleanup.md`
@@ -101,7 +101,7 @@ Always discover current profiles before creating Kanban tasks. Do not invent ass
 ## Safety and preservation
 
 - Do not delete source material, transcripts, sessions, exports, old code attempts, or unknown files.
-- No secrets in `/Users/max/org`.
+- No secrets in `$HOME/org`.
 - Do not symlink `.env` into org docs.
 - Use markdown links/paths unless a symlink is clearly safe and non-secret.
 - Generated junk can be removed only after listing/dry-run and if safely regenerable.

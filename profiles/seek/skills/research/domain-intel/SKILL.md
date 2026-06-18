@@ -9,7 +9,7 @@ Passive OSINT via Python stdlib. No external dependencies.
 
 ## Script location
 
-`/Users/max/.hermes/skills/research/domain-intel/scripts/domain_intel.py`
+`$HOME/.hermes/skills/research/domain-intel/scripts/domain_intel.py`
 
 ## Commands
 

@@ -61,7 +61,7 @@ references for eight key Australian workplace policies:
 ## Load the Reference
 
 Before drafting:
-1. Read: `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+1. Read: `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 2. Key legislation:
    - Fair Work Act 2009 (Cth) — general protections (Part 3-1), unfair
      dismissal (Part 3-2), flexible work (s65), bullying (Part 6-4B),
@@ -685,7 +685,7 @@ applicable state legislation.
 
 ## Reference
 
-- `/Users/max/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
+- `$HOME/Code/vibelaw/au/reference/EMPLOYMENT_WORKPLACE.md`
 - Fair Work Act 2009 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009112/
 - Work Health and Safety Act 2011 (Cth): https://www.austlii.edu.au/au/legis/cth/consol_act/whasa2011218/
 - Model Code of Practice: Managing Psychosocial Hazards at Work (Safe Work Australia, 2023): https://www.safeworkaustralia.gov.au

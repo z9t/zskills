@@ -44,7 +44,7 @@ https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.1_b
 Installed under:
 
 ```text
-/Users/max/Applications/ghidra_12.1_PUBLIC
+$HOME/Applications/ghidra_12.1_PUBLIC
 ```
 
 ## macOS ARM native decompiler workaround
@@ -66,17 +66,17 @@ The fix was to clone the matching source tag and build native components:
 
 ```bash
 brew install gradle
-mkdir -p /Users/max/src
-git clone --depth 1 --branch Ghidra_12.1_build https://github.com/NationalSecurityAgency/ghidra.git /Users/max/src/ghidra
-cd /Users/max/src/ghidra
+mkdir -p $HOME/src
+git clone --depth 1 --branch Ghidra_12.1_build https://github.com/NationalSecurityAgency/ghidra.git $HOME/src/ghidra
+cd $HOME/src/ghidra
 JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home \
   gradle -I gradle/support/fetchDependencies.gradle buildNatives
 
-install -d /Users/max/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64
-install -m 755 /Users/max/src/ghidra/Ghidra/Features/Decompiler/build/os/mac_arm_64/decompile \
-  /Users/max/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/decompile
-install -m 755 /Users/max/src/ghidra/Ghidra/Features/Decompiler/build/os/mac_arm_64/sleigh \
-  /Users/max/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/sleigh
+install -d $HOME/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64
+install -m 755 $HOME/src/ghidra/Ghidra/Features/Decompiler/build/os/mac_arm_64/decompile \
+  $HOME/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/decompile
+install -m 755 $HOME/src/ghidra/Ghidra/Features/Decompiler/build/os/mac_arm_64/sleigh \
+  $HOME/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/sleigh
 ```
 
 After this, decompiler-dependent headless processing and targeted decompile scripts worked.
@@ -86,7 +86,7 @@ After this, decompiler-dependent headless processing and targeted decompile scri
 Thin the binary:
 
 ```bash
-WORK=/Users/max/ghidra_projects/voice_type_analysis
+WORK=$HOME/ghidra_projects/voice_type_analysis
 THIN="$WORK/VoiceType_arm64"
 mkdir -p "$WORK"
 lipo "/Applications/Voice Type.app/Contents/MacOS/Voice Type" -thin arm64 -output "$THIN"
@@ -98,10 +98,10 @@ Initial import:
 
 ```bash
 JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home \
-/Users/max/Applications/ghidra_12.1_PUBLIC/support/analyzeHeadless "$WORK" VoiceTypeProject \
+$HOME/Applications/ghidra_12.1_PUBLIC/support/analyzeHeadless "$WORK" VoiceTypeProject \
   -import "$THIN" \
   -overwrite \
-  -scriptPath /Users/max/ghidra_scripts \
+  -scriptPath $HOME/ghidra_scripts \
   -postScript VoiceTypeSummary.java "$WORK/ghidra_summary.txt" \
   -log "$WORK/analyze.log" \
   -scriptlog "$WORK/script.log"
@@ -111,9 +111,9 @@ If destructive reimport/deletion is blocked or undesirable, process the existing
 
 ```bash
 JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home \
-/Users/max/Applications/ghidra_12.1_PUBLIC/support/analyzeHeadless "$WORK" VoiceTypeProject \
+$HOME/Applications/ghidra_12.1_PUBLIC/support/analyzeHeadless "$WORK" VoiceTypeProject \
   -process VoiceType_arm64 \
-  -scriptPath /Users/max/ghidra_scripts \
+  -scriptPath $HOME/ghidra_scripts \
   -postScript VoiceTypeSummary.java "$WORK/ghidra_summary_after_native.txt" \
   -postScript VoiceTypeDecompileKeywords.java "$WORK/decompile_keywords.txt" \
   -log "$WORK/process_with_decompiler.log" \
@@ -160,11 +160,11 @@ Reporting language used:
 ## Artifacts produced in that session
 
 ```text
-/Users/max/ghidra_projects/voice_type_analysis/VoiceTypeProject.gpr
-/Users/max/ghidra_projects/voice_type_analysis/ghidra_summary_after_native.txt
-/Users/max/ghidra_projects/voice_type_analysis/decompile_keywords.txt
-/Users/max/ghidra_projects/voice_type_analysis/process_with_decompiler.log
-/Users/max/ghidra_projects/voice_type_analysis/ANALYSIS_REPORT.txt
+$HOME/ghidra_projects/voice_type_analysis/VoiceTypeProject.gpr
+$HOME/ghidra_projects/voice_type_analysis/ghidra_summary_after_native.txt
+$HOME/ghidra_projects/voice_type_analysis/decompile_keywords.txt
+$HOME/ghidra_projects/voice_type_analysis/process_with_decompiler.log
+$HOME/ghidra_projects/voice_type_analysis/ANALYSIS_REPORT.txt
 ```
 
 Do not reuse the paths blindly for other users; reuse the workflow and adapt target/project names.

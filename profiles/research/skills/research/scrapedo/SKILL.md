@@ -26,8 +26,8 @@ SCRAPEDO_ACCESS_TOKEN=...
 Known token locations on Max's machine:
 
 ```text
-/Users/max/.hermes/profiles/research/.env
-/Users/max/.hermes/.env
+$HOME/.hermes/profiles/research/.env
+$HOME/.hermes/.env
 ```
 
 Do not print the token. Check presence/length only:
@@ -35,7 +35,7 @@ Do not print the token. Check presence/length only:
 ```bash
 python3 - <<'PY'
 import os, pathlib, re
-for path in ['/Users/max/.hermes/profiles/research/.env','/Users/max/.hermes/.env']:
+for path in ['$HOME/.hermes/profiles/research/.env','$HOME/.hermes/.env']:
     p=pathlib.Path(path)
     if p.exists():
         for line in p.read_text(errors='ignore').splitlines():
@@ -57,17 +57,17 @@ This skill includes `scripts/scrapedo_cli.py`. It can:
 Run it from the skill directory if loaded locally, or use the convenience copy at:
 
 ```text
-/Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py
+$HOME/.hermes/profiles/research/scripts/scrapedo_cli.py
 ```
 
 Basic examples:
 
 ```bash
-python3 /Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py me
-python3 /Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py search 'site:usenix.org memory forensics volatility' --limit 5
-python3 /Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py extract 'https://example.com' --output markdown --max-chars 20000
-python3 /Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py extract 'https://example.com/app' --render --wait-until networkidle --output markdown
-python3 /Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py crawl 'https://example.com/docs/' --max-pages 10 --outdir /tmp/example-docs
+python3 $HOME/.hermes/profiles/research/scripts/scrapedo_cli.py me
+python3 $HOME/.hermes/profiles/research/scripts/scrapedo_cli.py search 'site:usenix.org memory forensics volatility' --limit 5
+python3 $HOME/.hermes/profiles/research/scripts/scrapedo_cli.py extract 'https://example.com' --output markdown --max-chars 20000
+python3 $HOME/.hermes/profiles/research/scripts/scrapedo_cli.py extract 'https://example.com/app' --render --wait-until networkidle --output markdown
+python3 $HOME/.hermes/profiles/research/scripts/scrapedo_cli.py crawl 'https://example.com/docs/' --max-pages 10 --outdir /tmp/example-docs
 ```
 
 ## Direct API Patterns
@@ -199,21 +199,21 @@ For a full source-pack/knowledge-base repair pass, see `references/security-kb-r
 1. First try Scrape.do structured Google search for discovery:
 
 ```bash
-python3 /Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py search 'query here' --limit 10 --raw > /tmp/search.json
+python3 $HOME/.hermes/profiles/research/scripts/scrapedo_cli.py search 'query here' --limit 10 --raw > /tmp/search.json
 ```
 
 2. Select high-signal URLs.
 3. Extract pages in markdown:
 
 ```bash
-python3 /Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py extract 'URL' --output markdown --out /tmp/source.md
+python3 $HOME/.hermes/profiles/research/scripts/scrapedo_cli.py extract 'URL' --output markdown --out /tmp/source.md
 ```
 
 4. Use `--render` only if the raw/markdown extract is empty, login-gated by JS, or missing main content.
 5. For docs sites, use bounded crawl:
 
 ```bash
-python3 /Users/max/.hermes/profiles/research/scripts/scrapedo_cli.py crawl 'https://example.com/docs/' --max-pages 20 --same-domain --outdir /tmp/example-docs
+python3 $HOME/.hermes/profiles/research/scripts/scrapedo_cli.py crawl 'https://example.com/docs/' --max-pages 20 --same-domain --outdir /tmp/example-docs
 ```
 
 6. Save provenance: query, URL, timestamp, Scrape.do mode, render flag, local path, and access status.
@@ -240,7 +240,7 @@ A safe smoke test:
 ```bash
 python3 - <<'PY'
 import os, pathlib, re, urllib.parse, urllib.request, json
-for path in ['/Users/max/.hermes/profiles/research/.env','/Users/max/.hermes/.env']:
+for path in ['$HOME/.hermes/profiles/research/.env','$HOME/.hermes/.env']:
     p=pathlib.Path(path)
     if p.exists():
         for line in p.read_text(errors='ignore').splitlines():

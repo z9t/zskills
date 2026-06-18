@@ -19,7 +19,7 @@ Localiser is the full Localiser skill. Use it when an agent needs nuanced Englis
 Canonical source of truth:
 
 ```text
-/Users/max/Code/regionaliser
+$HOME/Code/regionaliser
 ```
 
 If this skill was installed from GitHub, clone/update the repo and use the same commands from the checkout root.
@@ -64,7 +64,7 @@ Use `localiser-light` instead when:
 From the repo root:
 
 ```bash
-cd /Users/max/Code/regionaliser
+cd $HOME/Code/regionaliser
 python3 core/scripts/install_baseline.py
 python3 core/scripts/build_db.py --regions au,us,uk,ca
 python3 core/scripts/validate.py
@@ -264,7 +264,7 @@ Plugin tools:
 Run directly:
 
 ```bash
-python3 /Users/max/Code/regionaliser/core/scripts/localiser_mcp.py
+python3 $HOME/Code/regionaliser/core/scripts/localiser_mcp.py
 ```
 
 Hermes MCP config:
@@ -273,7 +273,7 @@ Hermes MCP config:
 mcp_servers:
   localiser:
     command: "python3"
-    args: ["/Users/max/Code/regionaliser/core/scripts/localiser_mcp.py"]
+    args: ["$HOME/Code/regionaliser/core/scripts/localiser_mcp.py"]
 ```
 
 Claude/Codex-style MCP client config shape:
@@ -283,7 +283,7 @@ Claude/Codex-style MCP client config shape:
   "mcpServers": {
     "localiser": {
       "command": "python3",
-      "args": ["/Users/max/Code/regionaliser/core/scripts/localiser_mcp.py"]
+      "args": ["$HOME/Code/regionaliser/core/scripts/localiser_mcp.py"]
     }
   }
 }
@@ -367,7 +367,7 @@ python3 core/scripts/localise.py --region au --json "The sidewalk color was weir
 
 ## Pitfalls
 
-- Do not copy generated regional skills into legal/project folders. Keep the canonical source in `/Users/max/Code/regionaliser` and install from there.
+- Do not copy generated regional skills into legal/project folders. Keep the canonical source in `$HOME/Code/regionaliser` and install from there.
 - Do not make `--detect` overconfident. Mention confidence and evidence.
 - Do not treat named entities as regional slang.
 - Do not silently use optional Stanza NER unless it is installed and models are downloaded.

@@ -26,15 +26,15 @@ Could not find decompiler executable
 Fix used:
 
 ```bash
-git clone --depth 1 --branch Ghidra_12.1_build https://github.com/NationalSecurityAgency/ghidra.git /Users/max/src/ghidra
-cd /Users/max/src/ghidra
+git clone --depth 1 --branch Ghidra_12.1_build https://github.com/NationalSecurityAgency/ghidra.git $HOME/src/ghidra
+cd $HOME/src/ghidra
 JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home \
   gradle -I gradle/support/fetchDependencies.gradle buildNatives
-install -d /Users/max/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64
+install -d $HOME/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64
 install -m 755 Ghidra/Features/Decompiler/build/os/mac_arm_64/decompile \
-  /Users/max/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/decompile
+  $HOME/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/decompile
 install -m 755 Ghidra/Features/Decompiler/build/os/mac_arm_64/sleigh \
-  /Users/max/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/sleigh
+  $HOME/Applications/ghidra_12.1_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/sleigh
 ```
 
 This is a setup fix, not a general claim that Ghidra is broken.

@@ -15,7 +15,7 @@ Use when a GitHub repo has been renamed and the user wants the local checkout, p
    - MCP/plugin/tool names
    - generated docs/skills/templates
 3. Use an audit script before broad edits. On Max's machine, use:
-   - `/Users/max/Code/skillmd/library/scripts/repo-rename-audit/repo-rename-audit.py`
+   - `$HOME/Code/skillmd/library/scripts/repo-rename-audit/repo-rename-audit.py`
 4. If the project is pre-release or the user explicitly wants a clean break, remove compatibility aliases instead of preserving them:
    - old console script entry
    - legacy wrapper script

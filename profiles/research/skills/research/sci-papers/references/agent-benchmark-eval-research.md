@@ -4,8 +4,8 @@ Use this reference when the user asks for scientific papers on agent benchmarkin
 
 ## Placement pattern for this class of paper task
 
-- Download paper PDFs to Max's visible paper inbox: `/Users/max/know/max_knowall/AI_Research/Papers/00_Workflow/Inbox/Hermes_Drops/`.
-- Also categorize a working copy under a subject folder, e.g. `/Users/max/know/AI_Research/Agent_Benchmarks/<topic>/`.
+- Download paper PDFs to Max's visible paper inbox: `$HOME/know/max_knowall/AI_Research/Papers/00_Workflow/Inbox/Hermes_Drops/`.
+- Also categorize a working copy under a subject folder, e.g. `$HOME/know/AI_Research/Agent_Benchmarks/<topic>/`.
 - Write a literature map/report next to the subject-folder PDFs, not only in the inbox.
 - If the work relates to an existing benchmark brief, add a small pointer file in that benchmark folder so future agents can find the subject-folder report.
 

@@ -342,8 +342,7 @@ prefill_messages_file: ''
 goals:
   max_turns: 20
 skills:
-  external_dirs:
-  - /Users/max/.hermes/skills-synced/seek
+  external_dirs: []
   template_vars: true
   inline_shell: false
   inline_shell_timeout: 10
@@ -441,8 +440,7 @@ command_allowlist:
 - stop/restart hermes gateway (kills running agents)
 quick_commands: {}
 hooks:
-  transform_llm_output:
-  - command: python3 /Users/max/.hermes/plugins/skill-writing-reminder/__init__.py
+  transform_llm_output: []
 hooks_auto_accept: false
 personalities: {}
 security:
@@ -596,11 +594,6 @@ known_plugin_toolsets:
   telegram:
   - spotify
 mcp_servers:
-  qmd:
-    command: /Users/max/.npm-global/bin/qmd
-    args:
-    - mcp
-    enabled: true
   notebooklm:
     url: http://100.123.250.84:18028/mcp
     enabled: true

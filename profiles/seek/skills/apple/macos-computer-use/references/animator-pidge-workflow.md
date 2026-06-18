@@ -5,14 +5,14 @@ When the profile is `animator` and the task is the recurring auth-dish design-te
 **Preferred tools**
 - Use `terminal` for all Pidge CLI operations (`pidge list --for animator --json`, `pidge receive <id> --by animator`, `pidge send ...`, `pidge complete <id> --by animator --summary "..."`).
 - Only use `computer_use` when the actual native MenuBarExtra popover, sheets, or GUI elements of the auth-dish app must be driven.
-- Read full payloads and notes with `read_file` on the decoded JSON or `.swift`/`.md` files in `~/.pidge/messages/...` or `/Users/max/Documents/Code/auth-dish-pipeline/`.
+- Read full payloads and notes with `read_file` on the decoded JSON or `.swift`/`.md` files in `~/.pidge/messages/...` or `$HOME/Documents/Code/auth-dish-pipeline/`.
 
 **Core animator steps (embed in every round)**
 1. Check inbox with Pidge list.
 2. Claim/receive newest message from `swiftui`.
 3. Review SwiftUI code for animation surface (list transitions, popover animations, button press feedback, status color transitions, loading shimmer/pulse, error shake, matchedGeometry for drill-in, LockedRowOverlay, ProviderLogoView states, BillingBadge insert/remove).
 4. Add/subtle native macOS motion: `.spring` / `.interactiveSpring`, respect `accessibilityReduceMotion`, use stable IDs for transitions.
-5. Write polished SwiftUI (with added animations) + animation notes to `/Users/max/Documents/Code/auth-dish-pipeline/`.
+5. Write polished SwiftUI (with added animations) + animation notes to `$HOME/Documents/Code/auth-dish-pipeline/`.
 6. Send handoff to `designer` and review to `swiftui`.
 7. Complete the message.
 

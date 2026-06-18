@@ -65,7 +65,7 @@ When Hermes spawns an MCP subprocess (stdio transport), the subprocess inherits 
 Fix by using absolute paths in the MCP config, or ensuring the binary is on Hermes's PATH:
 ```yaml
   qmd:
-    command: /Users/max/.npm-global/bin/qmd   # absolute path
+    command: $HOME/.npm-global/bin/qmd   # absolute path
     args:
     - mcp
 ```
